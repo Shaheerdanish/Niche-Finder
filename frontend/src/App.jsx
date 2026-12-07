@@ -9,6 +9,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { api } from "./api";
+import { PUBLIC_NICHE_PAGES } from "./nichepages";
 
 const INDUSTRIES = [
   "Personal Finance",
@@ -39,6 +40,23 @@ export default function App() {
   const [adDensity, setAdDensity] = useState("standard");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+
+  const activePublicPage = PUBLIC_NICHE_PAGES.find((p) => p.slug === currentPath);
+
+  useEffect(() => {
+    const onPopState = () => setCurrentPath(window.location.pathname);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (activePublicPage) {
+      document.title = `${activePublicPage.title} | NichePulse`;
+    } else {
+      document.title = "NichePulse — Free High-RPM Website Niche Finder (US, UK, CA, EU)";
+    }
+  }, [activePublicPage]);
 
   useEffect(() => {
     api.getCountries().then(setCountries).catch(() => {});
@@ -104,7 +122,15 @@ export default function App() {
       {/* Header */}
       <header className="bg-slate-900 text-white border-b border-slate-800">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              window.history.pushState({}, "", "/");
+              setCurrentPath("/");
+            }}
+            className="flex items-center gap-2.5"
+          >
             <div className="p-2 rounded-lg bg-indigo-600">
               <TrendingUp className="w-5 h-5" />
             </div>
@@ -112,7 +138,7 @@ export default function App() {
               <h1 className="font-bold text-lg leading-tight">NichePulse</h1>
               <p className="text-xs text-slate-400">Tier-1 RPM & Problem Discovery</p>
             </div>
-          </div>
+          </a>
           <span className="text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
             USA · UK · Canada · Europe
           </span>
@@ -203,6 +229,34 @@ export default function App() {
 
       {/* Main Workspace */}
       <main className="max-w-6xl w-full mx-auto px-4 py-8 flex-1 space-y-6">
+        {activePublicPage && (
+          <div className="bg-white rounded-2xl border border-indigo-200 p-6 shadow-sm space-y-3">
+            <button
+              type="button"
+              onClick={() => {
+                window.history.pushState({}, "", "/");
+                setCurrentPath("/");
+              }}
+              className="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
+            >
+              ← Back to Full Dashboard
+            </button>
+            <div className="text-xs font-semibold uppercase text-slate-500">
+              {activePublicPage.country} · Est. Tier-1 RPM: {activePublicPage.estRpm}
+            </div>
+            <h2 className="text-2xl font-bold text-slate-900">{activePublicPage.title}</h2>
+            <p className="text-sm text-slate-700">
+              <strong>Real-World Problem:</strong> {activePublicPage.problem}
+            </p>
+            <p className="text-sm text-slate-700">
+              <strong>Recommended Tool Solution:</strong> {activePublicPage.solution}
+            </p>
+            <p className="text-xs text-slate-500">
+              Target SEO Keyword: {activePublicPage.targetKeyword}
+            </p>
+          </div>
+        )}
+
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm">
             {error}
@@ -359,6 +413,33 @@ export default function App() {
             })}
           </div>
         )}
+
+        {/* Featured Public SEO Niche Pages */}
+        <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+          <h3 className="text-base font-bold text-slate-900">
+            Featured Tier-1 Niche Reports (USA, UK, Canada & Europe)
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {PUBLIC_NICHE_PAGES.map((page) => (
+              <a
+                key={page.slug}
+                href={page.slug}
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.history.pushState({}, "", page.slug);
+                  setCurrentPath(page.slug);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition block"
+              >
+                <div className="text-[11px] font-semibold text-indigo-600">
+                  {page.country} · {page.estRpm} RPM
+                </div>
+                <div className="text-sm font-semibold text-slate-900 mt-0.5">{page.title}</div>
+              </a>
+            ))}
+          </div>
+        </section>
       </main>
 
       {/* AdSense-Ready Footer */}

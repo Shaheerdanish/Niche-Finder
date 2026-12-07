@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/sitemap.xml
