@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import PageContainer from "../components/layout/PageContainer";
 import Card from "../components/common/card";
@@ -19,7 +19,7 @@ export default function NicheReport() {
         <Card className="text-center space-y-3">
           <h1 className="text-xl font-bold text-slate-900">Report Not Found</h1>
           <Link to="/" className="text-sm font-semibold text-blue-600 hover:underline">
-            ← Back to Home
+            â† Back to Home
           </Link>
         </Card>
       </PageContainer>
@@ -30,7 +30,7 @@ export default function NicheReport() {
     <PageContainer className="py-8">
       <Card className="space-y-4">
         <Link to="/" className="text-xs font-semibold text-blue-600 hover:underline">
-          ← Back to Home
+          â† Back to Home
         </Link>
         <div className="flex items-center gap-2">
           <Badge tone="blue">{page.country}</Badge>
