@@ -20,7 +20,7 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title=settings.app_name, version="1.0.0")
 
-# Rate limiting (protects Neon and Render free tiers)
+# Rate limiting (protects Neon and free tiers)
 limiter = Limiter(key_func=get_remote_address, default_limits=["60/minute"])
 app.state.limiter = limiter
 app.add_exception_handler(
@@ -29,7 +29,7 @@ app.add_exception_handler(
 )
 app.add_middleware(SlowAPIMiddleware)
 
-# Strict CORS
+# CORS: allow localhost, explicit ALLOWED_ORIGINS, and your Pages/Workers/Vercel domains
 allowed_origins = os.getenv(
     "ALLOWED_ORIGINS",
     "http://localhost:5173,http://127.0.0.1:5173",
@@ -38,8 +38,9 @@ allowed_origins = os.getenv(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[origin.strip() for origin in allowed_origins if origin.strip()],
+    allow_origin_regex=r"https://.*\.(pages\.dev|workers\.dev|vercel\.app)",
     allow_credentials=False,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type"],
 )
 

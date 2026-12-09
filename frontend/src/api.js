@@ -1,4 +1,13 @@
-const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api/v1";
+const PROD_API_FALLBACK =
+  "https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/api/v1";
+
+const isLocalhost =
+  typeof window !== "undefined" &&
+  ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
+const API_BASE =
+  import.meta.env.VITE_API_URL ||
+  (isLocalhost ? "http://127.0.0.1:8000/api/v1" : PROD_API_FALLBACK);
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
