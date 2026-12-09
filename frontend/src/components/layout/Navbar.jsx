@@ -3,15 +3,18 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu, X, Compass } from "lucide-react";
 import PageContainer from "./PageContainer";
 import Button from "../common/Button";
+const WatchlistPage = lazy(() => import("./pages/WatchlistPage"));
+
 
 const NAV_ITEMS = [
   { label: "Discover", to: "/discover" },
   { label: "Reports", to: "/reports" },
   { label: "RPM Calculator", to: "/website-rpm-calculator" },
   { label: "Compare", to: "/compare" },
+  { label: "Watchlist", to: "/watchlist" },
   { label: "Methodology", to: "/methodology" },
-  { label: "About", to: "/about" },
 ];
+
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);

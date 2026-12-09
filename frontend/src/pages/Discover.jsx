@@ -1,6 +1,17 @@
 ﻿import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { BarChart3, Download, FileSearch, Globe2, Lightbulb, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  BarChart3,
+  Bookmark,
+  Check,
+  Download,
+  FileSearch,
+  Globe2,
+  Lightbulb,
+  Share2,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { api } from "../api";
 import PageContainer from "../components/layout/PageContainer";
 import Card from "../components/common/Card";
@@ -10,6 +21,7 @@ import ResearchFilters from "../components/discovery/ResearchFilters";
 import ScoreExplainability from "../components/competitors/ScoreExplainability";
 import CompetitorPanel from "../components/competitors/CompetitorPanel";
 import { DEFAULT_COUNTRIES, INDUSTRIES } from "../data/publicNiches";
+import { addResearchHistory, getWatchlist, toggleWatchlist } from "../utils/watchlist";
 
 function scoreBadgeStyle(score) {
   if (score >= 80) return "bg-emerald-100 text-emerald-800 border-emerald-200";
@@ -38,6 +50,8 @@ export default function Discover() {
   const [estimates, setEstimates] = useState({});
   const [evidences, setEvidences] = useState({});
   const [openCompetitors, setOpenCompetitors] = useState({});
+  const [watchlistIds, setWatchlistIds] = useState(() => getWatchlist().map((w) => w.id));
+  const [copiedId, setCopiedId] = useState(null);
   const [pageviews, setPageviews] = useState(50000);
   const [adDensity, setAdDensity] = useState("standard");
   const [loading, setLoading] = useState(false);
@@ -78,6 +92,7 @@ export default function Discover() {
         search_intent: searchIntent || null,
         min_severity: minSeverity ? Number(minSeverity) : null,
       });
+      addResearchHistory(industry, selectedCountry);
       await loadNiches(selectedCountry);
     } catch (e) {
       setError(e.message);
@@ -125,6 +140,20 @@ export default function Discover() {
     }
   }
 
+  function handleSave(niche) {
+    const updated = toggleWatchlist(niche);
+    setWatchlistIds(updated.map((w) => w.id));
+  }
+
+  function handleShare(niche) {
+    const url = `${window.location.origin}/discover?industry=${encodeURIComponent(
+      niche.industry
+    )}&country=${niche.target_country}`;
+    navigator.clipboard?.writeText(url);
+    setCopiedId(niche.id);
+    setTimeout(() => setCopiedId(null), 2000);
+  }
+
   const countryList = countries.length ? countries : DEFAULT_COUNTRIES;
 
   return (
@@ -134,7 +163,7 @@ export default function Discover() {
           Niche Discovery Workspace
         </h1>
         <p className="text-sm text-slate-600">
-          Filter by business model, search intent, and severityâ€”and inspect score breakdowns, competitor gaps, and data provenance.
+          Filter by business model, search intent, and severity—and save or share promising niches.
         </p>
       </div>
 
@@ -251,13 +280,14 @@ export default function Discover() {
             const score = scores[niche.id];
             const est = estimates[niche.id];
             const evidence = evidences[niche.id];
+            const saved = watchlistIds.includes(niche.id);
             return (
               <Card key={niche.id} className="flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">
-                        {niche.industry} Â· {niche.target_country} Â· {niche.search_intent}
+                        {niche.industry} · {niche.target_country} · {niche.search_intent}
                       </span>
                       <h2 className="mt-0.5 text-lg font-bold text-slate-900">{niche.name}</h2>
                     </div>
@@ -384,6 +414,27 @@ export default function Discover() {
                     }
                   >
                     Competitors
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={saved ? "secondary" : "outline"}
+                    onClick={() => handleSave(niche)}
+                  >
+                    <Bookmark className="h-3.5 w-3.5" /> {saved ? "Saved" : "Save"}
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => handleShare(niche)}
+                  >
+                    {copiedId === niche.id ? (
+                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    ) : (
+                      <Share2 className="h-3.5 w-3.5" />
+                    )}
+                    {copiedId === niche.id ? "Copied" : "Share"}
                   </Button>
                   <a
                     href={api.exportCsvUrl(niche.id)}
