@@ -3,7 +3,6 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu, X, Compass } from "lucide-react";
 import PageContainer from "./PageContainer";
 import Button from "../common/Button";
-const WatchlistPage = lazy(() => import("./pages/WatchlistPage"));
 
 
 const NAV_ITEMS = [
