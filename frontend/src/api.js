@@ -14,9 +14,18 @@ async function request(path, options = {}) {
 
 export const api = {
   getCountries: () => request("/countries"),
-  listNiches: (country) => request(`/niches${country ? `?country=${country}` : ""}`),
+  listNiches: (country, filters = {}) => {
+    const params = new URLSearchParams();
+    if (country) params.set("country", country);
+    if (filters.businessModel) params.set("business_model", filters.businessModel);
+    if (filters.searchIntent) params.set("search_intent", filters.searchIntent);
+    if (filters.minSeverity) params.set("min_severity", filters.minSeverity);
+    const qs = params.toString();
+    return request(`/niches${qs ? `?${qs}` : ""}`);
+  },
   discoverNiches: (payload) =>
     request("/niches/discover", { method: "POST", body: JSON.stringify(payload) }),
+  getNicheEvidence: (nicheId) => request(`/niches/${nicheId}/evidence`),
   calculateScore: (nicheId, country) =>
     request("/scores/calculate", {
       method: "POST",

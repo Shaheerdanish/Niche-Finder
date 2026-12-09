@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { BarChart3, Download, Globe2, Lightbulb, ShieldCheck, Sparkles } from "lucide-react";
+import { BarChart3, Download, FileSearch, Globe2, Lightbulb, ShieldCheck, Sparkles } from "lucide-react";
 import { api } from "../api";
 import PageContainer from "../components/layout/PageContainer";
 import Card from "../components/common/card";
 import Button from "../components/common/Button";
+import Badge from "../components/common/Badge";
+import ResearchFilters from "../components/discovery/ResearchFilters";
 import { DEFAULT_COUNTRIES, INDUSTRIES } from "../data/publicNiches";
 
 function scoreBadgeStyle(score) {
@@ -14,18 +16,25 @@ function scoreBadgeStyle(score) {
   return "bg-slate-100 text-slate-700 border-slate-200";
 }
 
+function evidenceTone(status) {
+  if (status === "observed") return "green";
+  if (status === "imported") return "blue";
+  if (status === "modeled") return "amber";
+  return "red";
+}
+
 export default function Discover() {
   const [searchParams] = useSearchParams();
   const [countries, setCountries] = useState([]);
-  const [selectedCountry, setSelectedCountry] = useState(
-    searchParams.get("country") || "US"
-  );
-  const [industry, setIndustry] = useState(
-    searchParams.get("industry") || "Personal Finance"
-  );
+  const [selectedCountry, setSelectedCountry] = useState(searchParams.get("country") || "US");
+  const [industry, setIndustry] = useState(searchParams.get("industry") || "Personal Finance");
+  const [businessModel, setBusinessModel] = useState("");
+  const [searchIntent, setSearchIntent] = useState("");
+  const [minSeverity, setMinSeverity] = useState("");
   const [niches, setNiches] = useState([]);
   const [scores, setScores] = useState({});
   const [estimates, setEstimates] = useState({});
+  const [evidences, setEvidences] = useState({});
   const [pageviews, setPageviews] = useState(50000);
   const [adDensity, setAdDensity] = useState("standard");
   const [loading, setLoading] = useState(false);
@@ -38,11 +47,15 @@ export default function Discover() {
 
   useEffect(() => {
     loadNiches(selectedCountry);
-  }, [selectedCountry]);
+  }, [selectedCountry, businessModel, searchIntent, minSeverity]);
 
   async function loadNiches(country) {
     try {
-      const data = await api.listNiches(country);
+      const data = await api.listNiches(country, {
+        businessModel,
+        searchIntent,
+        minSeverity,
+      });
       setNiches(data);
     } catch (e) {
       setError(e.message);
@@ -58,6 +71,9 @@ export default function Discover() {
       await api.discoverNiches({
         industry: industry.trim(),
         target_country: selectedCountry,
+        business_model: businessModel || null,
+        search_intent: searchIntent || null,
+        min_severity: minSeverity ? Number(minSeverity) : null,
       });
       await loadNiches(selectedCountry);
     } catch (e) {
@@ -91,6 +107,15 @@ export default function Discover() {
     }
   }
 
+  async function handleEvidence(nicheId) {
+    try {
+      const res = await api.getNicheEvidence(nicheId);
+      setEvidences((prev) => ({ ...prev, [nicheId]: res }));
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+
   const countryList = countries.length ? countries : DEFAULT_COUNTRIES;
 
   return (
@@ -100,11 +125,10 @@ export default function Discover() {
           Niche Discovery Workspace
         </h1>
         <p className="text-sm text-slate-600">
-          Generate country-isolated niche candidates, calculate opportunity scores, and model RPM scenarios.
+          Filter by business model, search intent, and severity—and inspect whether each signal is observed, imported, modeled, or missing.
         </p>
       </div>
 
-      {/* Discovery Form */}
       <Card>
         <form onSubmit={handleDiscover} className="flex flex-col gap-3 sm:flex-row">
           <input
@@ -154,6 +178,15 @@ export default function Discover() {
             </button>
           ))}
         </div>
+
+        <ResearchFilters
+          businessModel={businessModel}
+          setBusinessModel={setBusinessModel}
+          searchIntent={searchIntent}
+          setSearchIntent={setSearchIntent}
+          minSeverity={minSeverity}
+          setMinSeverity={setMinSeverity}
+        />
       </Card>
 
       {error && (
@@ -162,7 +195,6 @@ export default function Discover() {
         </div>
       )}
 
-      {/* Traffic & Ad Density Bar */}
       <Card className="flex flex-col justify-between gap-4 md:flex-row md:items-center" padding="p-5">
         <div className="flex-1">
           <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -200,24 +232,23 @@ export default function Discover() {
         </div>
       </Card>
 
-      {/* Niche Cards */}
       {niches.length === 0 ? (
-        <Card className="border-dashed text-center text-slate-500 py-12">
-          No niches saved for <strong>{selectedCountry}</strong> yet. Pick an industry above and click{" "}
-          <strong>Discover Niches</strong>.
+        <Card className="border-dashed py-12 text-center text-slate-500">
+          No niches match these filters in <strong>{selectedCountry}</strong> yet.
         </Card>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {niches.map((niche) => {
             const score = scores[niche.id];
             const est = estimates[niche.id];
+            const evidence = evidences[niche.id];
             return (
               <Card key={niche.id} className="flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">
-                        {niche.industry} · {niche.target_country}
+                        {niche.industry} · {niche.target_country} · {niche.search_intent}
                       </span>
                       <h2 className="mt-0.5 text-lg font-bold text-slate-900">{niche.name}</h2>
                     </div>
@@ -241,6 +272,23 @@ export default function Discover() {
                         <span className="font-semibold">Tool Idea:</span>{" "}
                         {niche.problems[0].potential_solution}
                       </div>
+                    </div>
+                  )}
+
+                  {evidence && (
+                    <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                      <div className="text-xs font-semibold text-slate-800">Data Provenance</div>
+                      {evidence.items.map((item) => (
+                        <div key={item.dimension} className="flex items-start justify-between gap-2 text-xs">
+                          <div>
+                            <span className="font-medium text-slate-800">{item.dimension}:</span>{" "}
+                            <span className="text-slate-600">{item.detail}</span>
+                          </div>
+                          <Badge tone={evidenceTone(item.status)} className="shrink-0 capitalize">
+                            {item.status}
+                          </Badge>
+                        </div>
+                      ))}
                     </div>
                   )}
 
@@ -289,7 +337,7 @@ export default function Discover() {
                     onClick={() => handleScore(niche.id)}
                     className="flex-1 bg-slate-900 hover:bg-slate-800"
                   >
-                    Calculate Score
+                    Score
                   </Button>
                   <Button
                     type="button"
@@ -297,7 +345,15 @@ export default function Discover() {
                     onClick={() => handleEstimate(niche.id)}
                     className="flex-1"
                   >
-                    <BarChart3 className="h-3.5 w-3.5" /> Estimate RPM
+                    <BarChart3 className="h-3.5 w-3.5" /> RPM
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => handleEvidence(niche.id)}
+                  >
+                    <FileSearch className="h-3.5 w-3.5" /> Evidence
                   </Button>
                   <a
                     href={api.exportCsvUrl(niche.id)}

@@ -9,7 +9,13 @@ COUNTRY_CONTEXT = {
 }
 
 
-def generate_niche_ideas(industry: str, target_country: str) -> list[dict]:
+def generate_niche_ideas(
+    industry: str,
+    target_country: str,
+    business_model: str | None = None,
+    search_intent: str | None = None,
+    min_severity: int | None = None,
+) -> list[dict]:
     ind_clean = industry.strip()
     key = ind_clean.lower()
     country = target_country.strip().upper()
@@ -104,4 +110,20 @@ def generate_niche_ideas(industry: str, target_country: str) -> list[dict]:
             },
         ]
 
-    return [{**item, "industry": ind_clean, "target_country": country} for item in templates]
+    filtered = templates
+    if business_model:
+        bm = business_model.strip().lower()
+        matches = [t for t in filtered if bm in t["monetization_type"].lower()]
+        if matches:
+            filtered = matches
+    if search_intent:
+        si = search_intent.strip().lower()
+        matches = [t for t in filtered if t["search_intent"].lower() == si]
+        if matches:
+            filtered = matches
+    if min_severity is not None:
+        matches = [t for t in filtered if t["severity_score"] >= min_severity]
+        if matches:
+            filtered = matches
+
+    return [{**item, "industry": ind_clean, "target_country": country} for item in filtered]

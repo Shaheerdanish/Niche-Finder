@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session, joinedload
 from app.core.database import get_db
 from app.models.niche import Niche
@@ -11,6 +11,7 @@ from app.schemas.niche import (
     ProjectCreate,
     ProjectRead,
 )
+from app.services.evidence_engine import build_niche_evidence
 from app.services.niche_discovery import generate_niche_ideas
 
 router = APIRouter(tags=["Niches & Projects"])
@@ -32,7 +33,13 @@ def list_projects(db: Session = Depends(get_db)):
 
 @router.post("/niches/discover", response_model=list[NicheRead], status_code=201)
 def discover_niches(payload: NicheDiscoverRequest, db: Session = Depends(get_db)):
-    ideas = generate_niche_ideas(payload.industry, payload.target_country)
+    ideas = generate_niche_ideas(
+        payload.industry,
+        payload.target_country,
+        business_model=getattr(payload, "business_model", None),
+        search_intent=getattr(payload, "search_intent", None),
+        min_severity=getattr(payload, "min_severity", None),
+    )
     saved_niches: list[Niche] = []
 
     for idea in ideas:
@@ -82,10 +89,22 @@ def create_niche(payload: NicheCreate, db: Session = Depends(get_db)):
 
 
 @router.get("/niches", response_model=list[NicheRead])
-def list_niches(country: str | None = None, db: Session = Depends(get_db)):
+def list_niches(
+    country: str | None = None,
+    business_model: str | None = None,
+    search_intent: str | None = None,
+    min_severity: int | None = Query(default=None, ge=1, le=10),
+    db: Session = Depends(get_db),
+):
     query = db.query(Niche).options(joinedload(Niche.problems))
     if country:
         query = query.filter(Niche.target_country == country.upper())
+    if business_model:
+        query = query.filter(Niche.monetization_type.ilike(f"%{business_model.strip()}%"))
+    if search_intent:
+        query = query.filter(Niche.search_intent == search_intent.strip())
+    if min_severity is not None:
+        query = query.filter(Niche.problems.any(Problem.severity_score >= min_severity))
     return query.order_by(Niche.id.desc()).all()
 
 
@@ -100,3 +119,16 @@ def get_niche(niche_id: int, db: Session = Depends(get_db)):
     if not niche:
         raise HTTPException(status_code=404, detail="Niche not found")
     return niche
+
+
+@router.get("/niches/{niche_id}/evidence", response_model=None)
+def get_niche_evidence(niche_id: int, db: Session = Depends(get_db)):
+    niche = (
+        db.query(Niche)
+        .options(joinedload(Niche.problems))
+        .filter(Niche.id == niche_id)
+        .first()
+    )
+    if not niche:
+        raise HTTPException(status_code=404, detail="Niche not found")
+    return build_niche_evidence(niche)
