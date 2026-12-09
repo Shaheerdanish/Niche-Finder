@@ -24,6 +24,10 @@ export default function NicheReport() {
     );
   }
 
+  const related = PUBLIC_NICHE_PAGES.filter((p) => p.slug !== page.slug).slice(0, 3);
+  const countrySlug = page.country.toLowerCase();
+  const hasCountryGuide = ["us", "uk", "ca", "de"].includes(countrySlug);
+
   return (
     <PageContainer className="py-8 space-y-6">
       <SEOHead
@@ -36,7 +40,7 @@ export default function NicheReport() {
         items={[
           { label: "Home", to: "/" },
           { label: "Reports", to: "/reports" },
-          { label: page.country, to: `/countries/${page.country.toLowerCase()}` },
+          ...(hasCountryGuide ? [{ label: page.country, to: `/countries/${countrySlug}` }] : []),
           { label: page.title },
         ]}
       />
@@ -71,6 +75,25 @@ export default function NicheReport() {
           </Link>
         </div>
       </Card>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-bold text-slate-900">Related Niche Reports</h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {related.map((item) => (
+            <Link key={item.slug} to={item.path} className="group block">
+              <Card className="h-full transition group-hover:border-blue-400">
+                <div className="flex items-center justify-between">
+                  <Badge tone="blue">{item.country}</Badge>
+                  <span className="text-xs text-slate-500">{item.estRpm}</span>
+                </div>
+                <h3 className="mt-2 text-sm font-bold text-slate-900 group-hover:text-blue-600">
+                  {item.title}
+                </h3>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </section>
     </PageContainer>
   );
 }
