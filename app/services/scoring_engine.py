@@ -33,30 +33,30 @@ def calculate_niche_score(
     country: str,
     competitor_count: int,
 ) -> dict:
-    # 1. Search demand (0-20)
-    demand_pts = min(20.0, (monthly_searches / 20000) * 20.0) if monthly_searches is not None else 6.0
+    # Strict missing-data policy: unknown inputs contribute 0 and are marked missing
+    demand_norm = min(100.0, (monthly_searches / 20000) * 100.0) if monthly_searches is not None else 0.0
+    demand_pts = (demand_norm / 100.0) * WEIGHTS["search_demand"]
 
-    # 2. Advertiser value / CPC (0-20)
-    cpc_pts = min(20.0, (cpc_high / 8.0) * 20.0) if cpc_high is not None else 6.0
+    cpc_norm = min(100.0, (cpc_high / 8.0) * 100.0) if cpc_high is not None else 0.0
+    cpc_pts = (cpc_norm / 100.0) * WEIGHTS["advertiser_value"]
 
-    # 3. SEO competitiveness: higher score = easier to rank (0-20)
-    seo_pts = max(0.0, ((100 - seo_difficulty) / 100.0) * 20.0) if seo_difficulty is not None else 10.0
+    seo_norm = max(0.0, float(100 - seo_difficulty)) if seo_difficulty is not None else 0.0
+    seo_pts = (seo_norm / 100.0) * WEIGHTS["seo_competitiveness"]
 
-    # 4. Problem severity (0-15)
-    problem_pts = min(15.0, ((avg_problem_severity or 6.0) / 10.0) * 15.0)
+    sev_norm = min(100.0, (avg_problem_severity / 10.0) * 100.0) if avg_problem_severity is not None else 0.0
+    problem_pts = (sev_norm / 100.0) * WEIGHTS["problem_severity"]
 
-    # 5. Growth and trends (0-10)
-    trend_pts = min(10.0, (trend_index / 100.0) * 10.0) if trend_index is not None else 4.0
+    trend_norm = min(100.0, float(trend_index)) if trend_index is not None else 0.0
+    trend_pts = (trend_norm / 100.0) * WEIGHTS["growth_trends"]
 
-    # 6. Monetization diversity (0-10)
-    monetization_pts = min(10.0, max(1, monetization_count) * 4.0)
+    mon_norm = min(100.0, max(1, monetization_count) * 40.0)
+    monetization_pts = (mon_norm / 100.0) * WEIGHTS["monetization_diversity"]
 
-    # 7. Geographic opportunity (0-5)
     geo_pts = TIER1_GEO_SCORES.get(country.upper(), 3.0)
+    geo_norm = (geo_pts / WEIGHTS["geographic_opportunity"]) * 100.0
 
     total = round(demand_pts + cpc_pts + seo_pts + problem_pts + trend_pts + monetization_pts + geo_pts, 1)
 
-    # Evidence Confidence (0-100): measures how much real data backs the score
     signals = [
         monthly_searches is not None,
         cpc_high is not None,
@@ -66,6 +66,72 @@ def calculate_niche_score(
         competitor_count > 0,
     ]
     confidence = round((sum(signals) / len(signals)) * 100.0, 1)
+
+    explainability = [
+        {
+            "dimension": "Search Demand",
+            "raw_input": monthly_searches,
+            "normalized_score": round(demand_norm, 1),
+            "weight": WEIGHTS["search_demand"],
+            "contribution": round(demand_pts, 1),
+            "source": "Keyword metrics" if monthly_searches is not None else "Missing (no score assigned)",
+            "data_status": "observed" if monthly_searches is not None else "missing",
+        },
+        {
+            "dimension": "Advertiser Value (CPC)",
+            "raw_input": cpc_high,
+            "normalized_score": round(cpc_norm, 1),
+            "weight": WEIGHTS["advertiser_value"],
+            "contribution": round(cpc_pts, 1),
+            "source": "Keyword CPC" if cpc_high is not None else "Missing (no score assigned)",
+            "data_status": "observed" if cpc_high is not None else "missing",
+        },
+        {
+            "dimension": "SEO Competitiveness",
+            "raw_input": seo_difficulty,
+            "normalized_score": round(seo_norm, 1),
+            "weight": WEIGHTS["seo_competitiveness"],
+            "contribution": round(seo_pts, 1),
+            "source": "SEO difficulty metric" if seo_difficulty is not None else "Missing (no score assigned)",
+            "data_status": "observed" if seo_difficulty is not None else "missing",
+        },
+        {
+            "dimension": "Problem Severity",
+            "raw_input": round(avg_problem_severity, 1) if avg_problem_severity is not None else None,
+            "normalized_score": round(sev_norm, 1),
+            "weight": WEIGHTS["problem_severity"],
+            "contribution": round(problem_pts, 1),
+            "source": "Niche problem rubric" if avg_problem_severity is not None else "Missing",
+            "data_status": "modeled" if avg_problem_severity is not None else "missing",
+        },
+        {
+            "dimension": "Growth & Trends",
+            "raw_input": trend_index,
+            "normalized_score": round(trend_norm, 1),
+            "weight": WEIGHTS["growth_trends"],
+            "contribution": round(trend_pts, 1),
+            "source": "Google Trends" if trend_index is not None else "Missing (no score assigned)",
+            "data_status": "observed" if trend_index is not None else "missing",
+        },
+        {
+            "dimension": "Monetization Diversity",
+            "raw_input": monetization_count,
+            "normalized_score": round(mon_norm, 1),
+            "weight": WEIGHTS["monetization_diversity"],
+            "contribution": round(monetization_pts, 1),
+            "source": "Niche monetization tags",
+            "data_status": "modeled",
+        },
+        {
+            "dimension": "Geographic Opportunity",
+            "raw_input": country.upper(),
+            "normalized_score": round(geo_norm, 1),
+            "weight": WEIGHTS["geographic_opportunity"],
+            "contribution": round(geo_pts, 1),
+            "source": "Tier-1 country index",
+            "data_status": "observed",
+        },
+    ]
 
     return {
         "opportunity_score": total,
@@ -81,4 +147,5 @@ def calculate_niche_score(
             "geographic_opportunity": round(geo_pts, 1),
         },
         "weights": WEIGHTS,
+        "explainability": explainability,
     }

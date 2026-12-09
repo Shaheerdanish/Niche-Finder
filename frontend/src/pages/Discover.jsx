@@ -7,6 +7,8 @@ import Card from "../components/common/card";
 import Button from "../components/common/Button";
 import Badge from "../components/common/Badge";
 import ResearchFilters from "../components/discovery/ResearchFilters";
+import ScoreExplainability from "../components/competitors/ScoreExplainability";
+import CompetitorPanel from "../components/competitors/CompetitorPanel";
 import { DEFAULT_COUNTRIES, INDUSTRIES } from "../data/publicNiches";
 
 function scoreBadgeStyle(score) {
@@ -35,6 +37,7 @@ export default function Discover() {
   const [scores, setScores] = useState({});
   const [estimates, setEstimates] = useState({});
   const [evidences, setEvidences] = useState({});
+  const [openCompetitors, setOpenCompetitors] = useState({});
   const [pageviews, setPageviews] = useState(50000);
   const [adDensity, setAdDensity] = useState("standard");
   const [loading, setLoading] = useState(false);
@@ -85,8 +88,14 @@ export default function Discover() {
 
   async function handleScore(nicheId) {
     try {
-      const res = await api.calculateScore(nicheId, selectedCountry);
-      setScores((prev) => ({ ...prev, [nicheId]: res }));
+      const [res, exp] = await Promise.all([
+        api.calculateScore(nicheId, selectedCountry),
+        api.explainScore(nicheId, selectedCountry),
+      ]);
+      setScores((prev) => ({
+        ...prev,
+        [nicheId]: { ...res, explainability: exp.explainability },
+      }));
     } catch (e) {
       setError(e.message);
     }
@@ -125,7 +134,7 @@ export default function Discover() {
           Niche Discovery Workspace
         </h1>
         <p className="text-sm text-slate-600">
-          Filter by business model, search intent, and severity—and inspect whether each signal is observed, imported, modeled, or missing.
+          Filter by business model, search intent, and severity—and inspect score breakdowns, competitor gaps, and data provenance.
         </p>
       </div>
 
@@ -309,6 +318,14 @@ export default function Discover() {
                     </div>
                   )}
 
+                  {score?.explainability && (
+                    <ScoreExplainability explainability={score.explainability} />
+                  )}
+
+                  {openCompetitors[niche.id] && (
+                    <CompetitorPanel nicheId={niche.id} country={selectedCountry} />
+                  )}
+
                   {est && (
                     <div className="grid grid-cols-3 gap-2 pt-2 text-center">
                       <div className="rounded-xl border border-slate-100 bg-slate-50 p-2.5">
@@ -354,6 +371,19 @@ export default function Discover() {
                     onClick={() => handleEvidence(niche.id)}
                   >
                     <FileSearch className="h-3.5 w-3.5" /> Evidence
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      setOpenCompetitors((prev) => ({
+                        ...prev,
+                        [niche.id]: !prev[niche.id],
+                      }))
+                    }
+                  >
+                    Competitors
                   </Button>
                   <a
                     href={api.exportCsvUrl(niche.id)}

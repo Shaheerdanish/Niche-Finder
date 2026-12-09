@@ -31,6 +31,12 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ niche_id: nicheId, country }),
     }),
+  explainScore: (nicheId, country) =>
+    request(`/scores/${nicheId}/explain?country=${country}`),
+  listCompetitors: (nicheId, country) =>
+    request(`/competitors?niche_id=${nicheId}&country=${country}`),
+  analyzeCompetitor: (payload) =>
+    request("/competitors/analyze", { method: "POST", body: JSON.stringify(payload) }),
   estimateRevenue: (payload) =>
     request("/revenue/estimate", { method: "POST", body: JSON.stringify(payload) }),
   exportCsvUrl: (nicheId) => `${API_BASE}/reports/${nicheId}/export`,
