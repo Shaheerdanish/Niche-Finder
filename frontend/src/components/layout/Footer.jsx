@@ -14,11 +14,13 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-5 text-xs font-medium text-slate-600">
-            <Link to="/discover" className="hover:text-slate-900">Discover</Link>
-            <Link to="/compare" className="hover:text-slate-900">Compare</Link>
+          <div className="flex flex-wrap gap-4 text-xs font-medium text-slate-600">
             <Link to="/methodology" className="hover:text-slate-900">Methodology</Link>
-            <Link to="/about" className="hover:text-slate-900">About</Link>
+            <Link to="/data-sources" className="hover:text-slate-900">Data Sources</Link>
+            <Link to="/disclaimer" className="hover:text-slate-900">Disclaimer</Link>
+            <Link to="/privacy-policy" className="hover:text-slate-900">Privacy</Link>
+            <Link to="/terms-of-service" className="hover:text-slate-900">Terms</Link>
+            <Link to="/contact" className="hover:text-slate-900">Contact</Link>
           </div>
         </div>
       </PageContainer>
