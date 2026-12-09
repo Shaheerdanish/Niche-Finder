@@ -1,13 +1,19 @@
-const PROD_API_FALLBACK =
+const VERCEL_API =
   "https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/api/v1";
 
-const isLocalhost =
-  typeof window !== "undefined" &&
-  ["localhost", "127.0.0.1"].includes(window.location.hostname);
+function getApiBase() {
+  if (typeof window === "undefined") return VERCEL_API;
+  const host = window.location.hostname;
+  if (host === "localhost" || host === "127.0.0.1") {
+    return "http://127.0.0.1:8000/api/v1";
+  }
+  if (host.endsWith(".vercel.app")) {
+    return "/api/v1";
+  }
+  return VERCEL_API;
+}
 
-const API_BASE =
-  import.meta.env.VITE_API_URL ||
-  (isLocalhost ? "http://127.0.0.1:8000/api/v1" : PROD_API_FALLBACK);
+const API_BASE = getApiBase();
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
