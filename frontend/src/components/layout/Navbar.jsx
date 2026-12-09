@@ -6,6 +6,7 @@ import Button from "../common/Button";
 
 const NAV_ITEMS = [
   { label: "Discover", to: "/discover" },
+  { label: "Reports", to: "/reports" },
   { label: "RPM Calculator", to: "/website-rpm-calculator" },
   { label: "Compare", to: "/compare" },
   { label: "Methodology", to: "/methodology" },

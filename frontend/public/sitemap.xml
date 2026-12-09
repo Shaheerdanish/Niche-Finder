@@ -5,6 +5,46 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/discover</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/reports</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/website-rpm-calculator</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/compare</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/methodology</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/about</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/countries/us</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/countries/uk</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/countries/ca</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/countries/de</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/niches/uk-freelance-tax-calculator</loc>
     <priority>0.8</priority>
   </url>
@@ -14,18 +54,6 @@
   </url>
   <url>
     <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/niches/ca-mortgage-land-transfer-calculator</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/niches/de-b2b-saas-vat-invoice-generator</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/niches/us-llc-formation-cost-estimator</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/niches/eu-remote-work-tax-comparison</loc>
     <priority>0.8</priority>
   </url>
 </urlset>

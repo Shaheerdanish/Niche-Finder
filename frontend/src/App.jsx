@@ -3,6 +3,8 @@ import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Home from "./pages/Home";
 import Discover from "./pages/Discover";
+import ReportsPage from "./pages/ReportsPage";
+import CountryPage from "./pages/CountryPage";
 import RevenueSimulatorPage from "./pages/RevenueSimulatorPage";
 import Compare from "./pages/Compare";
 import Methodology from "./pages/Methodology";
@@ -18,6 +20,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/discover" element={<Discover />} />
+            <Route path="/reports" element={<ReportsPage />} />
+            <Route path="/countries/:countryCode" element={<CountryPage />} />
             <Route path="/website-rpm-calculator" element={<RevenueSimulatorPage />} />
             <Route path="/compare" element={<Compare />} />
             <Route path="/methodology" element={<Methodology />} />
