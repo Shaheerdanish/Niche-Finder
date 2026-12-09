@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import PageContainer from "../components/layout/PageContainer";
-import Card from "../components/common/card";
+import Card from "../components/common/Card";
 
 export default function About() {
   useEffect(() => {

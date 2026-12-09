@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import PageContainer from "../components/layout/PageContainer";
 import Button from "../components/common/Button";
-import Card from "../components/common/card";
+import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
 import { DEFAULT_COUNTRIES, INDUSTRIES, PUBLIC_NICHE_PAGES } from "../data/publicNiches";
 
@@ -41,7 +41,7 @@ const HOW_IT_WORKS = [
 const FAQS = [
   {
     q: "Are RPM and revenue figures guaranteed?",
-    a: "No. All RPM and monthly revenue numbers are illustrative scenarios based on Tier-1 industry benchmarks, traffic volume, and ad density—not guaranteed ad earnings.",
+    a: "No. All RPM and monthly revenue numbers are illustrative scenarios based on Tier-1 industry benchmarks, traffic volume, and ad densityâ€”not guaranteed ad earnings.",
   },
   {
     q: "Why does NichePulse separate Opportunity Score from Evidence Confidence?",
@@ -59,7 +59,7 @@ export default function Home() {
   const [country, setCountry] = useState("US");
 
   useEffect(() => {
-    document.title = "NichePulse — Free High-RPM Website Niche Finder (US, UK, CA, EU)";
+    document.title = "NichePulse â€” Free High-RPM Website Niche Finder (US, UK, CA, EU)";
   }, []);
 
   function handleStart(e) {
@@ -85,7 +85,7 @@ export default function Home() {
             </h1>
             <p className="mx-auto max-w-2xl text-sm text-slate-300 sm:text-base">
               Evaluate country-specific demand, SEO competitiveness, and transparent revenue scenarios
-              across North America and Europe—without guesswork.
+              across North America and Europeâ€”without guesswork.
             </p>
 
             <form
@@ -212,7 +212,7 @@ export default function Home() {
             <ShieldCheck className="h-5 w-5 text-emerald-600" />
             <h3 className="mt-3 text-base font-bold text-slate-900">Transparent Confidence</h3>
             <p className="mt-1.5 text-sm text-slate-600">
-              Opportunity Score (0–100) is always paired with Evidence Confidence (0–100%).
+              Opportunity Score (0â€“100) is always paired with Evidence Confidence (0â€“100%).
             </p>
           </Card>
           <Card>

@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { BarChart3, Download, FileSearch, Globe2, Lightbulb, ShieldCheck, Sparkles } from "lucide-react";
 import { api } from "../api";
 import PageContainer from "../components/layout/PageContainer";
-import Card from "../components/common/card";
+import Card from "../components/common/Card";
 import Button from "../components/common/Button";
 import Badge from "../components/common/Badge";
 import ResearchFilters from "../components/discovery/ResearchFilters";
@@ -134,7 +134,7 @@ export default function Discover() {
           Niche Discovery Workspace
         </h1>
         <p className="text-sm text-slate-600">
-          Filter by business model, search intent, and severity—and inspect score breakdowns, competitor gaps, and data provenance.
+          Filter by business model, search intent, and severityâ€”and inspect score breakdowns, competitor gaps, and data provenance.
         </p>
       </div>
 
@@ -257,7 +257,7 @@ export default function Discover() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">
-                        {niche.industry} · {niche.target_country} · {niche.search_intent}
+                        {niche.industry} Â· {niche.target_country} Â· {niche.search_intent}
                       </span>
                       <h2 className="mt-0.5 text-lg font-bold text-slate-900">{niche.name}</h2>
                     </div>

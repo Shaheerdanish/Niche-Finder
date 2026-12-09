@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import PageContainer from "../components/layout/PageContainer";
-import Card from "../components/common/card";
+import Card from "../components/common/Card";
 
 const WEIGHTS = [
   ["Search Demand", "20%"],
@@ -48,7 +48,7 @@ export default function Methodology() {
             <strong>Evidence Confidence:</strong> Tracks how much of a score is backed by observed or imported data versus modeled defaults.
           </p>
           <p className="text-sm text-slate-600">
-            <strong>RPM Scenarios:</strong> Low, Medium, and High estimates are illustrative projections—never guaranteed ad earnings.
+            <strong>RPM Scenarios:</strong> Low, Medium, and High estimates are illustrative projectionsâ€”never guaranteed ad earnings.
           </p>
         </Card>
       </div>

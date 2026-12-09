@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { api } from "../api";
 import PageContainer from "../components/layout/PageContainer";
-import Card from "../components/common/card";
+import Card from "../components/common/Card";
 import { DEFAULT_COUNTRIES } from "../data/publicNiches";
 
 export default function Compare() {
@@ -32,7 +32,7 @@ export default function Compare() {
         >
           {DEFAULT_COUNTRIES.map((c) => (
             <option key={c.code} value={c.code}>
-              {c.code} — {c.name}
+              {c.code} â€” {c.name}
             </option>
           ))}
         </select>

@@ -1,7 +1,7 @@
 ﻿import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import PageContainer from "../components/layout/PageContainer";
-import Card from "../components/common/card";
+import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
 import { PUBLIC_NICHE_PAGES } from "../data/publicNiches";
 
