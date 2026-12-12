@@ -5,7 +5,7 @@ import PageContainer from "../components/layout/PageContainer";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
 import Button from "../components/common/Button";
-import SEOHead from "../components/seo/SEOHEAD";
+import SEOHead from "../components/seo/SEOHead";
 import { getResearchHistory, getWatchlist, toggleWatchlist } from "../utils/watchlist";
 
 export default function WatchlistPage() {
