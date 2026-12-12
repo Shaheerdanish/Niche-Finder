@@ -3,7 +3,8 @@ import PageContainer from "../components/layout/PageContainer";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
 import Button from "../components/common/Button";
-import SEOHead from "../components/seo/SEOHEAD";
+import AdSlot from "../components/common/AdSlot";
+import SEOHead from "../components/seo/SEOHead";
 import Breadcrumbs from "../components/seo/Breadcrumbs";
 import { PUBLIC_NICHE_PAGES } from "../data/publicNiches";
 
@@ -75,6 +76,9 @@ export default function NicheReport() {
           </Link>
         </div>
       </Card>
+
+      {/* Non-intrusive Ad Placement */}
+      <AdSlot adKey="ed538d6117bc872dda2a37e0bea59024" width={728} height={90} />
 
       <section className="space-y-3">
         <h2 className="text-lg font-bold text-slate-900">Related Niche Reports</h2>
