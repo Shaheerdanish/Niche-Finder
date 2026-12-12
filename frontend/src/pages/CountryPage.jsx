@@ -4,7 +4,8 @@ import PageContainer from "../components/layout/PageContainer";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
 import Button from "../components/common/Button";
-import SEOHead from "../components/seo/SEOHEAD";
+import AdSlot from "../components/common/AdSlot";
+import SEOHead from "../components/seo/SEOHead";
 import Breadcrumbs from "../components/seo/Breadcrumbs";
 import { COUNTRY_GUIDES } from "../data/countryGuides";
 import { PUBLIC_NICHE_PAGES } from "../data/publicNiches";
@@ -85,6 +86,9 @@ export default function CountryPage() {
           </div>
         </Card>
       </div>
+
+      {/* Non-intrusive Ad Placement */}
+      <AdSlot adKey="5e840e042f1a82bc83a912ad716a1630" width={300} height={250} />
 
       {relatedReports.length > 0 && (
         <Card className="space-y-3">

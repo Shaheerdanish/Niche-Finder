@@ -3,6 +3,7 @@ import { Calculator, DollarSign, Info } from "lucide-react";
 import PageContainer from "../components/layout/PageContainer";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
+import AdSlot from "../components/common/AdSlot";
 import { DEFAULT_COUNTRIES } from "../data/publicNiches";
 
 const INDUSTRY_RPM_BENCHMARKS = {
@@ -100,7 +101,7 @@ export default function RevenueSimulatorPage() {
             >
               {DEFAULT_COUNTRIES.map((c) => (
                 <option key={c.code} value={c.code}>
-                  {c.code} â€” {c.name}
+                  {c.code} — {c.name}
                 </option>
               ))}
             </select>
@@ -240,10 +241,13 @@ export default function RevenueSimulatorPage() {
             <Info className="h-4 w-4 shrink-0 text-blue-600 mt-0.5" />
             <p>
               <strong>Illustrative calculation only.</strong> Formula:{" "}
-              <code>Net Revenue = ((Pageviews / 1,000) Ã— Page RPM) + Affiliate Revenue âˆ’ Operating Costs</code>.
+              <code>Net Revenue = ((Pageviews / 1,000) × Page RPM) + Affiliate Revenue − Operating Costs</code>.
               Actual results depend on traffic quality, user country, ad network, content format, and seasonality.
             </p>
           </Card>
+
+          {/* Non-intrusive Ad Placement */}
+          <AdSlot adKey="YOUR_ADSTERRA_KEY" width={728} height={90} />
         </div>
       </div>
     </PageContainer>
