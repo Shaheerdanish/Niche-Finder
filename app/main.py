@@ -38,7 +38,7 @@ allowed_origins = os.getenv(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[origin.strip() for origin in allowed_origins if origin.strip()],
-    allow_origin_regex=r"https://.*\.(pages\.dev|workers\.dev|vercel\.app)",
+    allow_origin_regex=r"https://.*\.(pages\.dev|workers\.dev|vercel\.app|netlify\.app)",
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type"],
