@@ -5,7 +5,7 @@
 
 [[redirects]]
   from = "/api/*"
-  to = "https://niche-finder-g1nmd3o92-niches-finder-dasboards.vercel.app/api/:splat"
+  to = "https://niche-finder-no92uw7bt-niches-finder-dasboards.vercel.app/api/:splat"
   status = 200
   force = true
 

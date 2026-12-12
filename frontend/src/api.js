@@ -1,5 +1,5 @@
 const VERCEL_API =
-  "https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/api/v1";
+  "https://niche-finder-no92uw7bt-niches-finder-dasboards.vercel.app/api/v1";
 
 function getApiBase() {
   if (typeof window === "undefined") return VERCEL_API;
