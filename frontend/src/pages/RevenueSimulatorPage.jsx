@@ -247,7 +247,7 @@ export default function RevenueSimulatorPage() {
           </Card>
 
           {/* Non-intrusive Ad Placement */}
-          <AdSlot adKey="YOUR_ADSTERRA_KEY" width={728} height={90} />
+          <AdSlot adKey="5e840e042f1a82bc83a912ad716a1630" width={300} height={250} />
         </div>
       </div>
     </PageContainer>
