@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import PageContainer from "../components/layout/PageContainer";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
-import SEOHead from "../components/seo/SEOHead";
+import SEOHead from "../components/seo/SEOHEAD";
 import { PUBLIC_NICHE_PAGES } from "../data/publicNiches";
 import { COUNTRY_GUIDES } from "../data/countryGuides";
 
