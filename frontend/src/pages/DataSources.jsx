@@ -1,6 +1,6 @@
 import PageContainer from "../components/layout/PageContainer";
 import Card from "../components/common/Card";
-import SEOHead from "../components/seo/SEOHead";
+import SEOHead from "../components/seo/SEOHEAD";
 
 export default function DataSources() {
   return (

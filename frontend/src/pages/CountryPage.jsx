@@ -5,7 +5,7 @@ import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
 import Button from "../components/common/Button";
 import AdSlot from "../components/common/AdSlot";
-import SEOHead from "../components/seo/SEOHead";
+import SEOHead from "../components/seo/SEOHEAD";
 import Breadcrumbs from "../components/seo/Breadcrumbs";
 import { COUNTRY_GUIDES } from "../data/countryGuides";
 import { PUBLIC_NICHE_PAGES } from "../data/publicNiches";
