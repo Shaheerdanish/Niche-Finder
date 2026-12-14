@@ -10,7 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import PageContainer from "../components/layout/PageContainer";
-import SEOHead from "../components/seo/SEOHead";
+import SEOHead from "../components/seo/SEOHEAD";
 import Button from "../components/common/Button";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";

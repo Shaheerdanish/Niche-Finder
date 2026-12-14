@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { api } from "../api";
 import PageContainer from "../components/layout/PageContainer";
-import SEOHead from "../components/seo/SEOHead";
+import SEOHead from "../components/seo/SEOHEAD";
 import Card from "../components/common/Card";
 import Button from "../components/common/Button";
 import Badge from "../components/common/Badge";

@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from "react";
 import { api } from "../api";
 import PageContainer from "../components/layout/PageContainer";
-import SEOHead from "../components/seo/SEOHead";
+import SEOHead from "../components/seo/SEOHEAD";
 import Card from "../components/common/Card";
 import { DEFAULT_COUNTRIES } from "../data/publicNiches";
 

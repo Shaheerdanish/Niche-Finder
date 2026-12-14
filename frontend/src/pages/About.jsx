@@ -1,6 +1,6 @@
 ﻿import { useEffect } from "react";
 import PageContainer from "../components/layout/PageContainer";
-import SEOHead from "../components/seo/SEOHead";
+import SEOHead from "../components/seo/SEOHEAD";
 import Card from "../components/common/Card";
 
 export default function About() {

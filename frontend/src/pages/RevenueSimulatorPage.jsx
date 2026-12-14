@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from "react";
 import { Calculator, DollarSign, Info } from "lucide-react";
 import PageContainer from "../components/layout/PageContainer";
-import SEOHead from "../components/seo/SEOHead";
+import SEOHead from "../components/seo/SEOHEAD";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
 import AdSlot from "../components/common/AdSlot";
