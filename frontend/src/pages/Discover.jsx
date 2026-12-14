@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { api } from "../api";
 import PageContainer from "../components/layout/PageContainer";
+import SEOHead from "../components/seo/SEOHead";
 import Card from "../components/common/Card";
 import Button from "../components/common/Button";
 import Badge from "../components/common/Badge";
@@ -177,6 +178,7 @@ export default function Discover() {
 
   return (
     <PageContainer className="py-8 space-y-6">
+      <SEOHead title="Discover High-RPM Website Niches | NichePulse" description="Search and filter country-isolated website niches by business model, search intent, problem severity, and Opportunity Score." canonicalPath="/discover" />
       <div className="space-y-2">
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
           Niche Discovery Workspace

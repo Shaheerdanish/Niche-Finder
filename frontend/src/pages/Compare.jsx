@@ -1,6 +1,7 @@
 ﻿import { useEffect, useState } from "react";
 import { api } from "../api";
 import PageContainer from "../components/layout/PageContainer";
+import SEOHead from "../components/seo/SEOHead";
 import Card from "../components/common/Card";
 import { DEFAULT_COUNTRIES } from "../data/publicNiches";
 
@@ -18,6 +19,7 @@ export default function Compare() {
 
   return (
     <PageContainer className="py-8 space-y-6">
+      <SEOHead title="Compare Website Niches Side by Side | NichePulse" description="Compare Opportunity Score, Evidence Confidence, and modeled RPM scenarios across profitable website niches." canonicalPath="/compare" />
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Compare Saved Niches</h1>
@@ -32,7 +34,7 @@ export default function Compare() {
         >
           {DEFAULT_COUNTRIES.map((c) => (
             <option key={c.code} value={c.code}>
-              {c.code} â€” {c.name}
+              {c.code}  -  {c.name}
             </option>
           ))}
         </select>

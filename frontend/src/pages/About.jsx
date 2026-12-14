@@ -1,5 +1,6 @@
 ﻿import { useEffect } from "react";
 import PageContainer from "../components/layout/PageContainer";
+import SEOHead from "../components/seo/SEOHead";
 import Card from "../components/common/Card";
 
 export default function About() {
@@ -9,6 +10,7 @@ export default function About() {
 
   return (
     <PageContainer className="py-8 space-y-6">
+      <SEOHead title="About NichePulse | NichePulse" description="About NichePulse: our mission to help publishers research country-isolated, high-RPM website niches with transparent evidence." canonicalPath="/about" />
       <div>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">About NichePulse</h1>
         <p className="mt-1 text-sm text-slate-600">

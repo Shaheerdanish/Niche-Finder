@@ -1,6 +1,7 @@
 ﻿import { useEffect, useState } from "react";
 import { Calculator, DollarSign, Info } from "lucide-react";
 import PageContainer from "../components/layout/PageContainer";
+import SEOHead from "../components/seo/SEOHead";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
 import AdSlot from "../components/common/AdSlot";
@@ -87,6 +88,7 @@ export default function RevenueSimulatorPage() {
 
   return (
     <PageContainer className="py-8 space-y-6">
+      <SEOHead title="Website RPM & Profitability Simulator | NichePulse" description="Model Low, Medium, and High display-ad RPM, affiliate income, and operating costs across Tier-1 countries." canonicalPath="/website-rpm-calculator" />
       <div className="space-y-2">
         <Badge tone="blue">Hypothetical Model</Badge>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">

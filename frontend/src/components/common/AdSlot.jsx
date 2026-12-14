@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function AdSlot({ width = 728, height = 90 }) {
   const containerRef = useRef(null);
@@ -36,10 +37,16 @@ export default function AdSlot({ width = 728, height = 90 }) {
         Advertisement
       </span>
       <div
-        className="flex max-w-full items-center justify-center overflow-x-auto"
-        style={{ minHeight: `${height}px` }}
+        className="relative flex max-w-full items-center justify-center overflow-x-auto rounded-lg bg-slate-50"
+        style={{ width: `${width}px`, minHeight: `${height}px` }}
       >
-        {shouldLoad ? (
+        <div className="pointer-events-auto absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-xs text-slate-500">
+          <span>Looking for high-RPM country niches?</span>
+          <Link to="/discover" className="mt-0.5 font-semibold text-blue-600 hover:underline">
+            Try NichePulse Discover free →
+          </Link>
+        </div>
+        {shouldLoad && (
           <iframe
             title="Advertisement"
             src="/adsterra-banner.html"
@@ -48,13 +55,8 @@ export default function AdSlot({ width = 728, height = 90 }) {
             loading="lazy"
             frameBorder="0"
             scrolling="no"
-            style={{ border: 0, overflow: "hidden" }}
-          />
-        ) : (
-          <div
-            style={{ width: `${width}px`, height: `${height}px` }}
-            className="max-w-full rounded bg-slate-50"
-            aria-hidden="true"
+            className="relative z-10"
+            style={{ border: 0, overflow: "hidden", background: "transparent" }}
           />
         )}
       </div>

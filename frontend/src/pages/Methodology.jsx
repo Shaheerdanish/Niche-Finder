@@ -1,5 +1,6 @@
 ﻿import { useEffect } from "react";
 import PageContainer from "../components/layout/PageContainer";
+import SEOHead from "../components/seo/SEOHead";
 import Card from "../components/common/Card";
 
 const WEIGHTS = [
@@ -19,6 +20,7 @@ export default function Methodology() {
 
   return (
     <PageContainer className="py-8 space-y-6">
+      <SEOHead title="Scoring Methodology & Evidence Model | NichePulse" description="Learn how NichePulse calculates Opportunity Score (0-100), Evidence Confidence, and country-isolated RPM scenarios." canonicalPath="/methodology" />
       <div>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Methodology & Scoring</h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -48,7 +50,7 @@ export default function Methodology() {
             <strong>Evidence Confidence:</strong> Tracks how much of a score is backed by observed or imported data versus modeled defaults.
           </p>
           <p className="text-sm text-slate-600">
-            <strong>RPM Scenarios:</strong> Low, Medium, and High estimates are illustrative projectionsâ€”never guaranteed ad earnings.
+            <strong>RPM Scenarios:</strong> Low, Medium, and High estimates are illustrative projections - never guaranteed ad earnings.
           </p>
         </Card>
       </div>
