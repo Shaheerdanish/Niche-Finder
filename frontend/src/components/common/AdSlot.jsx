@@ -1,22 +1,26 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
-function resolveAdSrc({ variant, adKey, width, height }) {
-  if (variant === "native" || adKey === "b72b25fc34dd3d7b067958b73e43805c") {
-    return "/adsterra-native.html";
-  }
-  if (
-    (width === 300 && height === 250) ||
-    adKey === "5e840e042f1a82bc83a912ad716a1630"
-  ) {
-    return "/adsterra-300x250.html";
-  }
-  return "/adsterra-banner.html";
-}
+const FORMATS = {
+  native: { src: "/ads/native.html", width: "100%", height: 320, maxWidth: 728 },
+  banner728: { src: "/ads/banner-728.html", width: 728, height: 90, maxWidth: 728 },
+  banner300: { src: "/ads/banner-300.html", width: 300, height: 250, maxWidth: 300 },
+};
 
-export default function AdSlot({ variant = "banner", adKey, width = 728, height = 90 }) {
+export default function AdSlot({ variant, adKey, width = 728, height = 90 }) {
+  const { pathname } = useLocation();
   const containerRef = useRef(null);
   const [shouldLoad, setShouldLoad] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = (e) => setIsDesktop(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -41,7 +45,15 @@ export default function AdSlot({ variant = "banner", adKey, width = 728, height 
     return () => observer.disconnect();
   }, [shouldLoad]);
 
-  const src = resolveAdSrc({ variant, adKey, width, height });
+  let requested = "banner728";
+  if (variant === "native" || adKey === "b72b25fc34dd3d7b067958b73e43805c") {
+    requested = "native";
+  } else if ((width === 300 && height === 250) || adKey === "5e840e042f1a82bc83a912ad716a1630") {
+    requested = "banner300";
+  }
+
+  const effective = requested === "banner728" && !isDesktop ? "banner300" : requested;
+  const f = FORMATS[effective];
 
   return (
     <div
@@ -52,8 +64,8 @@ export default function AdSlot({ variant = "banner", adKey, width = 728, height 
         Advertisement
       </span>
       <div
-        className="relative flex max-w-full items-center justify-center overflow-x-auto rounded-lg bg-slate-50"
-        style={{ width: `${width}px`, minHeight: `${height}px` }}
+        className="relative flex w-full items-center justify-center overflow-hidden rounded-lg bg-slate-50"
+        style={{ maxWidth: `${f.maxWidth}px`, minHeight: `${f.height}px` }}
       >
         <div className="pointer-events-auto absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-xs text-slate-500">
           <span>Looking for high-RPM country niches?</span>
@@ -63,10 +75,11 @@ export default function AdSlot({ variant = "banner", adKey, width = 728, height 
         </div>
         {shouldLoad && (
           <iframe
+            key={`${pathname}-${effective}`}
             title="Advertisement"
-            src={src}
-            width={width}
-            height={height}
+            src={f.src}
+            width={f.width}
+            height={f.height}
             loading="lazy"
             frameBorder="0"
             scrolling="no"

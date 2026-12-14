@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import PageContainer from "../components/layout/PageContainer";
+import AdSlot from "../components/common/AdSlot";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
 import SEOHead from "../components/seo/SEOHEAD";
@@ -62,6 +63,7 @@ export default function ReportsPage() {
           ))}
         </div>
       </section>
+          <AdSlot variant="native" />
     </PageContainer>
   );
 }
