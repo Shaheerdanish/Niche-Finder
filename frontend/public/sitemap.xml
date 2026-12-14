@@ -1,71 +1,108 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/</loc>
+    <loc>https://niche-pulse.netlify.app/</loc>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/discover</loc>
+    <loc>https://niche-pulse.netlify.app/discover</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/reports</loc>
+    <loc>https://niche-pulse.netlify.app/reports</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/website-rpm-calculator</loc>
+    <loc>https://niche-pulse.netlify.app/website-rpm-calculator</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/compare</loc>
+    <loc>https://niche-pulse.netlify.app/compare</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/methodology</loc>
-    <priority>0.8</priority>
+    <loc>https://niche-pulse.netlify.app/watchlist</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/about</loc>
+    <loc>https://niche-pulse.netlify.app/methodology</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/countries/us</loc>
+    <loc>https://niche-pulse.netlify.app/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://niche-pulse.netlify.app/countries/us</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/countries/uk</loc>
+    <loc>https://niche-pulse.netlify.app/countries/uk</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/countries/ca</loc>
+    <loc>https://niche-pulse.netlify.app/countries/ca</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/countries/de</loc>
+    <loc>https://niche-pulse.netlify.app/countries/de</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/niches/uk-freelance-tax-calculator</loc>
+    <loc>https://niche-pulse.netlify.app/countries/fr</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/niches/us-insurance-deductible-calculator</loc>
+    <loc>https://niche-pulse.netlify.app/countries/nl</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/niches/ca-mortgage-land-transfer-calculator</loc>
+    <loc>https://niche-pulse.netlify.app/countries/es</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/niches/de-b2b-saas-vat-invoice-generator</loc>
+    <loc>https://niche-pulse.netlify.app/niches/uk-freelance-tax-calculator</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/niches/us-llc-formation-cost-estimator</loc>
+    <loc>https://niche-pulse.netlify.app/niches/us-insurance-deductible-calculator</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://niche-finder-n3s6rvk1l-niches-finder-dasboards.vercel.app/niches/eu-remote-work-tax-comparison</loc>
+    <loc>https://niche-pulse.netlify.app/niches/ca-mortgage-land-transfer-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://niche-pulse.netlify.app/niches/de-b2b-saas-vat-invoice-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://niche-pulse.netlify.app/niches/us-llc-formation-cost-estimator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://niche-pulse.netlify.app/niches/eu-remote-work-tax-comparison</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>

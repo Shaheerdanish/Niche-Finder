@@ -33,6 +33,11 @@ const DENSITY_MULTIPLIER = {
   high: 1.2,
 };
 
+function sanitizeNonNeg(val, fallback = 0) {
+  const num = Number(val);
+  return Number.isFinite(num) ? Math.max(0, num) : fallback;
+}
+
 export default function RevenueSimulatorPage() {
   const [country, setCountry] = useState("US");
   const [industry, setIndustry] = useState("Personal Finance");
@@ -50,17 +55,24 @@ export default function RevenueSimulatorPage() {
   const geoMult = COUNTRY_MULTIPLIER[country] ?? 0.7;
   const densMult = DENSITY_MULTIPLIER[adDensity] ?? 1.0;
 
-  const baseMed = customRpm !== "" ? Math.max(0, Number(customRpm)) : bench.med * geoMult * densMult;
-  const rpmLow = customRpm !== "" ? baseMed * 0.75 : bench.low * geoMult * densMult;
+  const safePageviews = sanitizeNonNeg(pageviews, 0);
+  const safeAffiliate = sanitizeNonNeg(affiliateRevenue, 0);
+  const safeCosts = sanitizeNonNeg(operatingCosts, 0);
+  const hasCustomRpm = customRpm !== "" && Number.isFinite(Number(customRpm));
+  const safeCustomRpm = hasCustomRpm ? Math.max(0, Number(customRpm)) : null;
+
+  const baseMed = safeCustomRpm !== null ? safeCustomRpm : bench.med * geoMult * densMult;
+  const rpmLow = safeCustomRpm !== null ? baseMed * 0.75 : bench.low * geoMult * densMult;
   const rpmMed = baseMed;
-  const rpmHigh = customRpm !== "" ? baseMed * 1.25 : bench.high * geoMult * densMult;
+  const rpmHigh = safeCustomRpm !== null ? baseMed * 1.25 : bench.high * geoMult * densMult;
 
   const calcScenario = (rpm) => {
-    const adGross = (pageviews / 1000) * rpm;
-    const totalGross = adGross + Math.max(0, Number(affiliateRevenue) || 0);
-    const net = totalGross - Math.max(0, Number(operatingCosts) || 0);
+    const safeRpm = sanitizeNonNeg(rpm, 0);
+    const adGross = (safePageviews / 1000) * safeRpm;
+    const totalGross = adGross + safeAffiliate;
+    const net = totalGross - safeCosts;
     return {
-      rpm: rpm.toFixed(2),
+      rpm: safeRpm.toFixed(2),
       adGross: adGross.toFixed(2),
       totalGross: totalGross.toFixed(2),
       net: net.toFixed(2),
@@ -101,7 +113,7 @@ export default function RevenueSimulatorPage() {
             >
               {DEFAULT_COUNTRIES.map((c) => (
                 <option key={c.code} value={c.code}>
-                  {c.code} — {c.name}
+                  {c.code} - {c.name}
                 </option>
               ))}
             </select>
@@ -123,16 +135,27 @@ export default function RevenueSimulatorPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600">
-              Monthly Pageviews: <span className="text-blue-600">{pageviews.toLocaleString()}</span>
-            </label>
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="pageviews-input" className="text-xs font-semibold text-slate-600">
+                Monthly Pageviews
+              </label>
+              <input
+                id="pageviews-input"
+                type="number"
+                min="0"
+                step="1000"
+                value={safePageviews}
+                onChange={(e) => setPageviews(sanitizeNonNeg(e.target.value, 0))}
+                className="w-28 rounded-lg border border-slate-300 px-2.5 py-1 text-right text-xs font-semibold text-blue-600"
+              />
+            </div>
             <input
               type="range"
               min="5000"
               max="500000"
               step="5000"
-              value={pageviews}
-              onChange={(e) => setPageviews(Number(e.target.value))}
+              value={Math.min(500000, Math.max(5000, safePageviews))}
+              onChange={(e) => setPageviews(sanitizeNonNeg(e.target.value, 5000))}
               className="mt-2 w-full accent-blue-600"
             />
           </div>
@@ -166,7 +189,14 @@ export default function RevenueSimulatorPage() {
               min="0"
               step="0.5"
               value={customRpm}
-              onChange={(e) => setCustomRpm(e.target.value)}
+              onChange={(e) => {
+                const raw = e.target.value;
+                if (raw === "") {
+                  setCustomRpm("");
+                } else {
+                  setCustomRpm(String(sanitizeNonNeg(raw, 0)));
+                }
+              }}
               placeholder={`Auto (${rpmMed.toFixed(2)})`}
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
@@ -179,8 +209,8 @@ export default function RevenueSimulatorPage() {
             <input
               type="number"
               min="0"
-              value={affiliateRevenue}
-              onChange={(e) => setAffiliateRevenue(Number(e.target.value))}
+              value={safeAffiliate}
+              onChange={(e) => setAffiliateRevenue(sanitizeNonNeg(e.target.value, 0))}
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <p className="mt-1 text-[11px] text-slate-500">
@@ -195,8 +225,8 @@ export default function RevenueSimulatorPage() {
             <input
               type="number"
               min="0"
-              value={operatingCosts}
-              onChange={(e) => setOperatingCosts(Number(e.target.value))}
+              value={safeCosts}
+              onChange={(e) => setOperatingCosts(sanitizeNonNeg(e.target.value, 0))}
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
@@ -230,7 +260,7 @@ export default function RevenueSimulatorPage() {
                   </div>
                   <div className="flex justify-between">
                     <span>Operating Costs:</span>
-                    <span className="font-medium text-rose-600">-${Number(operatingCosts || 0).toFixed(2)}</span>
+                    <span className="font-medium text-rose-600">-${safeCosts.toFixed(2)}</span>
                   </div>
                 </div>
               </Card>
@@ -241,7 +271,7 @@ export default function RevenueSimulatorPage() {
             <Info className="h-4 w-4 shrink-0 text-blue-600 mt-0.5" />
             <p>
               <strong>Illustrative calculation only.</strong> Formula:{" "}
-              <code>Net Revenue = ((Pageviews / 1,000) × Page RPM) + Affiliate Revenue − Operating Costs</code>.
+              <code>Net Revenue = ((Pageviews / 1,000) x Page RPM) + Affiliate Revenue - Operating Costs</code>.
               Actual results depend on traffic quality, user country, ad network, content format, and seasonality.
             </p>
           </Card>

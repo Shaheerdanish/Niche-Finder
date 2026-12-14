@@ -1,4 +1,4 @@
-export const COUNTRY_GUIDES = {
+﻿export const COUNTRY_GUIDES = {
   us: {
     code: "US",
     name: "United States",
@@ -62,5 +62,53 @@ export const COUNTRY_GUIDES = {
       "GmbH / UG formation cost and ongoing compliance checklists",
     ],
     monetization: "Display ads, German business-banking/accounting affiliates, and SaaS tools.",
+  },
+  fr: {
+    code: "FR",
+    name: "France",
+    currency: "EUR (€)",
+    title: "France Website Niche Research & High-RPM Opportunities (2026)",
+    description:
+      "Discover French website tool niches covering auto-entrepreneur URSSAF charges, TVA thresholds, and frais de notaire.",
+    overview:
+      "France features high search demand for clear, localized calculators explaining micro-entreprise social contributions, TVA regimes, and property closing costs.",
+    localDrivers: [
+      "Auto-entrepreneur / micro-entreprise URSSAF social charge and net-revenue calculators",
+      "Franchise en base de TVA threshold trackers and SASU vs. EURL comparisons",
+      "Frais de notaire and PTZ mortgage eligibility estimators",
+    ],
+    monetization: "French display ads, accounting/neobank affiliates, and real estate lead referrals.",
+  },
+  nl: {
+    code: "NL",
+    name: "Netherlands",
+    currency: "EUR (€)",
+    title: "Netherlands Website Niche Research & High-RPM Opportunities (2026)",
+    description:
+      "Analyze Dutch website niches including ZZP BTW/income tax, 30% ruling, and mortgage (hypotheek) calculators.",
+    overview:
+      "The Netherlands has strong English and Dutch search volume from freelancers (ZZP), expats, and homeowners navigating Box 1/Box 3 tax rules.",
+    localDrivers: [
+      "ZZP net-income, zelfstandigenaftrek, and BTW (KOR) threshold calculators",
+      "30% ruling expat salary and Box 3 wealth-tax impact estimators",
+      "Maximum hypotheek, NHG limit, and overdrachtsbelasting tools",
+    ],
+    monetization: "Display ads, Dutch bookkeeping SaaS affiliates, and expat financial services.",
+  },
+  es: {
+    code: "ES",
+    name: "Spain",
+    currency: "EUR (€)",
+    title: "Spain Website Niche Research & High-RPM Opportunities (2026)",
+    description:
+      "Explore Spanish market tool opportunities for autonomo cuota, Modelo 303 IVA/IRPF, and Beckham Law tax calculators.",
+    overview:
+      "Spain offers growing search volume for self-employed (autonomo) contribution brackets, regional ITP property taxes, and digital nomad visa tax tools.",
+    localDrivers: [
+      "Autonomo income-bracket cuota and net take-home pay simulators",
+      "Quarterly IVA (Modelo 303) and IRPF (Modelo 130) withholding estimators",
+      "Beckham Law vs. standard IRPF and regional ITP real estate cost calculators",
+    ],
+    monetization: "Display ads, Spanish gestoria/accounting SaaS affiliates, and expat tax referrals.",
   },
 };

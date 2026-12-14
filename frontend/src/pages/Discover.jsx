@@ -23,10 +23,21 @@ import CompetitorPanel from "../components/competitors/CompetitorPanel";
 import { DEFAULT_COUNTRIES, INDUSTRIES } from "../data/publicNiches";
 import { addResearchHistory, getWatchlist, toggleWatchlist } from "../utils/watchlist";
 
+function safeNum(val, decimals = 2) {
+  const num = Number(val);
+  return Number.isFinite(num) ? num.toFixed(decimals) : "0.00";
+}
+
+function safeScore(val) {
+  const num = Number(val);
+  return Number.isFinite(num) ? Math.max(0, Math.min(100, Math.round(num))) : 0;
+}
+
 function scoreBadgeStyle(score) {
-  if (score >= 80) return "bg-emerald-100 text-emerald-800 border-emerald-200";
-  if (score >= 65) return "bg-blue-100 text-blue-800 border-blue-200";
-  if (score >= 50) return "bg-amber-100 text-amber-800 border-amber-200";
+  const s = safeScore(score);
+  if (s >= 80) return "bg-emerald-100 text-emerald-800 border-emerald-200";
+  if (s >= 65) return "bg-blue-100 text-blue-800 border-blue-200";
+  if (s >= 50) return "bg-amber-100 text-amber-800 border-amber-200";
   return "bg-slate-100 text-slate-700 border-slate-200";
 }
 
@@ -154,7 +165,15 @@ export default function Discover() {
     setTimeout(() => setCopiedId(null), 2000);
   }
 
+  function clearFilters() {
+    setBusinessModel("");
+    setSearchIntent("");
+    setMinSeverity("");
+  }
+
+  const hasActiveFilters = Boolean(businessModel || searchIntent || minSeverity);
   const countryList = countries.length ? countries : DEFAULT_COUNTRIES;
+  const safePageviews = Number.isFinite(Number(pageviews)) ? Math.max(0, Number(pageviews)) : 0;
 
   return (
     <PageContainer className="py-8 space-y-6">
@@ -163,7 +182,7 @@ export default function Discover() {
           Niche Discovery Workspace
         </h1>
         <p className="text-sm text-slate-600">
-          Filter by business model, search intent, and severity—and save or share promising niches.
+          Filter by business model, search intent, and severity - and save or share promising niches.
         </p>
       </div>
 
@@ -237,14 +256,14 @@ export default function Discover() {
         <div className="flex-1">
           <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Simulated Monthly Pageviews:{" "}
-            <span className="text-blue-600">{pageviews.toLocaleString()}</span>
+            <span className="text-blue-600">{safePageviews.toLocaleString()}</span>
           </label>
           <input
             type="range"
             min="10000"
             max="300000"
             step="10000"
-            value={pageviews}
+            value={safePageviews}
             onChange={(e) => setPageviews(Number(e.target.value))}
             className="mt-2 w-full accent-blue-600"
           />
@@ -271,8 +290,17 @@ export default function Discover() {
       </Card>
 
       {niches.length === 0 ? (
-        <Card className="border-dashed py-12 text-center text-slate-500">
-          No niches match these filters in <strong>{selectedCountry}</strong> yet.
+        <Card className="border-dashed py-12 text-center text-slate-500 space-y-3">
+          <p>
+            No niches match these filters in <strong>{selectedCountry}</strong> yet.
+          </p>
+          {hasActiveFilters && (
+            <div>
+              <Button type="button" size="sm" variant="outline" onClick={clearFilters}>
+                Clear filters
+              </Button>
+            </div>
+          )}
         </Card>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -281,6 +309,9 @@ export default function Discover() {
             const est = estimates[niche.id];
             const evidence = evidences[niche.id];
             const saved = watchlistIds.includes(niche.id);
+            const oppScore = score ? safeScore(score.opportunity_score) : null;
+            const confScore = score ? safeScore(score.evidence_confidence) : 0;
+
             return (
               <Card key={niche.id} className="flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
@@ -294,10 +325,10 @@ export default function Discover() {
                     {score && (
                       <span
                         className={`rounded-full border px-3 py-1 text-xs font-bold ${scoreBadgeStyle(
-                          score.opportunity_score
+                          oppScore
                         )}`}
                       >
-                        {score.opportunity_score}/100
+                        {oppScore}/100
                       </span>
                     )}
                   </div>
@@ -337,12 +368,12 @@ export default function Discover() {
                         <span className="flex items-center gap-1">
                           <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> Evidence Confidence
                         </span>
-                        <span className="font-semibold text-slate-700">{score.evidence_confidence}%</span>
+                        <span className="font-semibold text-slate-700">{confScore}%</span>
                       </div>
                       <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
                         <div
                           className="h-full bg-emerald-500"
-                          style={{ width: `${score.evidence_confidence}%` }}
+                          style={{ width: `${confScore}%` }}
                         />
                       </div>
                     </div>
@@ -360,18 +391,18 @@ export default function Discover() {
                     <div className="grid grid-cols-3 gap-2 pt-2 text-center">
                       <div className="rounded-xl border border-slate-100 bg-slate-50 p-2.5">
                         <div className="text-[11px] text-slate-500">Low Scenario</div>
-                        <div className="text-sm font-bold text-slate-800">${est.revenue_low}</div>
-                        <div className="text-[10px] text-slate-400">${est.rpm_low} RPM</div>
+                        <div className="text-sm font-bold text-slate-800">${safeNum(est.revenue_low)}</div>
+                        <div className="text-[10px] text-slate-400">${safeNum(est.rpm_low)} RPM</div>
                       </div>
                       <div className="rounded-xl border border-blue-100 bg-blue-50 p-2.5">
                         <div className="text-[11px] font-medium text-blue-600">Medium</div>
-                        <div className="text-sm font-bold text-blue-900">${est.revenue_medium}</div>
-                        <div className="text-[10px] text-blue-500">${est.rpm_medium} RPM</div>
+                        <div className="text-sm font-bold text-blue-900">${safeNum(est.revenue_medium)}</div>
+                        <div className="text-[10px] text-blue-500">${safeNum(est.rpm_medium)} RPM</div>
                       </div>
                       <div className="rounded-xl border border-slate-100 bg-slate-50 p-2.5">
                         <div className="text-[11px] text-slate-500">High Scenario</div>
-                        <div className="text-sm font-bold text-slate-800">${est.revenue_high}</div>
-                        <div className="text-[10px] text-slate-400">${est.rpm_high} RPM</div>
+                        <div className="text-sm font-bold text-slate-800">${safeNum(est.revenue_high)}</div>
+                        <div className="text-[10px] text-slate-400">${safeNum(est.rpm_high)} RPM</div>
                       </div>
                     </div>
                   )}
