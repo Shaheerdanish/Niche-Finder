@@ -149,7 +149,12 @@ const ROUTES = [
 ];
 
 function escapeHtml(s) {
-  return s.replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
+  const amp = String.fromCharCode(38);
+  return s
+    .replace(/&/g, amp + "amp;")
+    .replace(/</g, amp + "lt;")
+    .replace(/>/g, amp + "gt;")
+    .replace(/"/g, amp + "#34;");
 }
 
 function buildRouteHtml({ route, title, description, h1, intro, noindex = false }) {
