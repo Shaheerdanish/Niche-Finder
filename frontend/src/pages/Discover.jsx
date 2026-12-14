@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   BarChart3,
@@ -54,10 +54,12 @@ export default function Discover() {
   const [countries, setCountries] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState(searchParams.get("country") || "US");
   const [industry, setIndustry] = useState(searchParams.get("industry") || "Personal Finance");
+  const [filterByIndustry, setFilterByIndustry] = useState(true);
   const [businessModel, setBusinessModel] = useState("");
   const [searchIntent, setSearchIntent] = useState("");
   const [minSeverity, setMinSeverity] = useState("");
   const [niches, setNiches] = useState([]);
+  const [fetching, setFetching] = useState(true);
   const [scores, setScores] = useState({});
   const [estimates, setEstimates] = useState({});
   const [evidences, setEvidences] = useState({});
@@ -70,7 +72,6 @@ export default function Discover() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    document.title = "Discover Niches | NichePulse";
     api.getCountries().then(setCountries).catch(() => {});
   }, []);
 
@@ -79,15 +80,19 @@ export default function Discover() {
   }, [selectedCountry, businessModel, searchIntent, minSeverity]);
 
   async function loadNiches(country) {
+    setFetching(true);
+    setError("");
     try {
       const data = await api.listNiches(country, {
         businessModel,
         searchIntent,
         minSeverity,
       });
-      setNiches(data);
+      setNiches(Array.isArray(data) ? data : []);
     } catch (e) {
-      setError(e.message);
+      setError(e.message || "Failed to load niches.");
+    } finally {
+      setFetching(false);
     }
   }
 
@@ -104,10 +109,11 @@ export default function Discover() {
         search_intent: searchIntent || null,
         min_severity: minSeverity ? Number(minSeverity) : null,
       });
+      setFilterByIndustry(true);
       addResearchHistory(industry, selectedCountry);
       await loadNiches(selectedCountry);
     } catch (e) {
-      setError(e.message);
+      setError(e.message || "Discovery failed.");
     } finally {
       setLoading(false);
     }
@@ -170,15 +176,37 @@ export default function Discover() {
     setBusinessModel("");
     setSearchIntent("");
     setMinSeverity("");
+    setFilterByIndustry(false);
   }
 
-  const hasActiveFilters = Boolean(businessModel || searchIntent || minSeverity);
+  const visibleNiches = useMemo(() => {
+    const seen = new Set();
+    const targetInd = industry.trim().toLowerCase();
+    return niches.filter((n) => {
+      if ((n.target_country || "").toUpperCase() !== selectedCountry.toUpperCase()) {
+        return false;
+      }
+      if (filterByIndustry && targetInd && (n.industry || "").trim().toLowerCase() !== targetInd) {
+        return false;
+      }
+      const key = (n.name || "").trim().toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [niches, selectedCountry, industry, filterByIndustry]);
+
+  const hasActiveFilters = Boolean(businessModel || searchIntent || minSeverity || filterByIndustry);
   const countryList = countries.length ? countries : DEFAULT_COUNTRIES;
   const safePageviews = Number.isFinite(Number(pageviews)) ? Math.max(0, Number(pageviews)) : 0;
 
   return (
     <PageContainer className="py-8 space-y-6">
-      <SEOHead title="Discover High-RPM Website Niches | NichePulse" description="Search and filter country-isolated website niches by business model, search intent, problem severity, and Opportunity Score." canonicalPath="/discover" />
+      <SEOHead
+        title="Discover High-RPM Website Niches | NichePulse"
+        description="Search and filter country-isolated website niches by business model, search intent, problem severity, and Opportunity Score."
+        canonicalPath="/discover"
+      />
       <div className="space-y-2">
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
           Niche Discovery Workspace
@@ -193,7 +221,10 @@ export default function Discover() {
           <input
             type="text"
             value={industry}
-            onChange={(e) => setIndustry(e.target.value)}
+            onChange={(e) => {
+              setIndustry(e.target.value);
+              setFilterByIndustry(true);
+            }}
             placeholder="Enter any industry (e.g., Solar Energy, Pet Insurance, AI Tools)..."
             className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-blue-500"
           />
@@ -204,13 +235,27 @@ export default function Discover() {
         </form>
 
         <div className="mt-3 flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => setFilterByIndustry(false)}
+            className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition ${
+              !filterByIndustry
+                ? "bg-blue-600 text-white"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+            }`}
+          >
+            All Industries
+          </button>
           {INDUSTRIES.map((ind) => (
             <button
               key={ind}
               type="button"
-              onClick={() => setIndustry(ind)}
+              onClick={() => {
+                setIndustry(ind);
+                setFilterByIndustry(true);
+              }}
               className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition ${
-                industry === ind
+                filterByIndustry && industry === ind
                   ? "bg-blue-600 text-white"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
@@ -291,7 +336,11 @@ export default function Discover() {
         </div>
       </Card>
 
-      {niches.length === 0 ? (
+      {fetching ? (
+        <Card className="py-12 text-center text-sm text-slate-500">
+          Loading niches for <strong>{selectedCountry}</strong>...
+        </Card>
+      ) : visibleNiches.length === 0 ? (
         <Card className="border-dashed py-12 text-center text-slate-500 space-y-3">
           <p>
             No niches match these filters in <strong>{selectedCountry}</strong> yet.
@@ -306,7 +355,7 @@ export default function Discover() {
         </Card>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {niches.map((niche) => {
+          {visibleNiches.map((niche) => {
             const score = scores[niche.id];
             const est = estimates[niche.id];
             const evidence = evidences[niche.id];
