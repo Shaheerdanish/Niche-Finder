@@ -7,7 +7,7 @@ function getApiBase() {
   if (host === "localhost" || host === "127.0.0.1") {
     return "http://127.0.0.1:8000/api/v1";
   }
-  if (host.endsWith(".vercel.app")) {
+  if (host.endsWith(".vercel.app") || host.endsWith(".netlify.app")) {
     return "/api/v1";
   }
   return VERCEL_API;
