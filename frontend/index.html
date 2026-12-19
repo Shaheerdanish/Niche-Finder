@@ -4,28 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NichePulse - Free High-RPM Website Niche Finder (US, UK, CA, EU)</title>
-    <meta
-      name="description"
-      content="Find profitable, low-competition website niches solving real-world problems in the USA, UK, Canada, and Europe. Compare country-isolated demand and RPM scenarios."
-    />
+    <meta name="description" content="Find profitable, low-competition website niches solving real-world problems in the USA, UK, Canada, and Europe. Compare country-isolated demand and illustrative RPM scenarios." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://niche-pulse.netlify.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <link rel="preconnect" href="https://bauval.org" crossorigin />
     <link rel="dns-prefetch" href="https://bauval.org" />
 
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-31e275b71900f7fc"></script>
-    <script src="/ga-init.js" defer></script>
+    <!--
+      Google Analytics 4 is intentionally NOT hard-coded here. It loads from
+      src/main.jsx only when VITE_GA_MEASUREMENT_ID is set to a valid
+      measurement ID at build time (see frontend/.env.example).
+    -->
 
     <!-- Open Graph / Social Media Preview -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NichePulse" />
     <meta property="og:url" content="https://niche-pulse.netlify.app/" />
     <meta property="og:title" content="NichePulse - Free High-RPM Website Niche Finder" />
-    <meta
-      property="og:description"
-      content="Discover country-isolated, high-RPM website niches and simulate realistic revenue scenarios across the US, UK, Canada, and Europe."
-    />
+    <meta property="og:description" content="Discover country-isolated, high-RPM website niches and simulate realistic revenue scenarios across the US, UK, Canada, and Europe." />
     <meta property="og:image" content="https://niche-pulse.netlify.app/og-cover.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -33,12 +31,32 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="NichePulse - Free High-RPM Website Niche Finder" />
-    <meta
-      name="twitter:description"
-      content="Discover country-isolated, high-RPM website niches and simulate realistic revenue scenarios across the US, UK, Canada, and Europe."
-    />
+    <meta name="twitter:description" content="Discover country-isolated, high-RPM website niches and simulate realistic revenue scenarios across the US, UK, Canada, and Europe." />
     <meta name="twitter:image" content="https://niche-pulse.netlify.app/og-cover.png" />
 
+    <!-- Sitewide identity schema (kept on every prerendered route) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "NichePulse",
+        "url": "https://niche-pulse.netlify.app/",
+        "logo": "https://niche-pulse.netlify.app/og-cover.png",
+        "description": "Free high-RPM website niche finder researching country-isolated calculator and tool niches for the US, UK, Canada, and Europe with transparent evidence."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "NichePulse",
+        "url": "https://niche-pulse.netlify.app/",
+        "inLanguage": "en",
+        "publisher": { "@type": "Organization", "name": "NichePulse" }
+      }
+    </script>
+
+    <!-- Home-only schema (stripped from other routes by the prerender script) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -94,7 +112,7 @@
       <main style="max-width:760px;margin:48px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#0f172a;">
         <h1>NichePulse - Free High-RPM Website Niche Finder</h1>
         <p>
-          Discover country-isolated, high-RPM website niches solving real-world problems across the USA, UK, Canada, Germany, France, Netherlands, and Spain.
+          NichePulse is a free website niche finder that researches country-isolated, high-RPM calculator and tool niches across the USA, UK, Canada, Germany, France, Netherlands, and Spain, scoring each niche on Opportunity Score (0-100) with a separate Evidence Confidence rating so attractive ideas backed by thin data never look proven.
         </p>
         <ul>
           <li><a href="/discover">Discover Niches</a></li>
@@ -102,12 +120,36 @@
           <li><a href="/website-rpm-calculator">Website RPM Calculator</a></li>
           <li><a href="/compare">Compare Markets</a></li>
           <li><a href="/methodology">Scoring Methodology</a></li>
+          <li><a href="/data-sources">Data Sources</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About NichePulse</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
+        <h2>Frequently asked questions</h2>
+        <h3>Are RPM and revenue figures guaranteed?</h3>
+        <p>No. All RPM and monthly revenue numbers are illustrative scenarios based on Tier-1 industry benchmarks, traffic volume, and ad density - not guaranteed ad earnings.</p>
+        <h3>Why does NichePulse separate Opportunity Score from Evidence Confidence?</h3>
+        <p>A niche can look attractive on paper while lacking verified keyword or competitor data. Evidence Confidence shows how much real data backs the score.</p>
+        <h3>Which countries are supported?</h3>
+        <p>NichePulse isolates research by country across the US, UK, Canada, Germany, France, Netherlands, and Spain so markets are never mixed.</p>
         <noscript>
           <p><strong>JavaScript is disabled.</strong> Enable JavaScript in your browser to use the interactive niche finder, evidence filters, and RPM simulator.</p>
         </noscript>
       </main>
     </div>
+    <!-- Netlify Forms detection forms (hidden; SPA forms post to these names) -->
+    <form name="nichepulse-email" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="nichepulse-email" />
+      <p hidden><label>Do not fill this out: <input name="bot-field" /></label></p>
+      <label>Email <input type="email" name="email" /></label>
+      <input type="hidden" name="source" value="" />
+    </form>
+    <form name="pro-waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="pro-waitlist" />
+      <p hidden><label>Do not fill this out: <input name="bot-field" /></label></p>
+      <label>Email <input type="email" name="email" /></label>
+      <input type="hidden" name="source" value="" />
+    </form>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

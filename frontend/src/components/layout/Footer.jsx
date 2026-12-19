@@ -14,14 +14,17 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-4 text-xs font-medium text-slate-600">
-            <Link to="/methodology" className="hover:text-slate-900">Methodology</Link>
-            <Link to="/data-sources" className="hover:text-slate-900">Data Sources</Link>
-            <Link to="/disclaimer" className="hover:text-slate-900">Disclaimer</Link>
-            <Link to="/privacy-policy" className="hover:text-slate-900">Privacy</Link>
-            <Link to="/terms-of-service" className="hover:text-slate-900">Terms</Link>
-            <Link to="/contact" className="hover:text-slate-900">Contact</Link>
-          </div>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-slate-600">
+            <Link to="/discover" className="inline-flex min-h-[40px] items-center hover:text-slate-900">Discover</Link>
+            <Link to="/pricing" className="inline-flex min-h-[40px] items-center hover:text-slate-900">Pricing</Link>
+            <Link to="/about" className="inline-flex min-h-[40px] items-center hover:text-slate-900">About</Link>
+            <Link to="/methodology" className="inline-flex min-h-[40px] items-center hover:text-slate-900">Methodology</Link>
+            <Link to="/data-sources" className="inline-flex min-h-[40px] items-center hover:text-slate-900">Data Sources</Link>
+            <Link to="/disclaimer" className="inline-flex min-h-[40px] items-center hover:text-slate-900">Disclaimer</Link>
+            <Link to="/privacy-policy" className="inline-flex min-h-[40px] items-center hover:text-slate-900">Privacy</Link>
+            <Link to="/terms-of-service" className="inline-flex min-h-[40px] items-center hover:text-slate-900">Terms</Link>
+            <Link to="/contact" className="inline-flex min-h-[40px] items-center hover:text-slate-900">Contact</Link>
+          </nav>
         </div>
       </PageContainer>
     </footer>

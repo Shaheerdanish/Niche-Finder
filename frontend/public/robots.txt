@@ -1,4 +1,30 @@
-﻿User-agent: *
+# NichePulse robots.txt
+# Search and AI-search crawlers are explicitly welcome (AI visibility is a
+# founder priority). No training-crawler block is set here; that decision is
+# still pending and intentionally left open for now.
+
+User-agent: Googlebot
 Allow: /
+Disallow: /ads/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /ads/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /ads/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /ads/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /ads/
+
+User-agent: *
+Allow: /
+Disallow: /ads/
 
 Sitemap: https://niche-pulse.netlify.app/sitemap.xml

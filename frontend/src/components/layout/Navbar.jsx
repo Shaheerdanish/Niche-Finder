@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { label: "RPM Calculator", to: "/website-rpm-calculator" },
   { label: "Compare", to: "/compare" },
   { label: "Watchlist", to: "/watchlist" },
+  { label: "Pricing", to: "/pricing" },
   { label: "Methodology", to: "/methodology" },
 ];
 
@@ -22,12 +23,12 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <PageContainer>
         <div className="flex h-16 items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 text-lg font-bold text-slate-900">
+          <Link to="/" className="flex min-h-[44px] shrink-0 items-center gap-2 text-lg font-bold text-slate-900">
             <Compass className="h-6 w-6 text-blue-600" />
             <span>NichePulse</span>
           </Link>
 
-          <nav className="hidden items-center gap-6 md:flex">
+          <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
@@ -43,7 +44,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Link to="/discover">
               <Button size="sm">Start Research</Button>
             </Link>
@@ -52,7 +53,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
             aria-label="Toggle navigation menu"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -60,7 +61,7 @@ export default function Navbar() {
         </div>
 
         {open && (
-          <div className="border-t border-slate-200 py-3 md:hidden">
+          <div className="border-t border-slate-200 py-3 lg:hidden">
             <div className="flex flex-col gap-2">
               {NAV_ITEMS.map((item) => (
                 <NavLink
@@ -68,7 +69,7 @@ export default function Navbar() {
                   to={item.to}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
-                    `rounded-lg px-3 py-2 text-sm font-medium ${
+                    `flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium ${
                       isActive ? "bg-blue-50 text-blue-600" : "text-slate-700 hover:bg-slate-50"
                     }`
                   }

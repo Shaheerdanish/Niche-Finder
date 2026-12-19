@@ -1,10 +1,11 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Calculator, DollarSign, Info } from "lucide-react";
 import PageContainer from "../components/layout/PageContainer";
 import SEOHead from "../components/seo/SEOHEAD";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
 import AdSlot from "../components/common/AdSlot";
+import EmailCapture from "../components/common/EmailCapture";
 import { DEFAULT_COUNTRIES } from "../data/publicNiches";
 
 const INDUSTRY_RPM_BENCHMARKS = {
@@ -99,7 +100,7 @@ export default function RevenueSimulatorPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 [&>*]:min-w-0">
         <Card className="space-y-4 lg:col-span-1">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
             <Calculator className="h-4 w-4 text-blue-600" />
@@ -111,7 +112,7 @@ export default function RevenueSimulatorPage() {
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
             >
               {DEFAULT_COUNTRIES.map((c) => (
                 <option key={c.code} value={c.code}>
@@ -126,7 +127,7 @@ export default function RevenueSimulatorPage() {
             <select
               value={industry}
               onChange={(e) => setIndustry(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
             >
               {Object.keys(INDUSTRY_RPM_BENCHMARKS).map((ind) => (
                 <option key={ind} value={ind}>
@@ -170,7 +171,7 @@ export default function RevenueSimulatorPage() {
                   key={d}
                   type="button"
                   onClick={() => setAdDensity(d)}
-                  className={`cursor-pointer rounded-lg py-1.5 text-xs font-medium capitalize ${
+                  className={`cursor-pointer min-h-[40px] rounded-lg py-2 text-xs font-medium capitalize ${
                     adDensity === d
                       ? "bg-blue-600 text-white"
                       : "bg-slate-100 text-slate-700 hover:bg-slate-200"
@@ -200,7 +201,7 @@ export default function RevenueSimulatorPage() {
                 }
               }}
               placeholder={`Auto (${rpmMed.toFixed(2)})`}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
 
@@ -213,7 +214,7 @@ export default function RevenueSimulatorPage() {
               min="0"
               value={safeAffiliate}
               onChange={(e) => setAffiliateRevenue(sanitizeNonNeg(e.target.value, 0))}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <p className="mt-1 text-[11px] text-slate-500">
               Enter only non-display-ad earnings so RPM is not double-counted.
@@ -229,7 +230,7 @@ export default function RevenueSimulatorPage() {
               min="0"
               value={safeCosts}
               onChange={(e) => setOperatingCosts(sanitizeNonNeg(e.target.value, 0))}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
         </Card>
@@ -273,7 +274,7 @@ export default function RevenueSimulatorPage() {
             <Info className="h-4 w-4 shrink-0 text-blue-600 mt-0.5" />
             <p>
               <strong>Illustrative calculation only.</strong> Formula:{" "}
-              <code>Net Revenue = ((Pageviews / 1,000) x Page RPM) + Affiliate Revenue - Operating Costs</code>.
+              <code className="break-all">Net Revenue = ((Pageviews / 1,000) x Page RPM) + Affiliate Revenue - Operating Costs</code>.
               Actual results depend on traffic quality, user country, ad network, content format, and seasonality.
             </p>
           </Card>
@@ -282,6 +283,14 @@ export default function RevenueSimulatorPage() {
           <AdSlot adKey="5e840e042f1a82bc83a912ad716a1630" width={300} height={250} />
         </div>
       </div>
+
+      <EmailCapture
+        formName="nichepulse-email"
+        heading="Want niche ideas matched to these RPM ranges?"
+        description="Get occasional country-isolated niche ideas and calculator updates by email. No spam, unsubscribe anytime."
+        cta="Subscribe Free"
+        source="rpm-calculator"
+      />
     </PageContainer>
   );
 }

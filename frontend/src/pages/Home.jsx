@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
@@ -14,6 +14,7 @@ import SEOHead from "../components/seo/SEOHEAD";
 import Button from "../components/common/Button";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
+import EmailCapture from "../components/common/EmailCapture";
 import { DEFAULT_COUNTRIES, INDUSTRIES, PUBLIC_NICHE_PAGES } from "../data/publicNiches";
 
 const HOW_IT_WORKS = [
@@ -82,7 +83,7 @@ export default function Home() {
             <Badge tone="blue" className="bg-blue-500/15 text-blue-200 border-blue-400/30">
               Country-Isolated Tier-1 Research
             </Badge>
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+            <h1 className="break-words text-3xl font-extrabold tracking-tight sm:text-5xl">
               Find High-RPM Website Niches Solving Real Problems
             </h1>
             <p className="mx-auto max-w-2xl text-sm text-slate-300 sm:text-base">
@@ -99,7 +100,7 @@ export default function Home() {
                 value={industry}
                 onChange={(e) => setIndustry(e.target.value)}
                 placeholder="Enter an industry (e.g., Solar Energy, Pet Insurance)..."
-                className="flex-1 rounded-xl bg-white px-4 py-3 text-sm font-medium text-slate-900 outline-none"
+                className="min-h-[44px] min-w-0 flex-1 rounded-xl bg-white px-4 py-3 text-sm font-medium text-slate-900 outline-none"
               />
               <Button type="submit" size="lg" className="rounded-xl">
                 <Sparkles className="h-4 w-4" />
@@ -113,7 +114,7 @@ export default function Home() {
                   key={item}
                   type="button"
                   onClick={() => setIndustry(item)}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition ${
+                  className={`cursor-pointer min-h-[40px] rounded-md px-3 py-2 text-xs font-medium transition ${
                     industry === item
                       ? "bg-blue-600 text-white"
                       : "bg-white/10 text-slate-300 hover:bg-white/20"
@@ -130,7 +131,7 @@ export default function Home() {
                   key={c.code}
                   type="button"
                   onClick={() => setCountry(c.code)}
-                  className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={`cursor-pointer inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
                     country === c.code
                       ? "bg-white text-slate-900"
                       : "bg-white/10 text-slate-200 hover:bg-white/20"
@@ -181,12 +182,12 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 [&>*]:min-w-0">
             {PUBLIC_NICHE_PAGES.map((page) => (
               <Link key={page.slug} to={page.path} className="block group">
                 <Card className="h-full transition group-hover:border-blue-400">
                   <div className="flex items-center justify-between gap-2">
-                    <Badge tone="blue">{page.country}</Badge>
+                    <Badge tone="blue">{page.countryName || page.country}</Badge>
                     <span className="text-xs font-semibold text-slate-500">{page.estRpm} RPM</span>
                   </div>
                   <h3 className="mt-3 text-base font-bold text-slate-900 group-hover:text-blue-600">
@@ -202,7 +203,7 @@ export default function Home() {
 
       {/* Why NichePulse */}
       <PageContainer>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3 [&>*]:min-w-0">
           <Card>
             <Globe2 className="h-5 w-5 text-blue-600" />
             <h3 className="mt-3 text-base font-bold text-slate-900">Strict Country Isolation</h3>
@@ -225,6 +226,17 @@ export default function Home() {
             </p>
           </Card>
         </div>
+      </PageContainer>
+
+      {/* Email capture */}
+      <PageContainer>
+        <EmailCapture
+          formName="nichepulse-email"
+          heading="Get new high-RPM niche ideas by email"
+          description="Occasional country-isolated niche ideas for the US, UK, Canada, and Europe, plus Pro launch news. No spam, unsubscribe anytime."
+          cta="Subscribe Free"
+          source="home"
+        />
       </PageContainer>
 
       {/* FAQ */}
