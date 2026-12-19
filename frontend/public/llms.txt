@@ -1,0 +1,38 @@
+# NichePulse
+
+> NichePulse is a free high-RPM website niche finder that researches country-isolated calculator and tool niches for the US, UK, Canada, Germany, France, Netherlands, and Spain. Each niche gets an Opportunity Score (0-100) and a separate Evidence Confidence rating. All RPM and revenue figures are illustrative scenarios, not guaranteed earnings.
+
+## Core tools
+
+- [Discover](https://niche-pulse.netlify.app/discover): Filter country-isolated website niches by business model, search intent, problem severity, and Opportunity Score.
+- [Website RPM Calculator](https://niche-pulse.netlify.app/website-rpm-calculator): Model Low, Medium, and High display-ad RPM, affiliate income, and operating costs.
+- [Compare](https://niche-pulse.netlify.app/compare): Compare niches side by side on Opportunity Score, Evidence Confidence, and modeled RPM.
+- [Niche Reports](https://niche-pulse.netlify.app/reports): Curated country-isolated niche report index with illustrative RPM scenarios.
+
+## How scoring works
+
+- [Methodology](https://niche-pulse.netlify.app/methodology): How Opportunity Score, Evidence Confidence, and RPM scenarios are calculated.
+- [Data Sources](https://niche-pulse.netlify.app/data-sources): Verified vs. modeled vs. missing data, and evidence grading standards.
+- [Disclaimer](https://niche-pulse.netlify.app/disclaimer): Scores and RPM figures are illustrative research, not financial advice or guaranteed earnings.
+- [About](https://niche-pulse.netlify.app/about): Mission and approach.
+- [Pricing](https://niche-pulse.netlify.app/pricing): Core research is free; Pro waitlist for deeper evidence and exports.
+- [Contact](https://niche-pulse.netlify.app/contact): Questions, data corrections, and Pro waitlist contact.
+
+## Country guides
+
+- [United States](https://niche-pulse.netlify.app/countries/us): Insurance, tax, and LLC formation calculator niches.
+- [United Kingdom](https://niche-pulse.netlify.app/countries/uk): HMRC, IR35, and Stamp Duty calculator niches.
+- [Canada](https://niche-pulse.netlify.app/countries/ca): Provincial land transfer, GST/HST, and TFSA/RRSP niches.
+- [Germany](https://niche-pulse.netlify.app/countries/de): Kleinunternehmer VAT, GmbH, and Grunderwerbsteuer niches.
+- [France](https://niche-pulse.netlify.app/countries/fr): Auto-entrepreneur URSSAF, TVA, and frais de notaire niches.
+- [Netherlands](https://niche-pulse.netlify.app/countries/nl): ZZP BTW, 30% ruling, and hypotheek niches.
+- [Spain](https://niche-pulse.netlify.app/countries/es): Autonomo cuota, Modelo 303, and Beckham Law niches.
+
+## Niche reports
+
+- [UK Freelance & IR35 Tax Calculator](https://niche-pulse.netlify.app/niches/uk-freelance-tax-calculator): UK contractor take-home pay tool niche.
+- [US Insurance Deductible Break-Even Calculator](https://niche-pulse.netlify.app/niches/us-insurance-deductible-calculator): Deductible vs. premium simulator niche.
+- [Canada Mortgage & Land Transfer Tax Calculator](https://niche-pulse.netlify.app/niches/ca-mortgage-land-transfer-calculator): Provincial closing-cost tool niche.
+- [Germany B2B SaaS & VAT Invoice Generator](https://niche-pulse.netlify.app/niches/de-b2b-saas-vat-invoice-generator): Kleinunternehmer invoicing tool niche.
+- [US LLC Formation Cost Estimator](https://niche-pulse.netlify.app/niches/us-llc-formation-cost-estimator): 50-state LLC cost comparison niche.
+- [EU Remote Work Tax Comparison](https://niche-pulse.netlify.app/niches/eu-remote-work-tax-comparison): Cross-border residency and net-pay comparison niche.

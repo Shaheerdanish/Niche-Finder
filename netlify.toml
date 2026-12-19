@@ -3,12 +3,20 @@
   command = "npm run build"
   publish = "dist"
 
+# API proxy: frontend calls same-origin /api/v1 (see frontend/src/api.js).
+# TODO(stable-alias): this still points at a specific Vercel deployment
+# hostname, which changes per deployment. Point it at a stable Vercel
+# production alias / custom API domain as soon as one exists, then this
+# comment can go. Do not hard-code the deployment hostname in the frontend.
 [[redirects]]
   from = "/api/*"
   to = "https://niche-finder-no92uw7bt-niches-finder-dasboards.vercel.app/api/:splat"
   status = 200
   force = true
 
+# Unknown URLs return a real 404. No `force = true`, so prerendered static
+# files (dist/<route>/index.html from scripts/prerender-routes.mjs) and other
+# published files are served first with 200; only unmatched paths land here.
 [[redirects]]
   from = "/*"
   to = "/404.html"

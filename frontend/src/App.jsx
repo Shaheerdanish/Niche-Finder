@@ -18,11 +18,13 @@ const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const Disclaimer = lazy(() => import("./pages/Disclaimer"));
 const DataSources = lazy(() => import("./pages/DataSources"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+      <div className="flex min-h-screen min-w-0 flex-col overflow-x-clip bg-slate-50 text-slate-900">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-blue-600 focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
@@ -51,6 +53,9 @@ export default function App() {
               <Route path="/disclaimer" element={<Disclaimer />} />
               <Route path="/data-sources" element={<DataSources />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/watchlist" element={<WatchlistPage />} />
+              <Route path="/pricing" element={<Pricing />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </main>

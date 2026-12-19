@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   BarChart3,
@@ -24,111 +24,21 @@ import ScoreExplainability from "../components/competitors/ScoreExplainability";
 import CompetitorPanel from "../components/competitors/CompetitorPanel";
 import { DEFAULT_COUNTRIES, INDUSTRIES } from "../data/publicNiches";
 import { addResearchHistory, getWatchlist, toggleWatchlist } from "../utils/watchlist";
+import {
+  computeLocalScore,
+  dedupeNiches,
+  evidenceTone,
+  getMonetization,
+  humanLabel,
+  scoreBadgeStyle,
+} from "../utils/scoring";
 
 function safeNum(val, decimals = 2) {
   const num = Number(val);
   return Number.isFinite(num) ? num.toFixed(decimals) : "0.00";
 }
 
-function safeScore(val) {
-  const num = Number(val);
-  return Number.isFinite(num) ? Math.max(0, Math.min(100, Math.round(num))) : 0;
-}
-
-const INDUSTRY_ADVERTISER_BASE = {
-  "Insurance": 88,
-  "Personal Finance": 82,
-  "Legal": 80,
-  "Real Estate": 74,
-  "B2B SaaS": 76,
-  "Health & Fitness": 64,
-  "Home Improvement": 62,
-  "Remote Work Tools": 66,
-};
-
-const COUNTRY_GEO_BASE = {
-  US: 90,
-  UK: 82,
-  CA: 80,
-  DE: 76,
-  NL: 72,
-  FR: 70,
-  ES: 64,
-};
-
-function computeLocalScore(niche) {
-  const ind = (niche.industry || "").trim();
-  const country = (niche.target_country || "US").toUpperCase();
-  const rawSeverity = Number(niche.problems?.[0]?.severity_score);
-  const hasSeverity = Number.isFinite(rawSeverity) && rawSeverity > 0;
-  const severityVal = hasSeverity ? (rawSeverity <= 10 ? rawSeverity * 10 : rawSeverity) : 65;
-
-  const hasDemand = Number.isFinite(Number(niche.search_volume)) && Number(niche.search_volume) > 0;
-  const demandVal = hasDemand
-    ? Math.min(100, Math.max(30, Math.round(Math.log10(Number(niche.search_volume) + 10) * 20)))
-    : niche.search_intent === "transactional" || niche.search_intent === "commercial"
-    ? 74
-    : 64;
-
-  const advertiserVal = INDUSTRY_ADVERTISER_BASE[ind] ?? 68;
-
-  const hasComp = Number.isFinite(Number(niche.competition_score));
-  const seoVal = hasComp ? Math.max(10, Math.min(100, 100 - Number(niche.competition_score))) : 68;
-
-  const growthVal = Number.isFinite(Number(niche.growth_score)) ? Number(niche.growth_score) : 66;
-  const monetizationVal = niche.business_model ? 72 : 60;
-  const geoVal = COUNTRY_GEO_BASE[country] ?? 68;
-
-  const dimensions = [
-    { name: "Demand", weight: 0.2, score: safeScore(demandVal), status: hasDemand ? "observed" : "modeled" },
-    { name: "Advertiser Value", weight: 0.2, score: safeScore(advertiserVal), status: INDUSTRY_ADVERTISER_BASE[ind] ? "observed" : "modeled" },
-    { name: "SEO Competitiveness", weight: 0.2, score: safeScore(seoVal), status: hasComp ? "observed" : "modeled" },
-    { name: "Problem Severity", weight: 0.15, score: safeScore(severityVal), status: hasSeverity ? "observed" : "modeled" },
-    { name: "Growth", weight: 0.1, score: safeScore(growthVal), status: "modeled" },
-    { name: "Monetization Diversity", weight: 0.1, score: safeScore(monetizationVal), status: niche.business_model ? "observed" : "missing" },
-    { name: "Geographic Opportunity", weight: 0.05, score: safeScore(geoVal), status: COUNTRY_GEO_BASE[country] ? "observed" : "modeled" },
-  ];
-
-  const total = dimensions.reduce((sum, d) => sum + d.score * d.weight, 0);
-
-  const evidenceChecks = [
-    Boolean(niche.problem_statement && niche.problems?.length),
-    Boolean(niche.search_intent),
-    Boolean(niche.business_model),
-    Boolean(hasDemand || hasComp || hasSeverity),
-  ];
-  const observedCount = evidenceChecks.filter(Boolean).length;
-  const evidenceConfidence = Math.round((observedCount / evidenceChecks.length) * 100);
-
-  return {
-    opportunity_score: safeScore(total),
-    evidence_confidence: evidenceConfidence,
-    observedCount,
-    totalChecks: evidenceChecks.length,
-    explainability: dimensions.map((d) => ({
-      dimension: d.name,
-      weight: `${Math.round(d.weight * 100)}%`,
-      score: d.score,
-      contribution: Number((d.score * d.weight).toFixed(1)),
-      status: d.status,
-    })),
-  };
-}
-
-function scoreBadgeStyle(score) {
-  const s = safeScore(score);
-  if (s >= 80) return "bg-emerald-100 text-emerald-800 border-emerald-200";
-  if (s >= 65) return "bg-blue-100 text-blue-800 border-blue-200";
-  if (s >= 50) return "bg-amber-100 text-amber-800 border-amber-200";
-  return "bg-slate-100 text-slate-700 border-slate-200";
-}
-
-function evidenceTone(status) {
-  if (status === "observed") return "green";
-  if (status === "imported") return "blue";
-  if (status === "modeled") return "amber";
-  return "red";
-}
+const EMPTY_NICHES = [];
 
 export default function Discover() {
   const [searchParams] = useSearchParams();
@@ -139,8 +49,10 @@ export default function Discover() {
   const [businessModel, setBusinessModel] = useState("");
   const [searchIntent, setSearchIntent] = useState("");
   const [minSeverity, setMinSeverity] = useState("");
-  const [niches, setNiches] = useState([]);
-  const [fetching, setFetching] = useState(true);
+  // Load result keyed by request params: loading is derived, and state is
+  // only set from async callbacks (no synchronous setState in effects).
+  const [loadState, setLoadState] = useState({ key: null, niches: [], error: "" });
+  const [reloadTick, setReloadTick] = useState(0);
   const [openExplain, setOpenExplain] = useState({});
   const [estimates, setEstimates] = useState({});
   const [evidences, setEvidences] = useState({});
@@ -156,26 +68,41 @@ export default function Discover() {
     api.getCountries().then(setCountries).catch(() => {});
   }, []);
 
-  useEffect(() => {
-    loadNiches(selectedCountry);
-  }, [selectedCountry, businessModel, searchIntent, minSeverity]);
+  const loadKey = [selectedCountry, businessModel, searchIntent, minSeverity, reloadTick].join("|");
+  const fetching = loadState.key !== loadKey;
+  const niches = fetching ? EMPTY_NICHES : loadState.niches;
+  const loadError = fetching ? "" : loadState.error;
 
-  async function loadNiches(country) {
-    setFetching(true);
-    setError("");
-    try {
-      const data = await api.listNiches(country, {
-        businessModel,
-        searchIntent,
-        minSeverity,
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .listNiches(selectedCountry, { businessModel, searchIntent, minSeverity })
+      .then((data) => {
+        if (!cancelled) {
+          setLoadState({
+            key: loadKey,
+            niches: dedupeNiches(Array.isArray(data) ? data : []),
+            error: "",
+          });
+        }
+      })
+      .catch((e) => {
+        if (!cancelled) {
+          setLoadState({
+            key: loadKey,
+            niches: [],
+            error:
+              `Could not load niches for ${selectedCountry}${e?.message ? `: ${e.message}` : ""}. ` +
+              "The niche API may be unavailable — check your connection and retry.",
+          });
+        }
       });
-      setNiches(Array.isArray(data) ? data : []);
-    } catch (e) {
-      setError(e.message || "Failed to load niches.");
-    } finally {
-      setFetching(false);
-    }
-  }
+    return () => {
+      cancelled = true;
+    };
+  }, [loadKey, selectedCountry, businessModel, searchIntent, minSeverity]);
+
+  const retryLoad = useCallback(() => setReloadTick((t) => t + 1), []);
 
   async function handleDiscover(e) {
     e.preventDefault();
@@ -192,7 +119,7 @@ export default function Discover() {
       });
       setFilterByIndustry(true);
       addResearchHistory(industry, selectedCountry);
-      await loadNiches(selectedCountry);
+      retryLoad();
     } catch (e) {
       setError(e.message || "Discovery failed.");
     } finally {
@@ -262,20 +189,18 @@ export default function Discover() {
   }
 
   const visibleNiches = useMemo(() => {
-    const seen = new Set();
     const targetInd = industry.trim().toLowerCase();
-    return niches.filter((n) => {
-      if ((n.target_country || "").toUpperCase() !== selectedCountry.toUpperCase()) {
-        return false;
-      }
-      if (filterByIndustry && targetInd && (n.industry || "").trim().toLowerCase() !== targetInd) {
-        return false;
-      }
-      const key = (n.name || "").trim().toLowerCase();
-      if (!key || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+    return dedupeNiches(
+      niches.filter((n) => {
+        if ((n.target_country || "").toUpperCase() !== selectedCountry.toUpperCase()) {
+          return false;
+        }
+        if (filterByIndustry && targetInd && (n.industry || "").trim().toLowerCase() !== targetInd) {
+          return false;
+        }
+        return true;
+      })
+    );
   }, [niches, selectedCountry, industry, filterByIndustry]);
 
   const hasActiveFilters = Boolean(businessModel || searchIntent || minSeverity || filterByIndustry);
@@ -300,7 +225,9 @@ export default function Discover() {
 
       <Card>
         <form onSubmit={handleDiscover} className="flex flex-col gap-3 sm:flex-row">
+          <label htmlFor="discover-industry" className="sr-only">Industry</label>
           <input
+            id="discover-industry"
             type="text"
             value={industry}
             onChange={(e) => {
@@ -308,7 +235,7 @@ export default function Discover() {
               setFilterByIndustry(true);
             }}
             placeholder="Enter any industry (e.g., Solar Energy, Pet Insurance, AI Tools)..."
-            className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-blue-500"
+            className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-blue-500"
           />
           <Button type="submit" disabled={loading}>
             <Sparkles className="h-4 w-4" />
@@ -320,7 +247,7 @@ export default function Discover() {
           <button
             type="button"
             onClick={() => setFilterByIndustry(false)}
-            className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition ${
+            className={`cursor-pointer rounded-md px-3 py-2 min-h-[40px] text-xs font-medium transition ${
               !filterByIndustry
                 ? "bg-blue-600 text-white"
                 : "bg-slate-100 text-slate-700 hover:bg-slate-200"
@@ -336,7 +263,7 @@ export default function Discover() {
                 setIndustry(ind);
                 setFilterByIndustry(true);
               }}
-              className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition ${
+              className={`cursor-pointer rounded-md px-3 py-2 min-h-[40px] text-xs font-medium transition ${
                 filterByIndustry && industry === ind
                   ? "bg-blue-600 text-white"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
@@ -353,7 +280,7 @@ export default function Discover() {
               key={c.code}
               type="button"
               onClick={() => setSelectedCountry(c.code)}
-              className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`cursor-pointer inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
                 selectedCountry === c.code
                   ? "bg-slate-900 text-white"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
@@ -375,9 +302,17 @@ export default function Discover() {
         />
       </Card>
 
-      {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {error}
+      {(loadError || error) && (
+        <div
+          role="alert"
+          className="flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <span>{loadError || error}</span>
+          {loadError && (
+            <Button type="button" size="sm" variant="outline" onClick={retryLoad} className="min-h-[40px] shrink-0">
+              Retry
+            </Button>
+          )}
         </div>
       )}
 
@@ -418,9 +353,23 @@ export default function Discover() {
         </div>
       </Card>
 
+      {!fetching && !loadError && (
+        <p className="text-sm text-slate-600" role="status">
+          {visibleNiches.length} niche{visibleNiches.length === 1 ? "" : "s"} found in{" "}
+          <strong>{selectedCountry}</strong>
+          {filterByIndustry && industry.trim() ? <> for {industry.trim()}</> : null}. Scores show
+          observed vs modeled vs missing evidence — modeled niches are candidates to validate, not
+          proven opportunities.
+        </p>
+      )}
+
       {fetching ? (
         <Card className="py-12 text-center text-sm text-slate-500">
-          Loading niches for <strong>{selectedCountry}</strong>...
+          Loading niches for <strong>{selectedCountry}</strong>…
+        </Card>
+      ) : loadError && visibleNiches.length === 0 ? (
+        <Card className="border-dashed py-12 text-center text-sm text-slate-500">
+          Niches could not be loaded. Use <strong>Retry</strong> above once the API is reachable.
         </Card>
       ) : visibleNiches.length === 0 ? (
         <Card className="border-dashed py-12 text-center text-slate-500 space-y-3">
@@ -436,9 +385,9 @@ export default function Discover() {
           )}
         </Card>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 [&>*]:min-w-0">
           {visibleNiches.map((niche) => {
-            const score = computeLocalScore(niche);
+            const score = computeLocalScore(niche, selectedCountry);
             const est = estimates[niche.id];
             const evidence = evidences[niche.id];
             const saved = watchlistIds.includes(niche.id);
@@ -448,12 +397,13 @@ export default function Discover() {
             return (
               <Card key={niche.id} className="flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
                       <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">
-                        {niche.industry} · {niche.target_country} · {niche.search_intent}
+                        {niche.industry} · {niche.target_country} · {humanLabel(niche.search_intent)}
+                        {getMonetization(niche) ? <> · {humanLabel(getMonetization(niche))}</> : null}
                       </span>
-                      <h2 className="mt-0.5 text-lg font-bold text-slate-900">{niche.name}</h2>
+                      <h2 className="mt-0.5 break-words text-lg font-bold text-slate-900">{niche.name}</h2>
                     </div>
                     <span
                       className={`shrink-0 rounded-full border px-3 py-1 text-xs font-bold ${scoreBadgeStyle(
@@ -464,7 +414,7 @@ export default function Discover() {
                     </span>
                   </div>
 
-                  <p className="text-sm text-slate-600">{niche.problem_statement}</p>
+                  <p className="break-words text-sm text-slate-600">{niche.problem_statement}</p>
 
                   {niche.problems?.[0] && (
                     <div className="flex gap-2 rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs text-slate-700">
@@ -482,7 +432,7 @@ export default function Discover() {
                         <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> Evidence Confidence
                       </span>
                       <span className="font-semibold text-slate-700">
-                        {confScore}% ({score.observedCount}/{score.totalChecks} observed)
+                        {confScore}% ({score.confidence_label})
                       </span>
                     </div>
                     <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
@@ -491,6 +441,13 @@ export default function Discover() {
                         style={{ width: `${confScore}%` }}
                       />
                     </div>
+                    <p className="text-[11px] text-slate-500">
+                      {score.observedCount} observed · {score.modeledCount} modeled ·{" "}
+                      {score.missingCount} missing of {score.totalChecks} dimensions
+                      {score.observedCount === 0
+                        ? " — no observed market data yet; treat this score as a modeled estimate."
+                        : "."}
+                    </p>
                   </div>
 
                   {evidence && (
@@ -506,7 +463,7 @@ export default function Discover() {
                             <span className="text-slate-600">{item.detail}</span>
                           </div>
                           <Badge tone={evidenceTone(item.status)} className="shrink-0 capitalize">
-                            {item.status}
+                            {humanLabel(item.status)}
                           </Badge>
                         </div>
                       ))}
@@ -547,7 +504,7 @@ export default function Discover() {
                     type="button"
                     size="sm"
                     onClick={() => handleScoreToggle(niche.id)}
-                    className="flex-1 bg-slate-900 hover:bg-slate-800"
+                    className="min-h-[44px] flex-1 bg-slate-900 hover:bg-slate-800"
                   >
                     {openExplain[niche.id] ? "Hide Score" : "Score"}
                   </Button>
@@ -555,7 +512,7 @@ export default function Discover() {
                     type="button"
                     size="sm"
                     onClick={() => handleEstimate(niche.id)}
-                    className="flex-1"
+                    className="min-h-[44px] flex-1"
                   >
                     <BarChart3 className="h-3.5 w-3.5" /> RPM
                   </Button>
@@ -603,7 +560,7 @@ export default function Discover() {
                   </Button>
                   <a
                     href={api.exportCsvUrl(niche.id)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200"
+                    className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200"
                   >
                     <Download className="h-3.5 w-3.5" /> CSV
                   </a>

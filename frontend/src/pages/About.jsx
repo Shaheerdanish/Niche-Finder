@@ -1,4 +1,5 @@
-﻿import { useEffect } from "react";
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import PageContainer from "../components/layout/PageContainer";
 import SEOHead from "../components/seo/SEOHEAD";
 import Card from "../components/common/Card";
@@ -10,7 +11,7 @@ export default function About() {
 
   return (
     <PageContainer className="py-8 space-y-6">
-      <SEOHead title="About NichePulse | NichePulse" description="About NichePulse: our mission to help publishers research country-isolated, high-RPM website niches with transparent evidence." canonicalPath="/about" />
+      <SEOHead title="About NichePulse | NichePulse" description="About NichePulse: founded by TOM, publishing country-isolated, high-RPM website niche research by NichePulse Research with transparent evidence and illustrative RPM scenarios." canonicalPath="/about" />
       <div>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">About NichePulse</h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -26,6 +27,38 @@ export default function About() {
         <p>
           Instead of hiding assumptions behind a single black-box number, NichePulse separates
           opportunity scoring, evidence confidence, and Low/Medium/High RPM scenarios.
+        </p>
+      </Card>
+
+      <Card className="space-y-3 text-sm text-slate-700">
+        <h2 className="text-lg font-bold text-slate-900">Who publishes NichePulse</h2>
+        <p>
+          NichePulse was founded by <strong>TOM (Founder)</strong>, who reviews the site's
+          published niche reports and country guides. Research is published under the{" "}
+          <strong>NichePulse Research</strong> byline, and each report and guide shows its
+          author, reviewer, and review date so readers can judge how current it is.
+        </p>
+        <p>
+          Reports are built country by country: tax, currency, and business rules are never
+          blended across markets, and each report names the public authority — for example HMRC,
+          the IRS, or the CRA — whose current guidance its rules should be checked against.
+        </p>
+        <p>
+          RPM figures on NichePulse are illustrative modeled benchmarks for planning. They are
+          not observed earnings for any specific website and are never a guarantee of income.
+          How scores and scenarios are produced is documented in the{" "}
+          <Link to="/methodology" className="font-semibold text-blue-600 hover:underline">
+            methodology
+          </Link>{" "}
+          and{" "}
+          <Link to="/data-sources" className="font-semibold text-blue-600 hover:underline">
+            data sources
+          </Link>{" "}
+          pages, and published research is collected in the{" "}
+          <Link to="/reports" className="font-semibold text-blue-600 hover:underline">
+            reports index
+          </Link>
+          .
         </p>
       </Card>
     </PageContainer>

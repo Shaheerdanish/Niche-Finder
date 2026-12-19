@@ -10,7 +10,11 @@ const FORMATS = {
 export default function AdSlot({ variant, adKey, width = 728, height = 90 }) {
   const { pathname } = useLocation();
   const containerRef = useRef(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
+  // Lazy init: load immediately only when IntersectionObserver is unavailable,
+  // so the effect below never calls setState synchronously.
+  const [shouldLoad, setShouldLoad] = useState(
+    () => typeof IntersectionObserver === "undefined"
+  );
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches
   );
@@ -25,11 +29,6 @@ export default function AdSlot({ variant, adKey, width = 728, height = 90 }) {
   useEffect(() => {
     const el = containerRef.current;
     if (!el || shouldLoad) return;
-
-    if (typeof IntersectionObserver === "undefined") {
-      setShouldLoad(true);
-      return;
-    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -58,7 +57,7 @@ export default function AdSlot({ variant, adKey, width = 728, height = 90 }) {
   return (
     <div
       ref={containerRef}
-      className="my-4 flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-3"
+      className="my-4 flex max-w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white p-3"
     >
       <span className="mb-1 text-[10px] uppercase tracking-wider text-slate-400">
         Advertisement

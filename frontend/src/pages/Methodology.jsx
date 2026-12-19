@@ -1,4 +1,5 @@
 ﻿import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import PageContainer from "../components/layout/PageContainer";
 import SEOHead from "../components/seo/SEOHEAD";
 import Card from "../components/common/Card";
@@ -25,6 +26,10 @@ export default function Methodology() {
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Methodology & Scoring</h1>
         <p className="mt-1 text-sm text-slate-600">
           How NichePulse separates opportunity potential, evidence confidence, and modeled RPM.
+        </p>
+        <p className="mt-1 text-xs text-slate-500">
+          By NichePulse Research · Reviewed by TOM (Founder) ·{" "}
+          <time dateTime="2026-12-19">19 Dec 2026</time>
         </p>
       </div>
 
@@ -54,6 +59,29 @@ export default function Methodology() {
           </p>
         </Card>
       </div>
+
+      <Card className="space-y-3 text-sm text-slate-700">
+        <h2 className="text-lg font-bold text-slate-900">Authorship and sources</h2>
+        <p>
+          Published niche reports and country guides are written by{" "}
+          <strong>NichePulse Research</strong> and reviewed by <strong>TOM (Founder)</strong>;
+          each one shows its review date and names the public authority — for example HMRC, the
+          IRS, or the CRA — whose current guidance its country rules should be checked against.
+          See{" "}
+          <Link to="/about" className="font-semibold text-blue-600 hover:underline">
+            About NichePulse
+          </Link>{" "}
+          for who publishes the site,{" "}
+          <Link to="/data-sources" className="font-semibold text-blue-600 hover:underline">
+            Data Sources
+          </Link>{" "}
+          for how signals are classified, and the{" "}
+          <Link to="/reports" className="font-semibold text-blue-600 hover:underline">
+            reports index
+          </Link>{" "}
+          for the published research itself.
+        </p>
+      </Card>
     </PageContainer>
   );
 }
