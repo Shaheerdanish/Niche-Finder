@@ -6,14 +6,14 @@ export default function PrivacyPolicy() {
   return (
     <PageContainer className="py-8 space-y-6">
       <SEOHead
-        title="Privacy Policy | NichePulse"
-        description="How NichePulse handles research inputs, CSV uploads, and server logs."
+        title="Privacy Policy | UntappedRPM"
+        description="How UntappedRPM handles research inputs, CSV uploads, and server logs."
         canonicalPath="/privacy-policy"
       />
       <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Privacy Policy</h1>
       <Card className="space-y-3 text-sm text-slate-700">
         <p>
-          NichePulse stores niche discovery queries, keyword metrics, and competitor analysis records
+          UntappedRPM stores niche discovery queries, keyword metrics, and competitor analysis records
           you submit so you can score opportunities and export CSV reports.
         </p>
         <p>

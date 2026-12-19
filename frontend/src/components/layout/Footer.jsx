@@ -7,7 +7,8 @@ export default function Footer() {
       <PageContainer>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
-            <p className="font-semibold text-slate-900">NichePulse</p>
+            <p className="font-semibold text-slate-900">UntappedRPM</p>
+            <p className="mt-0.5 text-xs font-medium text-slate-500">Free High-RPM Niche Finder for Tier-1 Markets</p>
             <p className="mt-1 max-w-md text-xs text-slate-500">
               Country-isolated niche research and revenue modeling. All RPM and revenue figures are
               illustrative estimates, not guaranteed earnings.

@@ -25,7 +25,7 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between">
           <Link to="/" className="flex min-h-[44px] shrink-0 items-center gap-2 text-lg font-bold text-slate-900">
             <Compass className="h-6 w-6 text-blue-600" />
-            <span>NichePulse</span>
+            <span>UntappedRPM</span>
           </Link>
 
           <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary">

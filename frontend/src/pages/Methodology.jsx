@@ -16,19 +16,19 @@ const WEIGHTS = [
 
 export default function Methodology() {
   useEffect(() => {
-    document.title = "Scoring Methodology | NichePulse";
+    document.title = "Scoring Methodology | UntappedRPM";
   }, []);
 
   return (
     <PageContainer className="py-8 space-y-6">
-      <SEOHead title="Scoring Methodology & Evidence Model | NichePulse" description="Learn how NichePulse calculates Opportunity Score (0-100), Evidence Confidence, and country-isolated RPM scenarios." canonicalPath="/methodology" />
+      <SEOHead title="Scoring Methodology & Evidence Model | UntappedRPM" description="Learn how UntappedRPM calculates Opportunity Score (0-100), Evidence Confidence, and country-isolated RPM scenarios." canonicalPath="/methodology" />
       <div>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Methodology & Scoring</h1>
         <p className="mt-1 text-sm text-slate-600">
-          How NichePulse separates opportunity potential, evidence confidence, and modeled RPM.
+          How UntappedRPM separates opportunity potential, evidence confidence, and modeled RPM.
         </p>
         <p className="mt-1 text-xs text-slate-500">
-          By NichePulse Research · Reviewed by TOM (Founder) ·{" "}
+          By UntappedRPM Research · Reviewed by TOM (Founder) ·{" "}
           <time dateTime="2026-12-19">19 Dec 2026</time>
         </p>
       </div>
@@ -64,12 +64,12 @@ export default function Methodology() {
         <h2 className="text-lg font-bold text-slate-900">Authorship and sources</h2>
         <p>
           Published niche reports and country guides are written by{" "}
-          <strong>NichePulse Research</strong> and reviewed by <strong>TOM (Founder)</strong>;
+          <strong>UntappedRPM Research</strong> and reviewed by <strong>TOM (Founder)</strong>;
           each one shows its review date and names the public authority — for example HMRC, the
           IRS, or the CRA — whose current guidance its country rules should be checked against.
           See{" "}
           <Link to="/about" className="font-semibold text-blue-600 hover:underline">
-            About NichePulse
+            About UntappedRPM
           </Link>{" "}
           for who publishes the site,{" "}
           <Link to="/data-sources" className="font-semibold text-blue-600 hover:underline">

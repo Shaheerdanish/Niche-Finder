@@ -6,14 +6,14 @@ export default function DataSources() {
   return (
     <PageContainer className="py-8 space-y-6">
       <SEOHead
-        title="Data Sources & Provenance | NichePulse"
-        description="How NichePulse classifies observed, imported, modeled, and missing research data."
+        title="Data Sources & Provenance | UntappedRPM"
+        description="How UntappedRPM classifies observed, imported, modeled, and missing research data."
         canonicalPath="/data-sources"
       />
       <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Data Sources & Provenance</h1>
       <Card className="space-y-3 text-sm text-slate-700">
         <p>
-          NichePulse labels every research signal as <strong>Observed</strong>,{" "}
+          UntappedRPM labels every research signal as <strong>Observed</strong>,{" "}
           <strong>Imported</strong>, <strong>Modeled</strong>, or <strong>Missing</strong>:
         </p>
         <ul className="list-disc space-y-1.5 pl-5">

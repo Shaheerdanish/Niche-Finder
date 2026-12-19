@@ -13,7 +13,7 @@ const baseHtml = fs.readFileSync(path.join(distDir, "index.html"), "utf-8");
 const ORIGIN = "https://niche-pulse.netlify.app";
 const UPDATED = "19 Dec 2026";
 const UPDATED_ISO = "2026-12-19";
-const AUTHOR = "NichePulse Research";
+const AUTHOR = "UntappedRPM Research";
 const SCORE_CONTEXT =
   "Scored on Opportunity Score (0-100) with a separate Evidence Confidence rating; see the interactive report for current values.";
 
@@ -24,7 +24,7 @@ const NICHES = [
   {
     slug: "uk-freelance-tax-calculator",
     h1: "UK Freelance & IR35 Tax Calculator",
-    title: "UK Freelance & IR35 Tax Calculator Niche Report | NichePulse",
+    title: "UK Freelance & IR35 Tax Calculator Niche Report | UntappedRPM",
     description:
       "Niche breakdown, monetization model, and tool specification for a UK freelance and IR35 take-home pay calculator. Illustrative RPM scenarios, transparent evidence.",
     country: "United Kingdom (UK)",
@@ -48,7 +48,7 @@ const NICHES = [
   {
     slug: "us-insurance-deductible-calculator",
     h1: "US Insurance Deductible Break-Even Calculator",
-    title: "US Insurance Deductible Break-Even Calculator Niche Report | NichePulse",
+    title: "US Insurance Deductible Break-Even Calculator Niche Report | UntappedRPM",
     description:
       "Niche breakdown for a US auto and health insurance deductible vs. premium break-even simulator, with illustrative RPM scenarios and monetization notes.",
     country: "United States (US)",
@@ -72,7 +72,7 @@ const NICHES = [
   {
     slug: "ca-mortgage-land-transfer-calculator",
     h1: "Canada Mortgage & Land Transfer Tax Calculator",
-    title: "Canada Mortgage & Land Transfer Tax Calculator Niche Report | NichePulse",
+    title: "Canada Mortgage & Land Transfer Tax Calculator Niche Report | UntappedRPM",
     description:
       "Niche breakdown for a Canadian provincial land transfer tax, CMHC insurance, and mortgage stress-test tool, with illustrative RPM scenarios.",
     country: "Canada (CA)",
@@ -96,7 +96,7 @@ const NICHES = [
   {
     slug: "de-b2b-saas-vat-invoice-generator",
     h1: "Germany B2B SaaS & VAT Invoice Generator",
-    title: "Germany B2B SaaS & Kleinunternehmer VAT Invoice Niche Report | NichePulse",
+    title: "Germany B2B SaaS & Kleinunternehmer VAT Invoice Niche Report | UntappedRPM",
     description:
       "Niche breakdown for a German Kleinunternehmerregelung and B2B VAT invoice generator tool, with illustrative RPM scenarios and SaaS affiliate notes.",
     country: "Germany (DE)",
@@ -120,7 +120,7 @@ const NICHES = [
   {
     slug: "us-llc-formation-cost-estimator",
     h1: "US LLC Formation Cost Estimator",
-    title: "US State LLC Formation Cost Estimator Niche Report | NichePulse",
+    title: "US State LLC Formation Cost Estimator Niche Report | UntappedRPM",
     description:
       "Niche breakdown for a US 50-state LLC filing fee, annual report, and registered-agent cost estimator, with illustrative RPM scenarios.",
     country: "United States (US)",
@@ -144,7 +144,7 @@ const NICHES = [
   {
     slug: "eu-remote-work-tax-comparison",
     h1: "EU Remote Work Tax Comparison",
-    title: "EU Remote Work & Cross-Border Tax Comparison Niche Report | NichePulse",
+    title: "EU Remote Work & Cross-Border Tax Comparison Niche Report | UntappedRPM",
     description:
       "Niche breakdown for comparing European remote-work tax residency and social contribution rules, with illustrative RPM scenarios.",
     country: "Europe (DE, FR, NL, ES focus)",
@@ -160,7 +160,7 @@ const NICHES = [
       ["Why is cross-border comparison hard for users?",
        "Each country mixes income tax, social contributions, and residency rules differently, so gross salary alone never tells a remote worker what they keep."],
       ["Which countries should the tool cover first?",
-       "Start where NichePulse already isolates research - Germany, France, the Netherlands, and Spain - then expand only with maintained local rules."],
+       "Start where UntappedRPM already isolates research - Germany, France, the Netherlands, and Spain - then expand only with maintained local rules."],
       ["What disclaimer does this niche need?",
        "Results are educational estimates, not personal tax advice; residency and treaty outcomes depend on individual circumstances."],
     ],
@@ -173,7 +173,7 @@ const NICHES = [
 const COUNTRIES = [
   {
     slug: "us", name: "United States", code: "US", currency: "USD ($)",
-    title: "US Website Niche Research & High-RPM Opportunities (2026) | NichePulse",
+    title: "US Website Niche Research & High-RPM Opportunities (2026) | UntappedRPM",
     description: "Explore high-RPM US website calculator niches across insurance, personal finance, tax, and legal formation, with illustrative RPM scenarios.",
     h1: "United States Website Niche Opportunities",
     intro: "The United States is the deepest high-RPM website market because advertiser competition in insurance, lending, tax, and B2B software is intense, and state-by-state rules create calculator niches a single generic tool cannot answer well.",
@@ -186,7 +186,7 @@ const COUNTRIES = [
   },
   {
     slug: "uk", name: "United Kingdom", code: "UK", currency: "GBP (£)",
-    title: "UK Website Niche Research & High-RPM Opportunities (2026) | NichePulse",
+    title: "UK Website Niche Research & High-RPM Opportunities (2026) | UntappedRPM",
     description: "Discover UK-localized website tool niches including HMRC Self-Assessment, IR35, and Stamp Duty calculators, with illustrative RPM scenarios.",
     h1: "United Kingdom Website Niche Opportunities",
     intro: "The United Kingdom rewards website tools built around HMRC tax thresholds, IR35 contractor rules, and Stamp Duty tiers, because those answers are UK-specific and searched for at money-decision moments.",
@@ -199,7 +199,7 @@ const COUNTRIES = [
   },
   {
     slug: "ca", name: "Canada", code: "CA", currency: "CAD ($)",
-    title: "Canadian Website Niche Research & High-RPM Opportunities (2026) | NichePulse",
+    title: "Canadian Website Niche Research & High-RPM Opportunities (2026) | UntappedRPM",
     description: "Analyze Canadian website niches including provincial land transfer tax, GST/HST, and RRSP/TFSA calculators, with illustrative RPM scenarios.",
     h1: "Canada Website Niche Opportunities",
     intro: "Canada combines strong Tier-1 advertiser demand with province-specific rules across Ontario, British Columbia, Quebec, and Alberta that generic US tools miss, leaving room for localized calculators.",
@@ -212,7 +212,7 @@ const COUNTRIES = [
   },
   {
     slug: "de", name: "Germany", code: "DE", currency: "EUR (€)",
-    title: "German Website Niche Research & High-RPM Opportunities (2026) | NichePulse",
+    title: "German Website Niche Research & High-RPM Opportunities (2026) | UntappedRPM",
     description: "Explore German market tool opportunities covering Kleinunternehmerregelung, GmbH costs, and Grunderwerbsteuer, with illustrative RPM scenarios.",
     h1: "Germany Website Niche Opportunities",
     intro: "Germany is Europe's largest digital ad market, where clear calculators for freelance VAT, property transfer tax, and company formation solve high-friction problems for a valuable business audience.",
@@ -225,7 +225,7 @@ const COUNTRIES = [
   },
   {
     slug: "fr", name: "France", code: "FR", currency: "EUR (€)",
-    title: "France Website Niche Research & High-RPM Opportunities (2026) | NichePulse",
+    title: "France Website Niche Research & High-RPM Opportunities (2026) | UntappedRPM",
     description: "Discover French website tool niches covering auto-entrepreneur URSSAF charges, TVA thresholds, and frais de notaire, with illustrative RPM scenarios.",
     h1: "France Website Niche Opportunities",
     intro: "France offers website niches around auto-entrepreneur social charges, TVA regimes, and property closing costs, where localized French-language calculators explain rules that generic tools oversimplify.",
@@ -238,7 +238,7 @@ const COUNTRIES = [
   },
   {
     slug: "nl", name: "Netherlands", code: "NL", currency: "EUR (€)",
-    title: "Netherlands Website Niche Research & High-RPM Opportunities (2026) | NichePulse",
+    title: "Netherlands Website Niche Research & High-RPM Opportunities (2026) | UntappedRPM",
     description: "Analyze Dutch website niches including ZZP BTW/income tax, the 30% ruling, and mortgage (hypotheek) calculators, with illustrative RPM scenarios.",
     h1: "Netherlands Website Niche Opportunities",
     intro: "The Netherlands has strong Dutch and English search demand from ZZP freelancers, expats, and homeowners navigating Box 1 and Box 3 tax rules, the 30% ruling, and hypotheek limits.",
@@ -251,7 +251,7 @@ const COUNTRIES = [
   },
   {
     slug: "es", name: "Spain", code: "ES", currency: "EUR (€)",
-    title: "Spain Website Niche Research & High-RPM Opportunities (2026) | NichePulse",
+    title: "Spain Website Niche Research & High-RPM Opportunities (2026) | UntappedRPM",
     description: "Explore Spanish market tool opportunities for autonomo cuota, Modelo 303 IVA/IRPF, and Beckham Law tax calculators, with illustrative RPM scenarios.",
     h1: "Spain Website Niche Opportunities",
     intro: "Spain offers growing demand for self-employed autonomo contribution calculators, quarterly IVA and IRPF estimators, and digital-nomad tax tools that must reflect regional rules.",
@@ -270,7 +270,7 @@ const COUNTRIES = [
 const CORE = [
   {
     route: "/discover", type: "tool",
-    title: "Discover High-RPM Website Niches | NichePulse",
+    title: "Discover High-RPM Website Niches | UntappedRPM",
     description: "Search and filter country-isolated website niches by business model, search intent, problem severity, and Opportunity Score.",
     h1: "Niche Discovery Workspace",
     intro: "Discover filters country-isolated website niches by business model, search intent, and problem severity across the US, UK, Canada, Germany, France, Netherlands, and Spain, so each market is judged on its own evidence.",
@@ -278,15 +278,15 @@ const CORE = [
   },
   {
     route: "/reports", type: "reports",
-    title: "Tier-1 Website Niche Reports & Guides | NichePulse",
+    title: "Tier-1 Website Niche Reports & Guides | UntappedRPM",
     description: "Browse curated, country-isolated website niche reports and interactive calculator ideas for Tier-1 markets, with illustrative RPM scenarios.",
     h1: "Tier-1 Niche Reports",
-    intro: "NichePulse reports break down individual country-isolated calculator niches - the problem, the tool to build, illustrative RPM scenarios, and how the site would monetize - so you can compare opportunities before building.",
+    intro: "UntappedRPM reports break down individual country-isolated calculator niches - the problem, the tool to build, illustrative RPM scenarios, and how the site would monetize - so you can compare opportunities before building.",
     body: ["Every report separates Opportunity Score from Evidence Confidence and labels revenue figures as illustrative scenarios. Start with a report below, then model your own traffic and RPM assumptions in the calculator."],
   },
   {
     route: "/website-rpm-calculator", type: "tool",
-    title: "Website RPM & Profitability Simulator | NichePulse",
+    title: "Website RPM & Profitability Simulator | UntappedRPM",
     description: "Model Low, Medium, and High display-ad RPM, affiliate income, and operating costs across Tier-1 countries. Illustrative scenarios, not guarantees.",
     h1: "Website Revenue & Profitability Simulator",
     intro: "The RPM simulator models Low, Medium, and High display-ad RPM, affiliate income, and operating costs so you can see what traffic a niche needs before it pays - figures are illustrative scenarios, never guaranteed earnings.",
@@ -294,7 +294,7 @@ const CORE = [
   },
   {
     route: "/compare", type: "tool",
-    title: "Compare Website Niches Side by Side | NichePulse",
+    title: "Compare Website Niches Side by Side | UntappedRPM",
     description: "Compare Opportunity Score, Evidence Confidence, and modeled RPM scenarios across profitable website niches.",
     h1: "Compare Website Niches",
     intro: "Compare puts country-isolated website niches side by side across Opportunity Score, Evidence Confidence, and modeled RPM scenarios, so trade-offs between attractiveness and evidence stay visible.",
@@ -302,7 +302,7 @@ const CORE = [
   },
   {
     route: "/watchlist", type: "private", noindex: true,
-    title: "Saved Niche Watchlist | NichePulse",
+    title: "Saved Niche Watchlist | UntappedRPM",
     description: "Review and manage your saved high-RPM website niches in your browser watchlist.",
     h1: "Your Saved Niche Watchlist",
     intro: "Your watchlist keeps the high-RPM website niches you saved during research in this browser, ready to compare or model in the RPM simulator.",
@@ -310,10 +310,10 @@ const CORE = [
   },
   {
     route: "/methodology", type: "page",
-    title: "Scoring Methodology & Evidence Model | NichePulse",
-    description: "Learn how NichePulse calculates Opportunity Score (0-100), Evidence Confidence, and country-isolated RPM scenarios.",
+    title: "Scoring Methodology & Evidence Model | UntappedRPM",
+    description: "Learn how UntappedRPM calculates Opportunity Score (0-100), Evidence Confidence, and country-isolated RPM scenarios.",
     h1: "Scoring Methodology & Evidence Model",
-    intro: "NichePulse scores every niche with an Opportunity Score from 0 to 100 and a separate Evidence Confidence rating, so a promising idea backed by thin data is never presented as proven.",
+    intro: "UntappedRPM scores every niche with an Opportunity Score from 0 to 100 and a separate Evidence Confidence rating, so a promising idea backed by thin data is never presented as proven.",
     body: [
       "Opportunity Score weighs problem severity, monetization potential, and country-specific demand signals. Evidence Confidence reflects how much of that score rests on verified data versus modeled estimates or missing inputs.",
       "RPM figures are Low, Medium, and High illustrative scenarios for a country and vertical. They are planning aids, not earnings promises, and should be re-modeled with your own traffic assumptions in the RPM calculator.",
@@ -321,58 +321,58 @@ const CORE = [
   },
   {
     route: "/about", type: "page",
-    title: "About NichePulse | NichePulse",
-    description: "About NichePulse: our mission to help publishers research country-isolated, high-RPM website niches with transparent evidence.",
-    h1: "About NichePulse",
-    intro: "NichePulse helps independent publishers find high-RPM, problem-solving website niches without mixing country markets, and shows the evidence behind every score.",
+    title: "About UntappedRPM | UntappedRPM",
+    description: "About UntappedRPM: our mission to help publishers research country-isolated, high-RPM website niches with transparent evidence.",
+    h1: "About UntappedRPM",
+    intro: "UntappedRPM helps independent publishers find high-RPM, problem-solving website niches without mixing country markets, and shows the evidence behind every score.",
     body: ["We research calculator and tool niches country by country across the US, UK, Canada, Germany, France, Netherlands, and Spain, publish the methodology behind our scores, and label every revenue figure as an illustrative scenario."],
   },
   {
     route: "/pricing", type: "page",
-    title: "Pricing & Pro Waitlist | NichePulse",
-    description: "NichePulse core niche research is free. See what is included today and join the Pro waitlist for deeper reports and exports.",
+    title: "Pricing & Pro Waitlist | UntappedRPM",
+    description: "UntappedRPM core niche research is free. See what is included today and join the Pro waitlist for deeper reports and exports.",
     h1: "Pricing",
-    intro: "NichePulse core research - Discover, niche reports, country guides, Compare, and the RPM simulator - is free today, and a Pro tier is planned for deeper evidence, exports, and saved research workflows.",
+    intro: "UntappedRPM core research - Discover, niche reports, country guides, Compare, and the RPM simulator - is free today, and a Pro tier is planned for deeper evidence, exports, and saved research workflows.",
     body: [
       "Free includes country-isolated niche discovery, public niche reports, country guides, side-by-side comparison, and Low/Medium/High RPM modeling with transparent Evidence Confidence.",
       "Pro is not on sale yet. Join the Pro waitlist on this page to be notified at launch; joining does not charge you or guarantee a launch date or price.",
     ],
     faqs: [
-      ["Is NichePulse free to use?", "Yes. The core niche finder, reports, country guides, Compare, and RPM simulator are free today."],
+      ["Is UntappedRPM free to use?", "Yes. The core niche finder, reports, country guides, Compare, and RPM simulator are free today."],
       ["What will Pro include?", "Planned Pro features include deeper evidence views, exports, and saved research workflows. Final scope and price will be announced to the waitlist first."],
       ["Does joining the waitlist cost anything?", "No. The waitlist is an email notification list only; no payment is taken."],
     ],
   },
   {
     route: "/privacy-policy", type: "legal",
-    title: "Privacy Policy | NichePulse",
-    description: "How NichePulse handles personal data, cookies, analytics, advertising, and email signups, and the choices you have.",
+    title: "Privacy Policy | UntappedRPM",
+    description: "How UntappedRPM handles personal data, cookies, analytics, advertising, and email signups, and the choices you have.",
     h1: "Privacy Policy",
-    intro: "This Privacy Policy explains what data NichePulse collects when you use the niche finder, join an email list, or view pages with advertising, and how you can control that data.",
+    intro: "This Privacy Policy explains what data UntappedRPM collects when you use the niche finder, join an email list, or view pages with advertising, and how you can control that data.",
     body: ["Read the full policy in the interactive page, including sections on analytics, advertising partners, email forms, data retention, and your rights. If anything here conflicts with the full policy text, the full policy text governs."],
   },
   {
     route: "/terms-of-service", type: "legal",
-    title: "Terms of Service | NichePulse",
-    description: "The terms that govern use of NichePulse niche research, reports, calculators, and email lists.",
+    title: "Terms of Service | UntappedRPM",
+    description: "The terms that govern use of UntappedRPM niche research, reports, calculators, and email lists.",
     h1: "Terms of Service",
-    intro: "These Terms of Service govern your use of NichePulse, including niche reports, the RPM simulator, and email signups, and they make clear that research outputs are planning aids, not financial advice.",
+    intro: "These Terms of Service govern your use of UntappedRPM, including niche reports, the RPM simulator, and email signups, and they make clear that research outputs are planning aids, not financial advice.",
     body: ["Read the full terms in the interactive page before relying on any score, RPM scenario, or report for a business decision."],
   },
   {
     route: "/disclaimer", type: "legal",
-    title: "Disclaimer | NichePulse",
-    description: "NichePulse scores and RPM figures are illustrative research scenarios, not financial, tax, or legal advice and not guaranteed earnings.",
+    title: "Disclaimer | UntappedRPM",
+    description: "UntappedRPM scores and RPM figures are illustrative research scenarios, not financial, tax, or legal advice and not guaranteed earnings.",
     h1: "Disclaimer",
-    intro: "All NichePulse Opportunity Scores, Evidence Confidence ratings, and RPM or revenue figures are illustrative research scenarios for planning - not financial, tax, or legal advice, and never a guarantee of earnings.",
+    intro: "All UntappedRPM Opportunity Scores, Evidence Confidence ratings, and RPM or revenue figures are illustrative research scenarios for planning - not financial, tax, or legal advice, and never a guarantee of earnings.",
     body: ["Validate any niche with your own keyword, competitor, and advertiser research before investing time or money, and consult qualified professionals for tax or legal decisions in your country."],
   },
   {
     route: "/data-sources", type: "page",
-    title: "Data Sources & Evidence Standards | NichePulse",
-    description: "Where NichePulse niche, RPM, and country data comes from, how evidence is graded, and what is modeled versus verified.",
+    title: "Data Sources & Evidence Standards | UntappedRPM",
+    description: "Where UntappedRPM niche, RPM, and country data comes from, how evidence is graded, and what is modeled versus verified.",
     h1: "Data Sources",
-    intro: "NichePulse grades every input as verified, modeled, or missing, and Evidence Confidence shows how much of a niche score rests on each grade - this page explains the sources behind that grading.",
+    intro: "UntappedRPM grades every input as verified, modeled, or missing, and Evidence Confidence shows how much of a niche score rests on each grade - this page explains the sources behind that grading.",
     body: [
       "Country rules and thresholds come from official sources such as tax authorities and regulators for each market. RPM scenarios are modeled planning ranges for a country and vertical, not measured earnings from any specific site.",
       "Where verified keyword or competitor data is unavailable, reports say so instead of inventing volumes. See the methodology page for how sources feed Opportunity Score and Evidence Confidence.",
@@ -380,10 +380,10 @@ const CORE = [
   },
   {
     route: "/contact", type: "page",
-    title: "Contact NichePulse | NichePulse",
-    description: "Contact NichePulse with questions about niche reports, methodology, data corrections, or Pro waitlist access.",
-    h1: "Contact NichePulse",
-    intro: "Contact NichePulse about niche reports, scoring methodology, data corrections, or the Pro waitlist using the form on this page, and include the report or country your question concerns.",
+    title: "Contact UntappedRPM | UntappedRPM",
+    description: "Contact UntappedRPM with questions about niche reports, methodology, data corrections, or Pro waitlist access.",
+    h1: "Contact UntappedRPM",
+    intro: "Contact UntappedRPM about niche reports, scoring methodology, data corrections, or the Pro waitlist using the form on this page, and include the report or country your question concerns.",
     body: ["Data corrections are especially welcome: if a tax threshold, fee, or country rule in a report looks outdated, tell us the country and source so we can verify and update it."],
   },
 ];
@@ -424,7 +424,7 @@ function countryRoute(c) {
     },
     faqs: [
       [`Why research ${c.name} niches separately from other countries?`,
-       `Advertiser demand, tax and legal rules, currency (${c.currency}), and search behaviour in ${c.name} differ from other markets, so NichePulse isolates ${c.code} research instead of averaging it away.`],
+       `Advertiser demand, tax and legal rules, currency (${c.currency}), and search behaviour in ${c.name} differ from other markets, so UntappedRPM isolates ${c.code} research instead of averaging it away.`],
       [`How do ${c.name} calculator sites make money?`,
        `${c.monetization} Any RPM range shown is an illustrative planning scenario, not a guarantee.`],
       [`Where should I start in the ${c.name} market?`,
@@ -505,7 +505,7 @@ function schemaFor(r) {
       author: { "@type": "Organization", name: AUTHOR },
       publisher: {
         "@type": "Organization",
-        name: "NichePulse",
+        name: "UntappedRPM",
         logo: { "@type": "ImageObject", url: `${ORIGIN}/og-cover.png` },
       },
       datePublished: UPDATED_ISO,
@@ -660,10 +660,10 @@ fs.writeFileSync(
     route: "/404",
     type: "page",
     noindex: true,
-    title: "404 - Page Not Found | NichePulse",
-    description: "The requested page could not be found on NichePulse.",
+    title: "404 - Page Not Found | UntappedRPM",
+    description: "The requested page could not be found on UntappedRPM.",
     h1: "404 - Page Not Found",
-    intro: "The page you requested does not exist on NichePulse. Use the links below to explore niche discovery, reports, country guides, and the RPM calculator.",
+    intro: "The page you requested does not exist on UntappedRPM. Use the links below to explore niche discovery, reports, country guides, and the RPM calculator.",
     body: [],
   }),
   "utf-8"

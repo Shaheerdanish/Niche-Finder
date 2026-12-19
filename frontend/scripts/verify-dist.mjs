@@ -1,10 +1,16 @@
-// Cheap Batch 1 verification: run after `npm run build`.
-// Checks prerendered routes, titles/canonicals, crawl files, and form detection.
+// Cheap Batch 1 + UntappedRPM rename verification: run after `npm run build`.
+// Checks prerendered routes, titles/canonicals, crawl files, form detection,
+// and that the old brand survives only in allowlisted internal identifiers
+// (the niche-pulse.netlify.app origin, the legacy Netlify form name, and
+// legacy localStorage keys kept for user-data continuity).
 import fs from "node:fs";
 import path from "node:path";
 
 const dist = path.resolve("dist");
 const ORIGIN = "https://niche-pulse.netlify.app";
+const BRAND = "UntappedRPM";
+const TAGLINE = "Free High-RPM Niche Finder for Tier-1 Markets";
+const HOME_TITLE = "UntappedRPM \u2014 Free High-RPM Niche Finder (US, UK, CA, EU)";
 let failures = 0;
 const fail = (msg) => { failures++; console.error("FAIL:", msg); };
 const ok = (msg) => console.log("ok:", msg);
@@ -30,6 +36,8 @@ for (const route of ROUTES) {
   if (!fs.existsSync(file)) { fail(`missing prerender ${route}`); continue; }
   const html = fs.readFileSync(file, "utf-8");
   if (!/<title>[^<]{5,}<\/title>/.test(html)) fail(`no title ${route}`);
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+  if (!title.includes(BRAND)) fail(`title missing ${BRAND} on ${route}: ${title}`);
   if (/404 - Page Not Found/.test(html)) fail(`404 title on ${route}`);
   const canonical = `${ORIGIN}${route === "/" ? "/" : route}`;
   if (!html.includes(`rel="canonical" href="${canonical}"`))
@@ -54,6 +62,10 @@ const robots = fs.readFileSync(path.join(dist, "robots.txt"), "utf-8");
 for (const bot of ["Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"])
   if (!robots.includes(bot)) fail(`robots.txt missing ${bot}`);
 if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail("robots.txt missing sitemap line");
+if (!robots.includes(`# ${BRAND} robots.txt`)) fail("robots.txt missing UntappedRPM brand comment");
+const llms = fs.readFileSync(path.join(dist, "llms.txt"), "utf-8");
+if (!llms.startsWith(`# ${BRAND}`)) fail("llms.txt does not start with # UntappedRPM");
+if (!llms.includes(TAGLINE)) fail("llms.txt missing tagline");
 
 const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf-8");
 if (sitemap.includes("/watchlist")) fail("sitemap contains watchlist");
@@ -88,5 +100,34 @@ for (const file of walk(dist)) {
 }
 ok("GA suspect id + Netlify form checks done");
 
+// UntappedRPM rename: exact homepage title, brand/tagline in meta + schema,
+// GA4 id unchanged, and no user-visible old brand anywhere in dist text.
+if (!home.includes(`<title>${HOME_TITLE}</title>`))
+  fail(`homepage title is not exactly: ${HOME_TITLE}`);
+if (!home.includes(`property="og:site_name" content="${BRAND}"`))
+  fail("og:site_name is not UntappedRPM");
+if (!home.includes(TAGLINE)) fail("homepage missing tagline");
+if (!home.includes(`"name": "${BRAND}"`) && !home.includes(`"name":"${BRAND}"`))
+  fail("homepage schema missing UntappedRPM name");
+const ALLOWED_OLD = [
+  "niche-pulse.netlify.app", // canonical/sitemap/OG origin until domain purchase
+  "nichepulse-email", // legacy internal Netlify form name (continuity)
+  "nichepulse_watchlist_v1", // legacy localStorage key (saved user data)
+  "nichepulse_history_v1", // legacy localStorage key (saved user data)
+];
+let gaFound = false;
+for (const file of walk(dist)) {
+  if (!/\.(html|js|txt|xml)$/.test(file)) continue;
+  let text = fs.readFileSync(file, "utf-8");
+  if (text.includes("G-P7EMQD2DYG")) gaFound = true;
+  for (const allowed of ALLOWED_OLD) text = text.split(allowed).join("");
+  if (/niche[-_ ]?pulse/i.test(text))
+    fail(`old brand remains in ${path.relative(dist, file)}`);
+  if (/Untapped(?!RPM)/.test(text))
+    fail(`standalone "Untapped" (not UntappedRPM) in ${path.relative(dist, file)}`);
+}
+if (!gaFound) fail("GA4 id G-P7EMQD2DYG not found in dist");
+ok("UntappedRPM brand + old-brand allowlist + GA4 checks done");
+
 if (failures) { console.error(`\n${failures} verification failure(s)`); process.exit(1); }
-console.log("\nAll Batch 1 dist checks passed.");
+console.log("\nAll Batch 1 + UntappedRPM rename dist checks passed.");

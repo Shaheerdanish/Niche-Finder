@@ -111,7 +111,7 @@ export default function Compare() {
   return (
     <PageContainer className="space-y-6 py-8">
       <SEOHead
-        title="Compare Website Niches Side by Side | NichePulse"
+        title="Compare Website Niches Side by Side | UntappedRPM"
         description="Compare Opportunity Score, Evidence Confidence, severity, and modeled RPM scenarios across profitable website niches in one country."
         canonicalPath="/compare"
       />

@@ -69,7 +69,7 @@ export default function AdSlot({ variant, adKey, width = 728, height = 90 }) {
         <div className="pointer-events-auto absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-xs text-slate-500">
           <span>Looking for high-RPM country niches?</span>
           <Link to="/discover" className="mt-0.5 font-semibold text-blue-600 hover:underline">
-            Try NichePulse Discover free →
+            Try UntappedRPM Discover free →
           </Link>
         </div>
         {shouldLoad && (

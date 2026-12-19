@@ -39,7 +39,7 @@ async function request(path, options = {}) {
     });
   } catch {
     throw new Error(
-      "Could not reach the NichePulse API. Check your connection and try again."
+      "Could not reach the UntappedRPM API. Check your connection and try again."
     );
   }
   const body = await res.json().catch(() => null);

@@ -32,7 +32,7 @@ const FAQS = [
   },
   {
     q: "Will Pro guarantee profitable niches or RPM?",
-    a: "No. NichePulse scores and RPM figures are illustrative models, not guarantees of traffic or earnings. Pro is planned to add more observed data (keyword imports, competitor history) so Evidence Confidence can rise — the final decision and validation are always yours.",
+    a: "No. UntappedRPM scores and RPM figures are illustrative models, not guarantees of traffic or earnings. Pro is planned to add more observed data (keyword imports, competitor history) so Evidence Confidence can rise — the final decision and validation are always yours.",
   },
   {
     q: "Is the free plan actually free?",
@@ -58,18 +58,18 @@ export default function Pricing() {
   return (
     <PageContainer className="space-y-10 py-8">
       <SEOHead
-        title="Pricing — Free Plan & Pro Waitlist ($19/mo planned) | NichePulse"
-        description="NichePulse is free today: niche discovery, Opportunity Score, Evidence Confidence, and RPM simulator. Pro ($19/month planned) is waitlist-only — no payment taken."
+        title="Pricing — Free Plan & Pro Waitlist ($19/mo planned) | UntappedRPM"
+        description="UntappedRPM is free today: niche discovery, Opportunity Score, Evidence Confidence, and RPM simulator. Pro ($19/month planned) is waitlist-only — no payment taken."
         canonicalPath="/pricing"
       />
 
       <div className="mx-auto max-w-3xl space-y-3 text-center">
         <Badge tone="blue">Free today · Pro waitlist open</Badge>
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          NichePulse Pricing
+          UntappedRPM Pricing
         </h1>
         <p className="text-sm text-slate-600 sm:text-base">
-          Short answer: everything on NichePulse is free right now. A Pro plan is planned at{" "}
+          Short answer: everything on UntappedRPM is free right now. A Pro plan is planned at{" "}
           <strong className="text-slate-900">$19/month</strong> with deeper observed data and saved
           research — it is not launched yet, so this page only collects waitlist emails and takes
           no payment.
@@ -172,7 +172,7 @@ export default function Pricing() {
         </div>
         <p className="text-xs text-slate-500">
           Illustrative only: Opportunity Scores, Evidence Confidence, and RPM/revenue figures on
-          NichePulse are modeled estimates, not guaranteed earnings or investment advice. See our{" "}
+          UntappedRPM are modeled estimates, not guaranteed earnings or investment advice. See our{" "}
           <Link to="/disclaimer" className="font-semibold text-blue-600 hover:underline">
             Disclaimer
           </Link>{" "}

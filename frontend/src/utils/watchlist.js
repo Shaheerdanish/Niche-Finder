@@ -1,3 +1,5 @@
+// Legacy pre-rename localStorage keys: keep unchanged so existing users
+// do not lose their saved watchlist/history after the UntappedRPM rename.
 const WATCHLIST_KEY = "nichepulse_watchlist_v1";
 const HISTORY_KEY = "nichepulse_history_v1";
 

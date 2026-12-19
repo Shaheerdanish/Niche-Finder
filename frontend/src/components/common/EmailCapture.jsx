@@ -8,6 +8,9 @@ import Button from "./Button";
  * index.html (added by the SEO batch); this visible form POSTs urlencoded
  * to "/" with form-name + honeypot, without a page reload.
  *
+ * Form names are internal Netlify identifiers kept from before the
+ * UntappedRPM rename for submission continuity; visible copy uses the
+ * new brand. Renaming a form would split/lose its submission history.
  * Props: formName ("nichepulse-email" | "pro-waitlist"), heading,
  * description, cta, source (sent as a hidden field for attribution).
  */
