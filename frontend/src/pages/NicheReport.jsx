@@ -57,7 +57,7 @@ export default function NicheReport() {
   return (
     <PageContainer className="py-8 space-y-6">
       <SEOHead
-        title={`${page.title} | NichePulse`}
+        title={`${page.title} | UntappedRPM`}
         description={page.problem}
         canonicalPath={page.path}
       />

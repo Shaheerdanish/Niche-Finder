@@ -6,8 +6,8 @@ export default function Contact() {
   return (
     <PageContainer className="py-8 space-y-6">
       <SEOHead
-        title="Contact NichePulse"
-        description="Report data inaccuracies, bugs, or feedback to the NichePulse operator."
+        title="Contact UntappedRPM"
+        description="Report data inaccuracies, bugs, or feedback to the UntappedRPM operator."
         canonicalPath="/contact"
       />
       <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Contact</h1>

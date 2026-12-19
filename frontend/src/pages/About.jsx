@@ -6,14 +6,14 @@ import Card from "../components/common/Card";
 
 export default function About() {
   useEffect(() => {
-    document.title = "About NichePulse";
+    document.title = "About UntappedRPM";
   }, []);
 
   return (
     <PageContainer className="py-8 space-y-6">
-      <SEOHead title="About NichePulse | NichePulse" description="About NichePulse: founded by TOM, publishing country-isolated, high-RPM website niche research by NichePulse Research with transparent evidence and illustrative RPM scenarios." canonicalPath="/about" />
+      <SEOHead title="About UntappedRPM | UntappedRPM" description="About UntappedRPM: founded by TOM, publishing country-isolated, high-RPM website niche research by UntappedRPM Research with transparent evidence and illustrative RPM scenarios." canonicalPath="/about" />
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">About NichePulse</h1>
+        <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">About UntappedRPM</h1>
         <p className="mt-1 text-sm text-slate-600">
           Transparent niche discovery and revenue modeling for builders targeting Tier-1 markets.
         </p>
@@ -21,21 +21,21 @@ export default function About() {
 
       <Card className="space-y-3 text-sm text-slate-700">
         <p>
-          NichePulse helps website builders identify practical calculator and utility niches across
+          UntappedRPM helps website builders identify practical calculator and utility niches across
           the United States, United Kingdom, Canada, Germany, France, Netherlands, and Spain.
         </p>
         <p>
-          Instead of hiding assumptions behind a single black-box number, NichePulse separates
+          Instead of hiding assumptions behind a single black-box number, UntappedRPM separates
           opportunity scoring, evidence confidence, and Low/Medium/High RPM scenarios.
         </p>
       </Card>
 
       <Card className="space-y-3 text-sm text-slate-700">
-        <h2 className="text-lg font-bold text-slate-900">Who publishes NichePulse</h2>
+        <h2 className="text-lg font-bold text-slate-900">Who publishes UntappedRPM</h2>
         <p>
-          NichePulse was founded by <strong>TOM (Founder)</strong>, who reviews the site's
+          UntappedRPM was founded by <strong>TOM (Founder)</strong>, who reviews the site's
           published niche reports and country guides. Research is published under the{" "}
-          <strong>NichePulse Research</strong> byline, and each report and guide shows its
+          <strong>UntappedRPM Research</strong> byline, and each report and guide shows its
           author, reviewer, and review date so readers can judge how current it is.
         </p>
         <p>
@@ -44,7 +44,7 @@ export default function About() {
           the IRS, or the CRA — whose current guidance its rules should be checked against.
         </p>
         <p>
-          RPM figures on NichePulse are illustrative modeled benchmarks for planning. They are
+          RPM figures on UntappedRPM are illustrative modeled benchmarks for planning. They are
           not observed earnings for any specific website and are never a guarantee of income.
           How scores and scenarios are produced is documented in the{" "}
           <Link to="/methodology" className="font-semibold text-blue-600 hover:underline">

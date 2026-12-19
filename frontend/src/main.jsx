@@ -15,8 +15,8 @@ function loadGoogleAnalytics() {
   ).trim()
   if (!measurementId) return
   if (!/^G-[A-Z0-9]{6,}$/i.test(measurementId)) return
-  if (typeof window === 'undefined' || window.__nichepulseGaLoaded) return
-  window.__nichepulseGaLoaded = true
+  if (typeof window === 'undefined' || window.__untappedrpmGaLoaded) return
+  window.__untappedrpmGaLoaded = true
 
   window.dataLayer = window.dataLayer || []
   window.gtag =

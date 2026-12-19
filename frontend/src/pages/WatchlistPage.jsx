@@ -19,7 +19,7 @@ export default function WatchlistPage() {
   return (
     <PageContainer className="py-8 space-y-8">
       <SEOHead
-        title="Saved Watchlist & Research History | NichePulse"
+        title="Saved Watchlist & Research History | UntappedRPM"
         description="Return to your saved website niche opportunities and recent country research."
         canonicalPath="/watchlist"
       />

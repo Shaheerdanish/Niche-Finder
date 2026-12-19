@@ -30,7 +30,7 @@ export default function ReportsPage() {
   return (
     <PageContainer className="py-8 space-y-8">
       <SEOHead
-        title="Public Niche Research Reports & Country Guides | NichePulse"
+        title="Public Niche Research Reports & Country Guides | UntappedRPM"
         description="Browse country-isolated website niche reports and market research across the United States, United Kingdom, Canada, Germany, France, Netherlands, and Spain."
         canonicalPath="/reports"
       />
@@ -47,7 +47,7 @@ export default function ReportsPage() {
           Public Market & Niche Reports
         </h1>
         <p className="text-xs text-slate-500">
-          By NichePulse Research · Reviewed by TOM (Founder) ·{" "}
+          By UntappedRPM Research · Reviewed by TOM (Founder) ·{" "}
           <time dateTime="2026-12-19">19 Dec 2026</time>
         </p>
       </div>
@@ -55,7 +55,7 @@ export default function ReportsPage() {
       <Card className="border-blue-200 bg-blue-50 space-y-2">
         <h2 className="text-sm font-bold uppercase tracking-wide text-blue-800">Short answer</h2>
         <p className="text-sm leading-relaxed text-slate-800">
-          NichePulse publishes country-isolated niche reports and market guides for the United
+          UntappedRPM publishes country-isolated niche reports and market guides for the United
           States, United Kingdom, Canada, Germany, France, Netherlands, and Spain. Each report
           explains the problem, the tool to build, illustrative RPM scenarios, competition, and
           risks — with assumptions shown, never blended across countries, and never presented
@@ -182,17 +182,17 @@ export default function ReportsPage() {
 
       <footer className="space-y-2 border-t border-slate-200 pt-4 text-xs text-slate-500">
         <p>
-          By NichePulse Research · Reviewed by TOM (Founder) ·{" "}
+          By UntappedRPM Research · Reviewed by TOM (Founder) ·{" "}
           <time dateTime="2026-12-19">19 Dec 2026</time>
         </p>
         <p>
           <strong>Sources:</strong>{" "}
           <Link to="/methodology" className="font-semibold text-blue-600 hover:underline">
-            NichePulse scoring methodology
+            UntappedRPM scoring methodology
           </Link>
           {"; "}
           <Link to="/data-sources" className="font-semibold text-blue-600 hover:underline">
-            NichePulse data sources and provenance
+            UntappedRPM data sources and provenance
           </Link>
           {"; each report also names the relevant public authority (for example HMRC, the IRS, "}
           {"or the CRA) whose guidance its rules should be checked against."}

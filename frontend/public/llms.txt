@@ -1,6 +1,6 @@
-# NichePulse
+# UntappedRPM
 
-> NichePulse is a free high-RPM website niche finder that researches country-isolated calculator and tool niches for the US, UK, Canada, Germany, France, Netherlands, and Spain. Each niche gets an Opportunity Score (0-100) and a separate Evidence Confidence rating. All RPM and revenue figures are illustrative scenarios, not guaranteed earnings.
+> Free High-RPM Niche Finder for Tier-1 Markets. UntappedRPM is a free high-RPM website niche finder that researches country-isolated calculator and tool niches for the US, UK, Canada, Germany, France, Netherlands, and Spain. Each niche gets an Opportunity Score (0-100) and a separate Evidence Confidence rating. All RPM and revenue figures are illustrative scenarios, not guaranteed earnings.
 
 ## Core tools
 

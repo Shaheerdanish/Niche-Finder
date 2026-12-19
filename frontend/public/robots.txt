@@ -1,4 +1,4 @@
-# NichePulse robots.txt
+# UntappedRPM robots.txt
 # Search and AI-search crawlers are explicitly welcome (AI visibility is a
 # founder priority). No training-crawler block is set here; that decision is
 # still pending and intentionally left open for now.

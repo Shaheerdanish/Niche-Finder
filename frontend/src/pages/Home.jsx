@@ -46,12 +46,12 @@ const FAQS = [
     a: "No. All RPM and monthly revenue numbers are illustrative scenarios based on Tier-1 industry benchmarks, traffic volume, and ad density - not guaranteed ad earnings.",
   },
   {
-    q: "Why does NichePulse separate Opportunity Score from Evidence Confidence?",
+    q: "Why does UntappedRPM separate Opportunity Score from Evidence Confidence?",
     a: "A niche can look attractive on paper while lacking verified keyword or competitor data. Evidence Confidence shows how much real data backs the score.",
   },
   {
     q: "Which countries are supported?",
-    a: "NichePulse isolates research by country across the US, UK, Canada, Germany, France, Netherlands, and Spain so markets are never mixed.",
+    a: "UntappedRPM isolates research by country across the US, UK, Canada, Germany, France, Netherlands, and Spain so markets are never mixed.",
   },
 ];
 
@@ -61,7 +61,7 @@ export default function Home() {
   const [country, setCountry] = useState("US");
 
   useEffect(() => {
-    document.title = "NichePulse  -  Free High-RPM Website Niche Finder (US, UK, CA, EU)";
+    document.title = "UntappedRPM — Free High-RPM Niche Finder (US, UK, CA, EU)";
   }, []);
 
   function handleStart(e) {
@@ -75,7 +75,7 @@ export default function Home() {
 
   return (
     <div className="space-y-16 pb-8">
-      <SEOHead title="NichePulse - Free High-RPM Website Niche Finder (US, UK, CA, EU)" description="Find profitable, low-competition website niches solving real-world problems in the USA, UK, Canada, and Europe. Compare country-isolated demand and RPM scenarios." canonicalPath="/" />
+      <SEOHead title="UntappedRPM — Free High-RPM Niche Finder (US, UK, CA, EU)" description="Find profitable, low-competition website niches solving real-world problems in the USA, UK, Canada, and Europe. Compare country-isolated demand and RPM scenarios." canonicalPath="/" />
       {/* Hero */}
       <section className="border-b border-slate-200 bg-slate-900 py-14 text-white sm:py-20">
         <PageContainer>
@@ -150,7 +150,7 @@ export default function Home() {
       <PageContainer>
         <div className="space-y-6">
           <div className="max-w-2xl">
-            <h2 className="text-2xl font-bold text-slate-900">How NichePulse Works</h2>
+            <h2 className="text-2xl font-bold text-slate-900">How UntappedRPM Works</h2>
             <p className="mt-1 text-sm text-slate-600">
               A structured 4-step workflow from raw problem discovery to realistic revenue modeling.
             </p>
@@ -201,7 +201,7 @@ export default function Home() {
         </div>
       </PageContainer>
 
-      {/* Why NichePulse */}
+      {/* Why UntappedRPM */}
       <PageContainer>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3 [&>*]:min-w-0">
           <Card>

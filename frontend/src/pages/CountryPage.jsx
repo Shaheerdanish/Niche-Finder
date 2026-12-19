@@ -36,7 +36,7 @@ export default function CountryPage() {
   return (
     <PageContainer className="py-8 space-y-6">
       <SEOHead
-        title={`${guide.title} | NichePulse`}
+        title={`${guide.title} | UntappedRPM`}
         description={guide.description}
         canonicalPath={`/countries/${key}`}
       />

@@ -50,7 +50,7 @@ export default function RevenueSimulatorPage() {
   const [affiliateRevenue, setAffiliateRevenue] = useState(0);
 
   useEffect(() => {
-    document.title = "Website RPM & Profitability Simulator | NichePulse";
+    document.title = "Website RPM & Profitability Simulator | UntappedRPM";
   }, []);
 
   const bench = INDUSTRY_RPM_BENCHMARKS[industry];
@@ -89,7 +89,7 @@ export default function RevenueSimulatorPage() {
 
   return (
     <PageContainer className="py-8 space-y-6">
-      <SEOHead title="Website RPM & Profitability Simulator | NichePulse" description="Model Low, Medium, and High display-ad RPM, affiliate income, and operating costs across Tier-1 countries." canonicalPath="/website-rpm-calculator" />
+      <SEOHead title="Website RPM & Profitability Simulator | UntappedRPM" description="Model Low, Medium, and High display-ad RPM, affiliate income, and operating costs across Tier-1 countries." canonicalPath="/website-rpm-calculator" />
       <div className="space-y-2">
         <Badge tone="blue">Hypothetical Model</Badge>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">

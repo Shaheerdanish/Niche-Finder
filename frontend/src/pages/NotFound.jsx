@@ -5,7 +5,7 @@ import PageContainer from "../components/layout/PageContainer";
 import Card from "../components/common/Card";
 
 const LINKS = [
-  { to: "/", label: "Home", desc: "Start from the NichePulse homepage." },
+  { to: "/", label: "Home", desc: "Start from the UntappedRPM homepage." },
   { to: "/discover", label: "Discover Niches", desc: "Search country-isolated website niches." },
   { to: "/website-rpm-calculator", label: "RPM Calculator", desc: "Model Low/Medium/High revenue scenarios." },
   { to: "/reports", label: "Niche Reports", desc: "Browse published niche and country guides." },
@@ -13,7 +13,7 @@ const LINKS = [
 
 export default function NotFound() {
   useEffect(() => {
-    document.title = "Page Not Found (404) | NichePulse";
+    document.title = "Page Not Found (404) | UntappedRPM";
     // SEOHead has no noindex support, so set robots meta directly and
     // restore the default when leaving this page.
     let meta = document.querySelector('meta[name="robots"]');
