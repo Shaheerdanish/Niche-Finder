@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { hasConsent } from "../../utils/consent";
 
 const FORMATS = {
   native: { src: "/ads/native.html", width: "100%", height: 320, maxWidth: 728 },
@@ -15,6 +16,8 @@ export default function AdSlot({ variant, adKey, width = 728, height = 90 }) {
   const [shouldLoad, setShouldLoad] = useState(
     () => typeof IntersectionObserver === "undefined"
   );
+  const [consented, setConsented] = useState(() => hasConsent());
+  useEffect(() => { const h=(e)=>setConsented(e.detail==="granted"); window.addEventListener("untappedrpm-consent",h); return ()=>window.removeEventListener("untappedrpm-consent",h); }, []);
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches
   );
@@ -72,7 +75,7 @@ export default function AdSlot({ variant, adKey, width = 728, height = 90 }) {
             Try UntappedRPM Discover free →
           </Link>
         </div>
-        {shouldLoad && (
+        {shouldLoad && consented && (
           <iframe
             key={`${pathname}-${effective}`}
             title="Advertisement"
@@ -80,6 +83,8 @@ export default function AdSlot({ variant, adKey, width = 728, height = 90 }) {
             width={f.width}
             height={f.height}
             loading="lazy"
+            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            referrerPolicy="strict-origin-when-cross-origin"
             frameBorder="0"
             scrolling="no"
             className="relative z-10 max-w-full"

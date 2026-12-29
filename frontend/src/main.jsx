@@ -33,7 +33,15 @@ function loadGoogleAnalytics() {
   document.head.appendChild(script)
 }
 
-loadGoogleAnalytics()
+// Consent Mode v2: denied by default; GA4 script loads only after consent.
+window.dataLayer = window.dataLayer || []
+window.gtag = window.gtag || function gtag(){ window.dataLayer.push(arguments) }
+window.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500})
+import('./utils/consent.js').then(({hasConsent})=>{
+  const start=()=>{ window.gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}); loadGoogleAnalytics() }
+  if(hasConsent()) start()
+  window.addEventListener('untappedrpm-consent',e=>{ if(e.detail==='granted') start() })
+})
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

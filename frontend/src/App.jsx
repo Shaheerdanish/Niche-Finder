@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 const WatchlistPage = lazy(() => import("./pages/WatchlistPage"));
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
+import ConsentBanner from "./components/common/ConsentBanner";
 import Home from "./pages/Home";
 
 const Discover = lazy(() => import("./pages/Discover"));
@@ -60,6 +61,7 @@ export default function App() {
           </Suspense>
         </main>
         <Footer />
+        <ConsentBanner />
       </div>
     </BrowserRouter>
   );
