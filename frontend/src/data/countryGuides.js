@@ -239,7 +239,7 @@ export const COUNTRY_GUIDES = {
       "Germany is one of Europe's largest digital ad markets, where clear calculators for tax, freelance VAT, and real estate fees solve high-friction problems. Precision matters: German users expect correct terminology, dated rule tables, and transparent assumptions, and they reward tools that provide them.",
     taxAuthority: "Finanzamt (local tax office) under the Bundesministerium der Finanzen (Federal Ministry of Finance)",
     taxContext:
-      "Income tax, Umsatzsteuer (VAT), and the Kleinunternehmer small-business rule are federal, while Grunderwerbsteuer (real-estate transfer tax) rates are set by each Bundesland. German concepts such as Kleinunternehmerregelung, GmbH and UG company forms, and Grunderwerbsteuer belong only in German content; do not copy them into French, Dutch, or Spanish guides.",
+      "Income tax, Umsatzsteuer (VAT, standard rate 19%, reduced 7%), and the Kleinunternehmer small-business rule are federal: since 2025 a business is exempt from charging VAT if prior-year turnover did not exceed €25,000 and current-year turnover stays at or below €100,000 (§19 UStG). Grunderwerbsteuer (real-estate transfer tax) rates are set by each Bundesland, so the same purchase price is taxed differently by state. A GmbH needs €25,000 share capital (€12,500 paid in at registration) and pays 15% Körperschaftsteuer plus 5.5% solidarity surcharge on that tax plus municipal Gewerbesteuer (3.5% × local Hebesatz), roughly 30% combined in many municipalities. German concepts such as Kleinunternehmerregelung, GmbH and UG company forms, and Grunderwerbsteuer belong only in German content; do not copy them into French, Dutch, or Spanish guides. Figures checked 30 Dec 2026 against BMF/BZSt guidance; verify current rules before acting.",
     localDrivers: [
       "Kleinunternehmer vs. Umsatzsteuer (VAT) threshold and net-income calculators",
       "Bundesland-specific Grunderwerbsteuer and notary closing-cost estimators",
@@ -261,6 +261,16 @@ export const COUNTRY_GUIDES = {
         niche: "GmbH vs. UG formation cost estimator",
         whyItWorks: "Founders compare share capital, notary, and registration costs plus ongoing compliance before choosing a company form.",
         illustrativeRpm: "$20–$36 USD",
+      },
+      {
+        niche: "E-Rechnung (e-invoice) readiness checker",
+        whyItWorks: "German B2B businesses must receive structured e-invoices (XRechnung/ZUGFeRD) and phase in issuing them, so freelancers and small firms need a plain-language checker for format, mandatory fields, and deadlines.",
+        illustrativeRpm: "$18–$34 USD",
+      },
+      {
+        niche: "Gewerbesteuer Hebesatz calculator by municipality",
+        whyItWorks: "Trade tax depends on each municipality's Hebesatz multiplier, so founders comparing locations need the local rate applied to their profit, not a national average.",
+        illustrativeRpm: "$16–$30 USD",
       },
       {
         niche: "Freelancer net-income (Netto) calculator",

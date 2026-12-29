@@ -8,6 +8,7 @@ import SEOHead from "../components/seo/SEOHEAD";
 import Breadcrumbs from "../components/seo/Breadcrumbs";
 import { PUBLIC_NICHE_PAGES, REPORT_DISCLAIMER } from "../data/publicNiches";
 import { COUNTRY_GUIDES } from "../data/countryGuides";
+import { getReportScore } from "../data/reportScores";
 
 const REPORTS_FAQ = [
   {
@@ -110,6 +111,10 @@ export default function ReportsPage() {
                   {page.title}
                 </h3>
                 <p className="mt-2 text-sm text-slate-600">{page.problem}</p>
+                {(() => { const sc = getReportScore(page.slug); return sc ? (
+                  <p className="mt-2 text-xs font-semibold text-slate-700">
+                    Opportunity Score: {sc.opportunity_score}/100 · Evidence Confidence: {sc.evidence_confidence}% ({sc.confidence_label})
+                  </p>) : null; })()}
                 <p className="mt-3 text-xs text-slate-500">
                   {page.author} · <time dateTime={page.dateIso}>{page.date}</time>
                 </p>
@@ -137,6 +142,8 @@ export default function ReportsPage() {
                 <th scope="col" className="py-2 pr-4 font-semibold text-slate-900">
                   Illustrative RPM
                 </th>
+                <th scope="col" className="py-2 pr-4 font-semibold text-slate-900">Opportunity Score</th>
+                <th scope="col" className="py-2 pr-4 font-semibold text-slate-900">Evidence Confidence</th>
                 <th scope="col" className="py-2 pr-4 font-semibold text-slate-900">Competition</th>
                 <th scope="col" className="py-2 font-semibold text-slate-900">Reviewed</th>
               </tr>
@@ -153,6 +160,8 @@ export default function ReportsPage() {
                     {page.countryName || page.country}
                   </td>
                   <td className="whitespace-nowrap py-2 pr-4 text-slate-700">{page.estRpm}</td>
+                  <td className="whitespace-nowrap py-2 pr-4 font-semibold text-slate-700">{getReportScore(page.slug)?.opportunity_score}/100</td>
+                  <td className="whitespace-nowrap py-2 pr-4 text-slate-700">{getReportScore(page.slug)?.evidence_confidence}%</td>
                   <td className="break-words py-2 pr-4 text-slate-700">
                     {page.competitionLevel}
                   </td>

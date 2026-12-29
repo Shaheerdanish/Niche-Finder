@@ -7,6 +7,9 @@
 // never guaranteed earnings, and no keyword volumes are claimed.
 import fs from "node:fs";
 import path from "node:path";
+import { getReportScore } from "../src/data/reportScores.js";
+import { LEGAL_PAGES, LEGAL_UPDATED, LEGAL_UPDATED_ISO, CONTACT_EMAIL } from "../src/data/legalPages.js";
+import { COUNTRY_GUIDES } from "../src/data/countryGuides.js";
 
 const distDir = path.resolve("dist");
 const baseHtml = fs.readFileSync(path.join(distDir, "index.html"), "utf-8");
@@ -14,8 +17,12 @@ const ORIGIN = "https://niche-pulse.netlify.app";
 const UPDATED = "19 Dec 2026";
 const UPDATED_ISO = "2026-12-19";
 const AUTHOR = "UntappedRPM Research";
-const SCORE_CONTEXT =
-  "Scored on Opportunity Score (0-100) with a separate Evidence Confidence rating; see the interactive report for current values.";
+function scoreText(slug) {
+  const sc = getReportScore(slug);
+  return sc
+    ? `Opportunity Score ${sc.opportunity_score}/100 · Evidence Confidence ${sc.evidence_confidence}% (${sc.confidence_label}, modeled inputs; search volume not measured)`
+    : "Score not published";
+}
 
 // ---------------------------------------------------------------------------
 // Niche reports (illustrative RPM ranges mirror src/data/publicNiches.js)
@@ -349,7 +356,7 @@ const CORE = [
     description: "How UntappedRPM handles personal data, cookies, analytics, advertising, and email signups, and the choices you have.",
     h1: "Privacy Policy",
     intro: "This Privacy Policy explains what data UntappedRPM collects when you use the niche finder, join an email list, or view pages with advertising, and how you can control that data.",
-    body: ["Read the full policy in the interactive page, including sections on analytics, advertising partners, email forms, data retention, and your rights. If anything here conflicts with the full policy text, the full policy text governs."],
+    legal: "privacy", body: [],
   },
   {
     route: "/terms-of-service", type: "legal",
@@ -357,7 +364,7 @@ const CORE = [
     description: "The terms that govern use of UntappedRPM niche research, reports, calculators, and email lists.",
     h1: "Terms of Service",
     intro: "These Terms of Service govern your use of UntappedRPM, including niche reports, the RPM simulator, and email signups, and they make clear that research outputs are planning aids, not financial advice.",
-    body: ["Read the full terms in the interactive page before relying on any score, RPM scenario, or report for a business decision."],
+    legal: "terms", body: [],
   },
   {
     route: "/disclaimer", type: "legal",
@@ -365,7 +372,7 @@ const CORE = [
     description: "UntappedRPM scores and RPM figures are illustrative research scenarios, not financial, tax, or legal advice and not guaranteed earnings.",
     h1: "Disclaimer",
     intro: "All UntappedRPM Opportunity Scores, Evidence Confidence ratings, and RPM or revenue figures are illustrative research scenarios for planning - not financial, tax, or legal advice, and never a guarantee of earnings.",
-    body: ["Validate any niche with your own keyword, competitor, and advertiser research before investing time or money, and consult qualified professionals for tax or legal decisions in your country."],
+    legal: "disclaimer", body: [],
   },
   {
     route: "/data-sources", type: "page",
@@ -398,8 +405,8 @@ function nicheRoute(n) {
     body: [n.problem, n.solution],
     table: {
       caption: `${n.h1} at a glance (illustrative)`,
-      head: ["Niche", "Country", "Illustrative RPM scenario", "Score context"],
-      rows: [[n.h1, n.country, n.rpm, SCORE_CONTEXT]],
+      head: ["Niche", "Country", "Illustrative RPM scenario", "Opportunity Score & Evidence Confidence"],
+      rows: [[n.h1, n.country, n.rpm, scoreText(n.slug)]],
     },
     faqs: n.faqs,
   };
@@ -407,19 +414,22 @@ function nicheRoute(n) {
 
 function countryRoute(c) {
   const related = NICHES.filter((n) => n.countryRoute === `/countries/${c.slug}`);
-  const rows = related.length
-    ? related.map((n) => [n.h1, c.name, n.rpm, SCORE_CONTEXT])
-    : c.drivers.map((d) => [d, c.name, "Model Low/Medium/High scenarios in the RPM calculator", SCORE_CONTEXT]);
+  const guide = COUNTRY_GUIDES[c.slug];
+  const rows = guide
+    ? guide.topNiches.map((t) => [t.niche, c.name, t.illustrativeRpm, t.whyItWorks])
+    : related.map((n) => [n.h1, c.name, n.rpm, scoreText(n.slug)]);
   return {
     route: `/countries/${c.slug}`, type: "country", country: c,
     title: c.title, description: c.description, h1: c.h1, intro: c.intro,
     body: [
+      guide ? guide.overview : "",
+      guide ? `Tax and market context: ${guide.taxContext}` : "",
       `Local demand drivers in ${c.name} (${c.currency}) include: ${c.drivers.join("; ")}.`,
       `Monetization routes for ${c.name} tool sites: ${c.monetization} Revenue figures are illustrative scenarios, not guaranteed earnings.`,
-    ],
+    ].filter(Boolean),
     table: {
       caption: `${c.name} niche opportunities at a glance (illustrative)`,
-      head: ["Niche / opportunity", "Country", "Illustrative RPM scenario", "Score context"],
+      head: ["Niche / opportunity", "Country", "Illustrative RPM scenario", "Why it works"],
       rows,
     },
     faqs: [
@@ -439,8 +449,8 @@ function countryRoute(c) {
 const reportsRoute = CORE.find((r) => r.route === "/reports");
 reportsRoute.table = {
   caption: "Published niche reports at a glance (illustrative)",
-  head: ["Niche report", "Country", "Illustrative RPM scenario", "Score context"],
-  rows: NICHES.map((n) => [n.h1, n.country, n.rpm, SCORE_CONTEXT]),
+  head: ["Niche report", "Country", "Illustrative RPM scenario", "Opportunity Score & Evidence Confidence"],
+  rows: NICHES.map((n) => [n.h1, n.country, n.rpm, scoreText(n.slug)]),
 };
 reportsRoute.faqs = [
   ["Are the RPM figures in these reports guaranteed?",
@@ -564,7 +574,21 @@ function fallbackBody(r) {
     parts.push(`<p>By ${AUTHOR} · Updated <time datetime="${UPDATED_ISO}">${UPDATED}</time></p>`);
   }
   parts.push(`<p>${escapeHtml(r.intro)}</p>`);
+  if (r.type === "niche") {
+    parts.push(`<p><strong>${escapeHtml(scoreText(r.niche.slug))}</strong>. See <a href="/methodology">scoring methodology</a> for the exact weights and formula.</p>`);
+    if (r.niche.slug === "uk-freelance-tax-calculator") {
+      parts.push(`<p>This report includes a working UK Freelance Net Income &amp; IR35 Calculator (tax year 2026/27) comparing sole trader, inside IR35 PAYE and outside IR35 limited company take-home pay. Enable JavaScript to run it; results are estimates, not tax advice.</p>`);
+    }
+  }
   for (const p of r.body || []) parts.push(`<p>${escapeHtml(p)}</p>`);
+  if (r.legal) {
+    const legal = LEGAL_PAGES[r.legal];
+    parts.push(`<p>Last updated: <time datetime="${LEGAL_UPDATED_ISO}">${LEGAL_UPDATED}</time> · Contact: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>`);
+    for (const [heading, paragraphs] of legal.sections) {
+      parts.push(`<h2>${escapeHtml(heading)}</h2>`);
+      for (const p of paragraphs) parts.push(`<p>${escapeHtml(p)}</p>`);
+    }
+  }
 
   if (r.table) {
     const head = r.table.head.map((h) => `<th scope="col">${escapeHtml(h)}</th>`).join("");

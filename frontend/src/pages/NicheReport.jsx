@@ -10,6 +10,8 @@ import Breadcrumbs from "../components/seo/Breadcrumbs";
 import { PUBLIC_NICHE_PAGES, REPORT_DISCLAIMER } from "../data/publicNiches";
 import { NICHE_EVIDENCE, EVIDENCE_CHECKED } from "../data/nicheEvidence";
 import { trackEvent } from "../utils/analytics";
+import { getReportScore } from "../data/reportScores";
+import Ir35Calculator from "../components/tools/Ir35Calculator";
 
 function Section({ title, children }) {
   return (
@@ -59,6 +61,7 @@ export default function NicheReport() {
     related.length > 0
       ? related
       : PUBLIC_NICHE_PAGES.filter((p) => p.slug !== page.slug).slice(0, 3);
+  const score = getReportScore(page.slug);
   const countryName = page.countryName || page.country;
   const guideSlug = page.guideSlug || page.country.toLowerCase();
 
@@ -85,6 +88,11 @@ export default function NicheReport() {
           <span className="text-xs font-semibold text-slate-500">
             Illustrative RPM range: {page.estRpm} per 1,000 pageviews <Badge tone="amber">Estimated</Badge>
           </span>
+          {score && (
+            <span className="text-xs font-semibold text-slate-700">
+              Opportunity Score: {score.opportunity_score}/100 · Evidence Confidence: {score.evidence_confidence}% ({score.confidence_label})
+            </span>
+          )}
         </div>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{page.title}</h1>
         <p className="text-xs text-slate-500">
@@ -100,6 +108,12 @@ export default function NicheReport() {
           </h2>
           <p className="text-sm leading-relaxed text-slate-800">{page.answerFirst}</p>
         </Card>
+      )}
+
+      {page.slug === "uk-freelance-tax-calculator" && (
+        <Section title="Try it: UK Freelance Net Income & IR35 Calculator">
+          <Ir35Calculator />
+        </Section>
       )}
 
       <Section title="The market problem">
