@@ -603,7 +603,7 @@ function fallbackBody(r) {
   parts.push(`<ul>${NAV.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul>`);
   parts.push(`<noscript><p><strong>JavaScript is disabled.</strong> Enable JavaScript to use the interactive niche finder, evidence filters, and RPM simulator.</p></noscript>`);
 
-  return `<div id="root">\n      <main style="max-width:760px;margin:48px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#0f172a;">\n        ${parts.join("\n        ")}\n      </main>\n    </div>`;
+  return `<div id="root">\n      <div class="app-shell" aria-hidden="true"><img src="/logo.png" alt="" width="72" height="72" /><div class="brand">UntappedRPM</div><div class="spinner"></div></div>\n      <main class="seo-fallback">\n        ${parts.join("\n        ")}\n      </main>\n    </div>`;
 }
 
 function buildRouteHtml(r) {
