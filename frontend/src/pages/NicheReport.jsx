@@ -8,6 +8,7 @@ import AdSlot from "../components/common/AdSlot";
 import SEOHead from "../components/seo/SEOHEAD";
 import Breadcrumbs from "../components/seo/Breadcrumbs";
 import { PUBLIC_NICHE_PAGES, REPORT_DISCLAIMER } from "../data/publicNiches";
+import { NICHE_EVIDENCE, EVIDENCE_CHECKED } from "../data/nicheEvidence";
 import { trackEvent } from "../utils/analytics";
 
 function Section({ title, children }) {
@@ -82,7 +83,7 @@ export default function NicheReport() {
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="blue">{countryName}</Badge>
           <span className="text-xs font-semibold text-slate-500">
-            Illustrative RPM range: {page.estRpm} per 1,000 pageviews
+            Illustrative RPM range: {page.estRpm} per 1,000 pageviews <Badge tone="amber">Estimated</Badge>
           </span>
         </div>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{page.title}</h1>
@@ -248,6 +249,48 @@ export default function NicheReport() {
                 <p className="text-sm leading-relaxed text-slate-700">{item.a}</p>
               </div>
             ))}
+          </div>
+        </Section>
+      )}
+
+
+      {NICHE_EVIDENCE[page.slug] && (
+        <Section title="Sources & evidence">
+          <p className="text-sm text-slate-600">
+            Last checked: <time dateTime="2026-12-30">{EVIDENCE_CHECKED}</time>. Authority
+            links below are <Badge tone="green">Verified source</Badge> (live on the check
+            date). RPM and scenario figures on this page are{" "}
+            <Badge tone="amber">Estimated</Badge> modeled benchmarks, not observed earnings.
+            Search demand is <strong>not measured</strong> — we do not publish a search
+            volume for this niche because we have no keyword-tool data for it yet; validate
+            demand with your own keyword tool before building. Competition below is a
+            qualitative assessment backed by the real tools we checked, not a difficulty score.
+          </p>
+          <div>
+            <h3 className="text-sm font-bold text-slate-900">Authority sources</h3>
+            <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
+              {NICHE_EVIDENCE[page.slug].sources.map((src) => (
+                <li key={src.url}>
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-600 hover:underline">{src.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-sm font-bold text-slate-900">Real competitors checked ({EVIDENCE_CHECKED})</h3>
+            <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700">
+              {NICHE_EVIDENCE[page.slug].competitors.map((c) => (
+                <li key={c.url}>
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-600 hover:underline">{c.name}</a>
+                  {" — "}{c.note}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-slate-500">
+              These tools already exist, so this niche is not empty. A new entrant must win on
+              clarity, speed, or a specific sub-audience — see the competition section above.
+              Scoring formula and weights: <Link to="/methodology" className="font-semibold text-blue-600 hover:underline">Methodology</Link>.
+            </p>
           </div>
         </Section>
       )}

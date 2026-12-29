@@ -29,7 +29,7 @@ export default function Methodology() {
         </p>
         <p className="mt-1 text-xs text-slate-500">
           By UntappedRPM Research · Reviewed by TOM (Founder) ·{" "}
-          <time dateTime="2026-12-19">19 Dec 2026</time>
+          <time dateTime="2026-12-30">30 Dec 2026</time>
         </p>
       </div>
 
@@ -59,6 +59,16 @@ export default function Methodology() {
           </p>
         </Card>
       </div>
+
+
+      <Card className="space-y-3 text-sm text-slate-700">
+        <h2 className="text-lg font-bold text-slate-900">Exact formula (as implemented in code)</h2>
+        <p><strong>Opportunity Score</strong> = Σ (dimension score × weight) ÷ Σ (weights of dimensions that have data). A dimension with no data is <em>excluded</em> and the remaining weights renormalize — missing data is never replaced with a made-up default. Example: if SEO Competitiveness (20%) and Growth (10%) have no data, the other five dimensions are divided by 0.70 instead of 1.00.</p>
+        <p><strong>Evidence Confidence</strong> = (observed dimensions + 0.35 × modeled dimensions) ÷ 7 total dimensions. A typical rule-based niche with mostly modeled inputs therefore scores low (~25%) — that is the honest signal that it is a modeled candidate, not a validated opportunity.</p>
+        <p><strong>Demand</strong> uses real search volume only when the record has it (score = log-scaled volume). Otherwise it is a labeled modeled proxy from search intent: transactional 74, commercial 70, tool/calculator 68, informational 55. We do not publish search-volume numbers we have not measured.</p>
+        <p><strong>RPM scenario</strong> = industry base (e.g. insurance $25/$45/$70 low/medium/high; generic $8/$15/$25) × country multiplier (US 1.00, UK 0.80, CA 0.78, DE 0.70, NL 0.68, FR 0.60, ES 0.45). Always labeled <em>Estimated / modeled</em> — never observed earnings.</p>
+        <p><strong>Estimated vs Verified:</strong> authority rule links on each report are verified live on the report's Last Checked date. Scores, RPM and scenarios are estimated/modelled unless a dimension is marked observed. Competition levels are qualitative, backed by named real competitors checked on the stated date — not a keyword-difficulty score.</p>
+      </Card>
 
       <Card className="space-y-3 text-sm text-slate-700">
         <h2 className="text-lg font-bold text-slate-900">Authorship and sources</h2>

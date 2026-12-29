@@ -36,7 +36,7 @@ export const PUBLIC_NICHE_PAGES = [
     targetKeyword: "high RPM website niches UK 2026",
     estRpm: "$28–$48 USD",
     answerFirst:
-      "A UK freelance tax calculator is a strong niche because contractors repeatedly need take-home pay estimates that reflect HMRC Self Assessment, National Insurance, and IR35 status. The tool is simple to build, targets high-intent searches, and can earn through display ads plus accounting software referrals, although earnings are never guaranteed.",
+      "A UK freelance tax calculator is a candidate niche because contractors repeatedly need take-home pay estimates that reflect HMRC Self Assessment, National Insurance, and IR35 status. The tool is simple to build, targets calculator-style searches (search volume not measured by us yet — see Sources & evidence), and can earn through display ads plus accounting software referrals, although earnings are never guaranteed.",
     problem:
       "UK contractors struggle to estimate net GBP income after HMRC Self-Assessment and IR35 deductions. A day rate or annual contract value says little about take-home pay once income tax, National Insurance, student-loan repayments, pension contributions, and inside- versus outside-IR35 treatment are applied, so freelancers re-run the same estimate every time a contract, rate, or tax year changes.",
     solution:
@@ -470,7 +470,7 @@ export const PUBLIC_NICHE_PAGES = [
     targetKeyword: "LLC formation cost calculator by state",
     estRpm: "$30–$60 USD",
     answerFirst:
-      "An LLC formation cost estimator works because founders compare states on filing fees alone, then discover annual reports, franchise taxes, and registered-agent renewals later. A state-by-state first-year and five-year cost tool answers a high-intent question, fits registered-agent and business-service referrals, and can earn display revenue, with results varying by traffic.",
+      "An LLC formation cost estimator works because founders compare states on filing fees alone, then discover annual reports, franchise taxes, and registered-agent renewals later. A state-by-state first-year and five-year cost tool answers a specific cost question (search volume not measured by us yet — see Sources & evidence), fits registered-agent and business-service referrals, and can earn display revenue, with results varying by traffic.",
     problem:
       "Founders are surprised by state filing fees, franchise taxes, and registered-agent renewals across US states. Formation services advertise a low headline price, while the real cost of keeping an LLC in good standing — annual reports, franchise or excise taxes, registered-agent fees, and foreign-registration costs — only appears over the following years.",
     solution:
