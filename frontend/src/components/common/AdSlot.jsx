@@ -83,7 +83,7 @@ export default function AdSlot({ variant, adKey, width = 728, height = 90 }) {
             width={f.width}
             height={f.height}
             loading="lazy"
-            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             referrerPolicy="strict-origin-when-cross-origin"
             frameBorder="0"
             scrolling="no"
