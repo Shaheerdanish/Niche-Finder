@@ -1,4 +1,4 @@
-// Cheap Batch 1 + UntappedRPM rename verification: run after `npm run build`.
+// Cheap Batch 1 + rename + Batch 2 verification: run after `npm run build`.
 // Checks prerendered routes, titles/canonicals, crawl files, form detection,
 // and that the old brand survives only in allowlisted internal identifiers
 // (the niche-pulse.netlify.app origin, the legacy Netlify form name, and
@@ -129,5 +129,50 @@ for (const file of walk(dist)) {
 if (!gaFound) fail("GA4 id G-P7EMQD2DYG not found in dist");
 ok("UntappedRPM brand + old-brand allowlist + GA4 checks done");
 
+// Batch 2: versioned OG cover + alt text, square schema logo, favicon set,
+// manifest, theme-color, GA4 conversion events, meta honesty.
+for (const needle of [
+  `property="og:image" content="${ORIGIN}/og-cover-v2.png"`,
+  `name="twitter:image" content="${ORIGIN}/og-cover-v2.png"`,
+  `property="og:image:alt"`,
+  `name="twitter:image:alt"`,
+  `"logo": "${ORIGIN}/logo.png"`,
+  `name="theme-color" content="#071426"`,
+  `rel="manifest" href="/manifest.webmanifest"`,
+  `rel="apple-touch-icon"`,
+])
+  if (!home.includes(needle)) fail(`homepage missing Batch 2 head item: ${needle}`);
+if (home.includes("/og-cover.png")) fail("homepage still references unversioned og-cover.png");
+const report = fs.readFileSync(
+  path.join(dist, "niches/uk-freelance-tax-calculator/index.html"), "utf-8");
+if (!report.includes(`${ORIGIN}/og-cover-v2.png`)) fail("report route missing og-cover-v2");
+if (!report.includes(`"url":"${ORIGIN}/logo.png"`)) fail("report publisher logo is not /logo.png");
+for (const f of ["og-cover-v2.png", "logo.png", "favicon.ico", "favicon.svg",
+  "favicon-16x16.png", "favicon-32x32.png", "apple-touch-icon.png",
+  "icon-192.png", "icon-512.png", "manifest.webmanifest"])
+  if (!fs.existsSync(path.join(dist, f))) fail(`missing Batch 2 asset ${f}`);
+try {
+  const manifest = JSON.parse(fs.readFileSync(path.join(dist, "manifest.webmanifest"), "utf-8"));
+  if (manifest.name !== BRAND || manifest.short_name !== BRAND)
+    fail("manifest name/short_name is not UntappedRPM");
+  if (!Array.isArray(manifest.icons) || manifest.icons.length < 2)
+    fail("manifest icons missing");
+} catch { fail("manifest.webmanifest is not valid JSON"); }
+const jsBundle = walk(dist).filter((f) => f.endsWith(".js"))
+  .map((f) => fs.readFileSync(f, "utf-8")).join("\n");
+for (const ev of ["generate_lead", "waitlist_join", "pricing_view",
+  "calculator_start", "calculator_complete", "niche_report_view",
+  "compare_add", "cta_click"])
+  if (!jsBundle.includes(ev)) fail(`GA4 event missing from bundle: ${ev}`);
+for (const file of walk(dist)) {
+  if (!/\.(html|js|txt|xml)$/.test(file)) continue;
+  const text = fs.readFileSync(file, "utf-8");
+  if (/low-competition/i.test(text))
+    fail(`meta honesty: "low-competition" claim remains in ${path.relative(dist, file)}`);
+  if (/simulate realistic revenue/i.test(text))
+    fail(`meta honesty: "realistic revenue" claim remains in ${path.relative(dist, file)}`);
+}
+ok("Batch 2 OG/logo/favicon/manifest/GA4-event/honesty checks done");
+
 if (failures) { console.error(`\n${failures} verification failure(s)`); process.exit(1); }
-console.log("\nAll Batch 1 + UntappedRPM rename dist checks passed.");
+console.log("\nAll Batch 1 + rename + Batch 2 dist checks passed.");

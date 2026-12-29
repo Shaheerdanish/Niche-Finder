@@ -21,7 +21,7 @@ export default function Methodology() {
 
   return (
     <PageContainer className="py-8 space-y-6">
-      <SEOHead title="Scoring Methodology & Evidence Model | UntappedRPM" description="Learn how UntappedRPM calculates Opportunity Score (0-100), Evidence Confidence, and country-isolated RPM scenarios." canonicalPath="/methodology" />
+      <SEOHead title="Scoring Methodology & Evidence Model | UntappedRPM" description="Learn how UntappedRPM calculates Opportunity Score (0-100), Evidence Confidence, and country-isolated, illustrative RPM scenarios." canonicalPath="/methodology" />
       <div>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Methodology & Scoring</h1>
         <p className="mt-1 text-sm text-slate-600">

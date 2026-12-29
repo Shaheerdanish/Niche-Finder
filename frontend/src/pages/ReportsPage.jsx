@@ -31,7 +31,7 @@ export default function ReportsPage() {
     <PageContainer className="py-8 space-y-8">
       <SEOHead
         title="Public Niche Research Reports & Country Guides | UntappedRPM"
-        description="Browse country-isolated website niche reports and market research across the United States, United Kingdom, Canada, Germany, France, Netherlands, and Spain."
+        description="Browse country-isolated website niche reports and market research across the United States, United Kingdom, Canada, Germany, France, Netherlands, and Spain, with illustrative RPM scenarios."
         canonicalPath="/reports"
       />
 

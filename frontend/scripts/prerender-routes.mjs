@@ -271,7 +271,7 @@ const CORE = [
   {
     route: "/discover", type: "tool",
     title: "Discover High-RPM Website Niches | UntappedRPM",
-    description: "Search and filter country-isolated website niches by business model, search intent, problem severity, and Opportunity Score.",
+    description: "Search and filter country-isolated website niches by business model, search intent, problem severity, and Opportunity Score. RPM figures are illustrative scenarios.",
     h1: "Niche Discovery Workspace",
     intro: "Discover filters country-isolated website niches by business model, search intent, and problem severity across the US, UK, Canada, Germany, France, Netherlands, and Spain, so each market is judged on its own evidence.",
     body: ["Use Discover to shortlist problem-solving calculator and tool ideas, then open a niche report or run the RPM simulator before committing to build. Opportunity Score and Evidence Confidence are shown separately so an attractive idea with thin data never looks proven."],
@@ -295,7 +295,7 @@ const CORE = [
   {
     route: "/compare", type: "tool",
     title: "Compare Website Niches Side by Side | UntappedRPM",
-    description: "Compare Opportunity Score, Evidence Confidence, and modeled RPM scenarios across profitable website niches.",
+    description: "Compare Opportunity Score, Evidence Confidence, and modeled RPM scenarios across website niches. Illustrative estimates, not guaranteed earnings.",
     h1: "Compare Website Niches",
     intro: "Compare puts country-isolated website niches side by side across Opportunity Score, Evidence Confidence, and modeled RPM scenarios, so trade-offs between attractiveness and evidence stay visible.",
     body: ["Pick niches from the same country when possible: mixing markets hides the local rules and advertiser demand that make a calculator niche work."],
@@ -311,7 +311,7 @@ const CORE = [
   {
     route: "/methodology", type: "page",
     title: "Scoring Methodology & Evidence Model | UntappedRPM",
-    description: "Learn how UntappedRPM calculates Opportunity Score (0-100), Evidence Confidence, and country-isolated RPM scenarios.",
+    description: "Learn how UntappedRPM calculates Opportunity Score (0-100), Evidence Confidence, and country-isolated, illustrative RPM scenarios.",
     h1: "Scoring Methodology & Evidence Model",
     intro: "UntappedRPM scores every niche with an Opportunity Score from 0 to 100 and a separate Evidence Confidence rating, so a promising idea backed by thin data is never presented as proven.",
     body: [
@@ -506,7 +506,7 @@ function schemaFor(r) {
       publisher: {
         "@type": "Organization",
         name: "UntappedRPM",
-        logo: { "@type": "ImageObject", url: `${ORIGIN}/og-cover.png` },
+        logo: { "@type": "ImageObject", url: `${ORIGIN}/logo.png` },
       },
       datePublished: UPDATED_ISO,
       dateModified: UPDATED_ISO,
@@ -631,6 +631,12 @@ function buildRouteHtml(r) {
   out = setMeta(out, "property", "og:description", r.description);
   out = setMeta(out, "name", "twitter:title", r.title);
   out = setMeta(out, "name", "twitter:description", r.description);
+  // Versioned OG cover (Batch 2) + alt text on every route, so no stale
+  // pre-rename share image survives in social caches.
+  out = setMeta(out, "property", "og:image", `${ORIGIN}/og-cover-v2.png`);
+  out = setMeta(out, "property", "og:image:alt", "UntappedRPM \u2014 Free High-RPM Niche Finder for Tier-1 Markets");
+  out = setMeta(out, "name", "twitter:image", `${ORIGIN}/og-cover-v2.png`);
+  out = setMeta(out, "name", "twitter:image:alt", "UntappedRPM \u2014 Free High-RPM Niche Finder for Tier-1 Markets");
 
   const schema = schemaFor(r);
   if (schema) out = out.replace(/<\/head>/, `    ${schema}\n  </head>`);
