@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import PageContainer from "../components/layout/PageContainer";
 import Card from "../components/common/Card";
@@ -7,6 +8,7 @@ import AdSlot from "../components/common/AdSlot";
 import SEOHead from "../components/seo/SEOHEAD";
 import Breadcrumbs from "../components/seo/Breadcrumbs";
 import { PUBLIC_NICHE_PAGES, REPORT_DISCLAIMER } from "../data/publicNiches";
+import { trackEvent } from "../utils/analytics";
 
 function Section({ title, children }) {
   return (
@@ -30,6 +32,11 @@ function BulletList({ items }) {
 export default function NicheReport() {
   const { slug } = useParams();
   const page = PUBLIC_NICHE_PAGES.find((p) => p.slug === slug);
+
+  useEffect(() => {
+    if (page)
+      trackEvent("niche_report_view", { country: page.country, niche_slug: page.slug });
+  }, [page]);
 
   if (!page) {
     return (

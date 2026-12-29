@@ -211,7 +211,7 @@ export default function Discover() {
     <PageContainer className="py-8 space-y-6">
       <SEOHead
         title="Discover High-RPM Website Niches | UntappedRPM"
-        description="Search and filter country-isolated website niches by business model, search intent, problem severity, and Opportunity Score."
+        description="Search and filter country-isolated website niches by business model, search intent, problem severity, and Opportunity Score. RPM figures are illustrative scenarios."
         canonicalPath="/discover"
       />
       <div className="space-y-2">

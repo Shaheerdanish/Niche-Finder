@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Calculator, DollarSign, Info } from "lucide-react";
 import PageContainer from "../components/layout/PageContainer";
 import SEOHead from "../components/seo/SEOHEAD";
@@ -7,6 +7,7 @@ import Badge from "../components/common/Badge";
 import AdSlot from "../components/common/AdSlot";
 import EmailCapture from "../components/common/EmailCapture";
 import { DEFAULT_COUNTRIES } from "../data/publicNiches";
+import { trackEvent } from "../utils/analytics";
 
 const INDUSTRY_RPM_BENCHMARKS = {
   "Insurance": { low: 40, med: 55, high: 80 },
@@ -53,6 +54,33 @@ export default function RevenueSimulatorPage() {
     document.title = "Website RPM & Profitability Simulator | UntappedRPM";
   }, []);
 
+  // GA4 calculator events: first interaction = start; debounced settle =
+  // complete. Only preset country/industry + a pageviews bucket are sent —
+  // never the exact figures a visitor typed.
+  const calcStartedRef = useRef(false);
+  const calcTouchedRef = useRef(false);
+  useEffect(() => {
+    if (!calcTouchedRef.current) return undefined;
+    const timer = setTimeout(() => {
+      const pv = sanitizeNonNeg(pageviews, 0);
+      trackEvent("calculator_complete", {
+        country,
+        industry,
+        pageviews_bucket:
+          pv < 10000 ? "under_10k" : pv < 50000 ? "10k_50k" : pv < 200000 ? "50k_200k" : "200k_plus",
+      });
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [country, industry, pageviews, adDensity, customRpm, operatingCosts, affiliateRevenue]);
+
+  function markCalculatorStart() {
+    calcTouchedRef.current = true;
+    if (!calcStartedRef.current) {
+      calcStartedRef.current = true;
+      trackEvent("calculator_start", { country, industry });
+    }
+  }
+
   const bench = INDUSTRY_RPM_BENCHMARKS[industry];
   const geoMult = COUNTRY_MULTIPLIER[country] ?? 0.7;
   const densMult = DENSITY_MULTIPLIER[adDensity] ?? 1.0;
@@ -89,7 +117,7 @@ export default function RevenueSimulatorPage() {
 
   return (
     <PageContainer className="py-8 space-y-6">
-      <SEOHead title="Website RPM & Profitability Simulator | UntappedRPM" description="Model Low, Medium, and High display-ad RPM, affiliate income, and operating costs across Tier-1 countries." canonicalPath="/website-rpm-calculator" />
+      <SEOHead title="Website RPM & Profitability Simulator | UntappedRPM" description="Model Low, Medium, and High display-ad RPM, affiliate income, and operating costs across Tier-1 countries. Illustrative scenarios, not guaranteed earnings." canonicalPath="/website-rpm-calculator" />
       <div className="space-y-2">
         <Badge tone="blue">Hypothetical Model</Badge>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
@@ -111,7 +139,7 @@ export default function RevenueSimulatorPage() {
             <label className="block text-xs font-semibold text-slate-600">Target Country</label>
             <select
               value={country}
-              onChange={(e) => setCountry(e.target.value)}
+              onChange={(e) => { markCalculatorStart(); setCountry(e.target.value); }}
               className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
             >
               {DEFAULT_COUNTRIES.map((c) => (
@@ -126,7 +154,7 @@ export default function RevenueSimulatorPage() {
             <label className="block text-xs font-semibold text-slate-600">Industry Benchmark</label>
             <select
               value={industry}
-              onChange={(e) => setIndustry(e.target.value)}
+              onChange={(e) => { markCalculatorStart(); setIndustry(e.target.value); }}
               className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
             >
               {Object.keys(INDUSTRY_RPM_BENCHMARKS).map((ind) => (
@@ -148,7 +176,7 @@ export default function RevenueSimulatorPage() {
                 min="0"
                 step="1000"
                 value={safePageviews}
-                onChange={(e) => setPageviews(sanitizeNonNeg(e.target.value, 0))}
+                onChange={(e) => { markCalculatorStart(); setPageviews(sanitizeNonNeg(e.target.value, 0)); }}
                 className="w-28 rounded-lg border border-slate-300 px-2.5 py-1 text-right text-xs font-semibold text-blue-600"
               />
             </div>
@@ -158,7 +186,7 @@ export default function RevenueSimulatorPage() {
               max="500000"
               step="5000"
               value={Math.min(500000, Math.max(5000, safePageviews))}
-              onChange={(e) => setPageviews(sanitizeNonNeg(e.target.value, 5000))}
+              onChange={(e) => { markCalculatorStart(); setPageviews(sanitizeNonNeg(e.target.value, 5000)); }}
               className="mt-2 w-full accent-blue-600"
             />
           </div>
@@ -170,7 +198,7 @@ export default function RevenueSimulatorPage() {
                 <button
                   key={d}
                   type="button"
-                  onClick={() => setAdDensity(d)}
+                  onClick={() => { markCalculatorStart(); setAdDensity(d); }}
                   className={`cursor-pointer min-h-[40px] rounded-lg py-2 text-xs font-medium capitalize ${
                     adDensity === d
                       ? "bg-blue-600 text-white"
@@ -193,6 +221,7 @@ export default function RevenueSimulatorPage() {
               step="0.5"
               value={customRpm}
               onChange={(e) => {
+                markCalculatorStart();
                 const raw = e.target.value;
                 if (raw === "") {
                   setCustomRpm("");
@@ -213,7 +242,7 @@ export default function RevenueSimulatorPage() {
               type="number"
               min="0"
               value={safeAffiliate}
-              onChange={(e) => setAffiliateRevenue(sanitizeNonNeg(e.target.value, 0))}
+              onChange={(e) => { markCalculatorStart(); setAffiliateRevenue(sanitizeNonNeg(e.target.value, 0)); }}
               className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <p className="mt-1 text-[11px] text-slate-500">
@@ -229,7 +258,7 @@ export default function RevenueSimulatorPage() {
               type="number"
               min="0"
               value={safeCosts}
-              onChange={(e) => setOperatingCosts(sanitizeNonNeg(e.target.value, 0))}
+              onChange={(e) => { markCalculatorStart(); setOperatingCosts(sanitizeNonNeg(e.target.value, 0)); }}
               className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>

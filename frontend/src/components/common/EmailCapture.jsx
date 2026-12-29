@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { CheckCircle2, Mail } from "lucide-react";
 import Card from "./Card";
 import Button from "./Button";
+import { trackEvent } from "../../utils/analytics";
 
 /**
  * Netlify Forms email capture. The matching hidden detection form lives in
@@ -47,6 +48,10 @@ export default function EmailCapture({
         body: body.toString(),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      // GA4 conversion event: fixed taxonomy only, never the email address.
+      if (formName === "pro-waitlist")
+        trackEvent("waitlist_join", { form_type: "pro_waitlist", source });
+      else trackEvent("generate_lead", { form_type: "email_capture", source });
       setState("success");
       setMessage("You're on the list — thanks for joining. We'll email you when there's something worth sharing.");
       setEmail("");

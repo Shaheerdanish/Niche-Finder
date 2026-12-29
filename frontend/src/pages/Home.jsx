@@ -15,6 +15,7 @@ import Button from "../components/common/Button";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
 import EmailCapture from "../components/common/EmailCapture";
+import { trackEvent } from "../utils/analytics";
 import { DEFAULT_COUNTRIES, INDUSTRIES, PUBLIC_NICHE_PAGES } from "../data/publicNiches";
 
 const HOW_IT_WORKS = [
@@ -66,6 +67,8 @@ export default function Home() {
 
   function handleStart(e) {
     e.preventDefault();
+    // No free-text industry in the event — location + preset country only.
+    trackEvent("cta_click", { cta_location: "home_hero_discover", country });
     const params = new URLSearchParams({
       industry: industry.trim() || "Personal Finance",
       country,
@@ -75,7 +78,7 @@ export default function Home() {
 
   return (
     <div className="space-y-16 pb-8">
-      <SEOHead title="UntappedRPM — Free High-RPM Niche Finder (US, UK, CA, EU)" description="Find profitable, low-competition website niches solving real-world problems in the USA, UK, Canada, and Europe. Compare country-isolated demand and RPM scenarios." canonicalPath="/" />
+      <SEOHead title="UntappedRPM — Free High-RPM Niche Finder (US, UK, CA, EU)" description="Research country-isolated website niches solving real-world problems in the USA, UK, Canada, and Europe. Compare Evidence Confidence and illustrative RPM scenarios — not guaranteed earnings." canonicalPath="/" />
       {/* Hero */}
       <section className="border-b border-slate-200 bg-slate-900 py-14 text-white sm:py-20">
         <PageContainer>
@@ -88,7 +91,7 @@ export default function Home() {
             </h1>
             <p className="mx-auto max-w-2xl text-sm text-slate-300 sm:text-base">
               Evaluate country-specific demand, SEO competitiveness, and transparent revenue scenarios
-              across North America and Europe - without guesswork.
+              across North America and Europe, with Evidence Confidence shown separately from Opportunity Score.
             </p>
 
             <form
@@ -152,7 +155,7 @@ export default function Home() {
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold text-slate-900">How UntappedRPM Works</h2>
             <p className="mt-1 text-sm text-slate-600">
-              A structured 4-step workflow from raw problem discovery to realistic revenue modeling.
+              A structured 4-step workflow from raw problem discovery to illustrative revenue modeling.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -220,7 +223,7 @@ export default function Home() {
           </Card>
           <Card>
             <BarChart3 className="h-5 w-5 text-blue-600" />
-            <h3 className="mt-3 text-base font-bold text-slate-900">Realistic RPM Ranges</h3>
+            <h3 className="mt-3 text-base font-bold text-slate-900">Illustrative RPM Ranges</h3>
             <p className="mt-1.5 text-sm text-slate-600">
               Compare Low, Medium, and High scenarios instead of inflated ad-earnings promises.
             </p>

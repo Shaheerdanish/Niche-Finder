@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Check, Minus } from "lucide-react";
 import PageContainer from "../components/layout/PageContainer";
@@ -5,6 +6,7 @@ import SEOHead from "../components/seo/SEOHEAD";
 import Card from "../components/common/Card";
 import Badge from "../components/common/Badge";
 import EmailCapture from "../components/common/EmailCapture";
+import { trackEvent } from "../utils/analytics";
 
 const FEATURES = [
   ["Niche discovery workspace (US, UK, CA, EU)", true, true],
@@ -55,6 +57,10 @@ function FeatureCell({ included, label }) {
 }
 
 export default function Pricing() {
+  useEffect(() => {
+    trackEvent("pricing_view", { source: "pricing" });
+  }, []);
+
   return (
     <PageContainer className="space-y-10 py-8">
       <SEOHead
@@ -89,6 +95,7 @@ export default function Pricing() {
           </div>
           <Link
             to="/discover"
+            onClick={() => trackEvent("cta_click", { cta_location: "pricing_free_discover" })}
             className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
           >
             Start Discovering Free
@@ -111,6 +118,7 @@ export default function Pricing() {
           </div>
           <a
             href="#pro-waitlist"
+            onClick={() => trackEvent("cta_click", { cta_location: "pricing_pro_waitlist" })}
             className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
           >
             Join the Pro Waitlist

@@ -4,18 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UntappedRPM — Free High-RPM Niche Finder (US, UK, CA, EU)</title>
-    <meta name="description" content="Find profitable, low-competition website niches solving real-world problems in the USA, UK, Canada, and Europe. Compare country-isolated demand and illustrative RPM scenarios." />
+    <meta name="description" content="Research country-isolated website niches solving real-world problems in the USA, UK, Canada, and Europe. Compare Evidence Confidence and illustrative RPM scenarios — not guaranteed earnings." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://niche-pulse.netlify.app/" />
+    <meta name="theme-color" content="#071426" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
 
     <link rel="preconnect" href="https://bauval.org" crossorigin />
     <link rel="dns-prefetch" href="https://bauval.org" />
 
     <!--
-      Google Analytics 4 is intentionally NOT hard-coded here. It loads from
-      src/main.jsx only when VITE_GA_MEASUREMENT_ID is set to a valid
-      measurement ID at build time (see frontend/.env.example).
+      Google Analytics 4 loads from src/main.jsx using the Founder-confirmed
+      default measurement ID G-P7EMQD2DYG, overridable at build time via
+      VITE_GA_MEASUREMENT_ID (see frontend/.env.example). Custom conversion
+      events (generate_lead, waitlist_join, ...) live in src/utils/analytics.js
+      and never carry email addresses or other PII.
     -->
 
     <!-- Open Graph / Social Media Preview -->
@@ -23,16 +31,18 @@
     <meta property="og:site_name" content="UntappedRPM" />
     <meta property="og:url" content="https://niche-pulse.netlify.app/" />
     <meta property="og:title" content="UntappedRPM — Free High-RPM Niche Finder for Tier-1 Markets" />
-    <meta property="og:description" content="Discover country-isolated, high-RPM website niches and simulate realistic revenue scenarios across the US, UK, Canada, and Europe." />
-    <meta property="og:image" content="https://niche-pulse.netlify.app/og-cover.png" />
+    <meta property="og:description" content="Discover country-isolated, high-RPM website niches and model illustrative revenue scenarios across the US, UK, Canada, and Europe — estimates, not guaranteed earnings." />
+    <meta property="og:image" content="https://niche-pulse.netlify.app/og-cover-v2.png" />
+    <meta property="og:image:alt" content="UntappedRPM — Free High-RPM Niche Finder for Tier-1 Markets" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="UntappedRPM — Free High-RPM Niche Finder for Tier-1 Markets" />
-    <meta name="twitter:description" content="Discover country-isolated, high-RPM website niches and simulate realistic revenue scenarios across the US, UK, Canada, and Europe." />
-    <meta name="twitter:image" content="https://niche-pulse.netlify.app/og-cover.png" />
+    <meta name="twitter:description" content="Discover country-isolated, high-RPM website niches and model illustrative revenue scenarios across the US, UK, Canada, and Europe — estimates, not guaranteed earnings." />
+    <meta name="twitter:image" content="https://niche-pulse.netlify.app/og-cover-v2.png" />
+    <meta name="twitter:image:alt" content="UntappedRPM — Free High-RPM Niche Finder for Tier-1 Markets" />
 
     <!-- Sitewide identity schema (kept on every prerendered route) -->
     <script type="application/ld+json">
@@ -42,7 +52,7 @@
         "name": "UntappedRPM",
         "slogan": "Free High-RPM Niche Finder for Tier-1 Markets",
         "url": "https://niche-pulse.netlify.app/",
-        "logo": "https://niche-pulse.netlify.app/og-cover.png",
+        "logo": "https://niche-pulse.netlify.app/logo.png",
         "description": "Free high-RPM website niche finder researching country-isolated calculator and tool niches for the US, UK, Canada, and Europe with transparent evidence."
       }
     </script>

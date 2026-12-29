@@ -8,6 +8,7 @@ import Card from "../components/common/Card";
 import Button from "../components/common/Button";
 import Badge from "../components/common/Badge";
 import { DEFAULT_COUNTRIES } from "../data/publicNiches";
+import { trackEvent } from "../utils/analytics";
 import {
   computeLocalScore,
   dedupeNiches,
@@ -101,18 +102,21 @@ export default function Compare() {
   }
 
   function toggleSelected(id) {
+    const isAdding = !selectedIds.includes(id) && selectedIds.length < MAX_SELECTED;
     setSelectedIds((prev) => {
       if (prev.includes(id)) return prev.filter((x) => x !== id);
       if (prev.length >= MAX_SELECTED) return prev;
       return [...prev, id];
     });
+    if (isAdding)
+      trackEvent("compare_add", { country, selected_count: selectedIds.length + 1 });
   }
 
   return (
     <PageContainer className="space-y-6 py-8">
       <SEOHead
         title="Compare Website Niches Side by Side | UntappedRPM"
-        description="Compare Opportunity Score, Evidence Confidence, severity, and modeled RPM scenarios across profitable website niches in one country."
+        description="Compare Opportunity Score, Evidence Confidence, severity, and modeled RPM scenarios across website niches in one country. Illustrative estimates, not guaranteed earnings."
         canonicalPath="/compare"
       />
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
