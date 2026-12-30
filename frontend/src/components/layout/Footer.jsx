@@ -7,7 +7,7 @@ export default function Footer() {
       <PageContainer>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
-            <p className="font-semibold text-slate-900"><span aria-hidden="true" className="mr-2 inline-block h-2.5 w-2.5 border border-slate-900 bg-[#facc15]" />UntappedRPM</p>
+            <p className="flex items-center gap-2 font-semibold text-slate-900"><img src="/logo.svg" alt="" aria-hidden="true" width="24" height="24" className="h-6 w-6" />UntappedRPM</p>
             <p className="mt-0.5 text-xs font-medium text-slate-500">Free High-RPM Niche Finder for Tier-1 Markets</p>
             <p className="mt-1 max-w-md text-xs text-slate-500">
               Built by TOM (Founder), one person, in public. All RPM and revenue figures are

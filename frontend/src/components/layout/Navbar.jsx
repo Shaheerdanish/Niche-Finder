@@ -24,7 +24,7 @@ export default function Navbar() {
       <PageContainer>
         <div className="flex h-16 items-center justify-between">
           <Link to="/" className="flex min-h-[44px] shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-slate-900">
-            <span aria-hidden="true" className="inline-block h-3 w-3 border border-slate-900 bg-[#facc15]" />
+            <img src="/logo.svg" alt="" aria-hidden="true" width="32" height="32" className="h-8 w-8" />
             <span>UntappedRPM</span>
           </Link>
 

@@ -82,7 +82,7 @@ export default function Home() {
                 tool niches country by country, shows the RPM scenario, and
                 prints how much evidence is actually behind each score.
               </p>
-              <p className="mt-4 border-l-4 border-[#facc15] pl-3 text-sm leading-relaxed text-slate-700">
+              <p className="mt-4 border-l-4 border-blue-600 pl-3 text-sm leading-relaxed text-slate-700">
                 Right now: <strong className="text-slate-900">6 reports, scores 71–78/100, evidence confidence 20% (low)</strong>,
                 illustrative RPM <strong className="text-slate-900">$18–$80 USD</strong> per 1,000 pageviews.
                 UK reports are about £ income and EU reports about € rules, but RPM is modelled in USD —

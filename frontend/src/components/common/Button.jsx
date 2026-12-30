@@ -9,7 +9,7 @@ export default function Button({
     "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
 
   const variants = {
-    primary: "border border-slate-900 bg-[#facc15] font-semibold text-slate-900 hover:bg-[#eab308]",
+    primary: "border border-blue-700 bg-blue-600 font-semibold text-white hover:bg-blue-700",
     secondary: "bg-slate-100 text-slate-800 hover:bg-slate-200",
     outline: "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50",
     ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
