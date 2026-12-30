@@ -181,6 +181,38 @@ export default function Discover() {
     setTimeout(() => setCopiedId(null), 2000);
   }
 
+  const [copiedResultId, setCopiedResultId] = useState(null);
+  function handleCopyResult(niche, score) {
+    const text = [
+      `${niche.name} (${niche.target_country})`,
+      `Opportunity Score: ${score.opportunity_score}/100`,
+      `Evidence Confidence: ${score.evidence_confidence}% (${score.confidence_label}) — modeled inputs, search volume not measured`,
+      `Problem: ${niche.problem_statement}`,
+      `Source: UntappedRPM Discover, checked 30 Dec 2026. RPM figures are illustrative USD scenarios, not guaranteed earnings.`,
+      `${window.location.origin}/discover?industry=${encodeURIComponent(niche.industry)}&country=${niche.target_country}`,
+    ].join("\n");
+    navigator.clipboard?.writeText(text);
+    setCopiedResultId(niche.id);
+    setTimeout(() => setCopiedResultId(null), 2000);
+  }
+
+  function handleSampleCsv() {
+    const rows = [
+      ["sample", "niche", "country", "opportunity_score", "evidence_confidence_pct", "evidence_label", "rpm_note"],
+      ...visibleNiches.slice(0, 5).map((n) => {
+        const sc = computeLocalScore(n, selectedCountry);
+        return ["SAMPLE", n.name, n.target_country, sc.opportunity_score, sc.evidence_confidence, sc.confidence_label, "Illustrative USD scenario, not guaranteed earnings"];
+      }),
+    ];
+    const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "untappedrpm-sample-export.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   function clearFilters() {
     setBusinessModel("");
     setSearchIntent("");
@@ -354,6 +386,7 @@ export default function Discover() {
       </Card>
 
       {!fetching && !loadError && (
+        <>
         <p className="text-sm text-slate-600" role="status">
           {visibleNiches.length} niche{visibleNiches.length === 1 ? "" : "s"} found in{" "}
           <strong>{selectedCountry}</strong>
@@ -361,6 +394,13 @@ export default function Discover() {
           observed vs modeled vs missing evidence — modeled niches are candidates to validate, not
           proven opportunities.
         </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" size="sm" variant="outline" onClick={handleSampleCsv} disabled={!visibleNiches.length} className="min-h-[44px]">
+            <Download className="h-3.5 w-3.5" /> Sample CSV export
+          </Button>
+          <span className="text-xs text-slate-500">Preview the export format with the first 5 results, labelled SAMPLE.</span>
+        </div>
+        </>
       )}
 
       {fetching ? (
@@ -499,12 +539,12 @@ export default function Discover() {
                   )}
                 </div>
 
-                <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                <div className="grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 sm:grid-cols-4 [&>*]:min-h-[44px] [&>*]:justify-center">
                   <Button
                     type="button"
                     size="sm"
                     onClick={() => handleScoreToggle(niche.id)}
-                    className="min-h-[44px] flex-1 bg-slate-900 hover:bg-slate-800"
+                    className="min-h-[44px] bg-slate-900 text-white hover:bg-slate-800"
                   >
                     {openExplain[niche.id] ? "Hide Score" : "Score"}
                   </Button>
@@ -512,7 +552,7 @@ export default function Discover() {
                     type="button"
                     size="sm"
                     onClick={() => handleEstimate(niche.id)}
-                    className="min-h-[44px] flex-1"
+                    className="min-h-[44px]"
                   >
                     <BarChart3 className="h-3.5 w-3.5" /> RPM
                   </Button>
@@ -558,9 +598,17 @@ export default function Discover() {
                     )}
                     {copiedId === niche.id ? "Copied" : "Share"}
                   </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => handleCopyResult(niche, score)}
+                  >
+                    {copiedResultId === niche.id ? "Copied" : "Copy result"}
+                  </Button>
                   <a
                     href={api.exportCsvUrl(niche.id)}
-                    className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200"
+                    className="inline-flex min-h-[44px] items-center gap-1 rounded-md bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200"
                   >
                     <Download className="h-3.5 w-3.5" /> CSV
                   </a>

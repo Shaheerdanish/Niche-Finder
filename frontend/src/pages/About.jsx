@@ -61,6 +61,14 @@ export default function About() {
           .
         </p>
       </Card>
+      <Card className="space-y-3 text-sm text-slate-700">
+        <h2 className="text-lg font-bold text-slate-900">Recent updates</h2>
+        <ul className="space-y-2">
+          <li><time dateTime="2026-12-30" className="font-mono text-xs text-slate-500">30 Dec 2026</time> — Report evidence re-checked against HMRC, IRS, CRA and BZSt; consent banner and static legal pages live.</li>
+          <li><time dateTime="2026-12-19" className="font-mono text-xs text-slate-500">19 Dec 2026</time> — First six niche reports published.</li>
+        </ul>
+        <p>Contact TOM directly: <a href="mailto:shaheerdanish73@gmail.com" className="font-medium text-blue-700 underline underline-offset-4">shaheerdanish73@gmail.com</a></p>
+      </Card>
     </PageContainer>
   );
 }

@@ -10,6 +10,7 @@ import path from "node:path";
 import { getReportScore } from "../src/data/reportScores.js";
 import { LEGAL_PAGES, LEGAL_UPDATED, LEGAL_UPDATED_ISO, CONTACT_EMAIL } from "../src/data/legalPages.js";
 import { COUNTRY_GUIDES } from "../src/data/countryGuides.js";
+import { NICHE_EVIDENCE, EVIDENCE_CHECKED } from "../src/data/nicheEvidence.js";
 
 const distDir = path.resolve("dist");
 const baseHtml = fs.readFileSync(path.join(distDir, "index.html"), "utf-8");
@@ -323,7 +324,8 @@ const CORE = [
     intro: "UntappedRPM scores every niche with an Opportunity Score from 0 to 100 and a separate Evidence Confidence rating, so a promising idea backed by thin data is never presented as proven.",
     body: [
       "Opportunity Score weighs problem severity, monetization potential, and country-specific demand signals. Evidence Confidence reflects how much of that score rests on verified data versus modeled estimates or missing inputs.",
-      "RPM figures are Low, Medium, and High illustrative scenarios for a country and vertical. They are planning aids, not earnings promises, and should be re-modeled with your own traffic assumptions in the RPM calculator.",
+      "RPM figures are Low, Medium, and High illustrative scenarios for a country and vertical, modelled in USD. They are planning aids, not earnings promises, and should be re-modeled with your own traffic assumptions in the RPM calculator.",
+      "Built and reviewed by TOM (Founder). Corrections: shaheerdanish73@gmail.com. Update log: 30 Dec 2026 evidence sources checked (HMRC, IRS, CRA, BZSt), static legal pages, cookie consent, IR35 calculator; 29 Dec 2026 analytics tag fixed (consent-gated); 19 Dec 2026 first six reports published.",
     ],
   },
   {
@@ -576,6 +578,14 @@ function fallbackBody(r) {
   parts.push(`<p>${escapeHtml(r.intro)}</p>`);
   if (r.type === "niche") {
     parts.push(`<p><strong>${escapeHtml(scoreText(r.niche.slug))}</strong>. See <a href="/methodology">scoring methodology</a> for the exact weights and formula.</p>`);
+    const ev = NICHE_EVIDENCE[r.niche.slug];
+    if (ev) {
+      parts.push(`<h2>Sources &amp; evidence</h2>`);
+      parts.push(`<p>Report first published ${UPDATED}; evidence last checked <time datetime="2026-12-30">${EVIDENCE_CHECKED}</time>. Authority links below are <strong>Verified source</strong> (checked live on that date). Scores and RPM figures are <strong>Estimated / modeled</strong>. Search volume is not measured yet, so no volume number is claimed.</p>`);
+      parts.push(`<ul>${ev.sources.map((s) => `<li><a href="${escapeHtml(s.url)}" rel="noopener noreferrer">${escapeHtml(s.label)}</a> — Verified source</li>`).join("")}</ul>`);
+      parts.push(`<p>Real competitors checked ${EVIDENCE_CHECKED}:</p>`);
+      parts.push(`<ul>${ev.competitors.map((c) => `<li><a href="${escapeHtml(c.url)}" rel="noopener noreferrer">${escapeHtml(c.name)}</a> — ${escapeHtml(c.note)}</li>`).join("")}</ul>`);
+    }
     if (r.niche.slug === "uk-freelance-tax-calculator") {
       parts.push(`<p>This report includes a working UK Freelance Net Income &amp; IR35 Calculator (tax year 2026/27) comparing sole trader, inside IR35 PAYE and outside IR35 limited company take-home pay. Enable JavaScript to run it; results are estimates, not tax advice.</p>`);
     }

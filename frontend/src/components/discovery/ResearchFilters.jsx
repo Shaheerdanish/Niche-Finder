@@ -1,55 +1,40 @@
-export default function ResearchFilters({
-  businessModel,
-  setBusinessModel,
-  searchIntent,
-  setSearchIntent,
-  minSeverity,
-  setMinSeverity,
-}) {
+const GROUPS = [
+  ["Business model", "businessModel", [["", "All models"], ["display_ads", "Display Ads"], ["affiliate", "Affiliate"], ["saas", "SaaS"], ["lead_gen", "Lead Gen"]]],
+  ["Search intent", "searchIntent", [["", "All intents"], ["tool_calculator", "Tool / Calculator"], ["commercial", "Commercial"], ["transactional", "Transactional"]]],
+  ["Min problem severity", "minSeverity", [["", "Any severity"], ["7", "7+ / 10"], ["8", "8+ / 10"], ["9", "9+ / 10"]]],
+];
+
+export default function ResearchFilters(props) {
+  const setters = {
+    businessModel: props.setBusinessModel,
+    searchIntent: props.setSearchIntent,
+    minSeverity: props.setMinSeverity,
+  };
   return (
-    <div className="mt-4 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-3">
-      <div>
-        <label className="block text-xs font-semibold text-slate-600">Business Model</label>
-        <select
-          value={businessModel}
-          onChange={(e) => setBusinessModel(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800"
-        >
-          <option value="">All Models</option>
-          <option value="display_ads">Display Ads</option>
-          <option value="affiliate">Affiliate</option>
-          <option value="saas">SaaS</option>
-          <option value="lead_gen">Lead Generation</option>
-        </select>
-      </div>
-
-      <div>
-        <label className="block text-xs font-semibold text-slate-600">Search Intent</label>
-        <select
-          value={searchIntent}
-          onChange={(e) => setSearchIntent(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800"
-        >
-          <option value="">All Intents</option>
-          <option value="tool_calculator">Tool / Calculator</option>
-          <option value="commercial">Commercial</option>
-          <option value="transactional">Transactional</option>
-        </select>
-      </div>
-
-      <div>
-        <label className="block text-xs font-semibold text-slate-600">Min Problem Severity</label>
-        <select
-          value={minSeverity}
-          onChange={(e) => setMinSeverity(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800"
-        >
-          <option value="">Any Severity</option>
-          <option value="7">7+ / 10</option>
-          <option value="8">8+ / 10</option>
-          <option value="9">9+ / 10</option>
-        </select>
-      </div>
+    <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+      {GROUPS.map(([label, key, options]) => (
+        <div key={key} className="flex flex-wrap items-center gap-1.5">
+          <span className="mr-1 w-36 text-xs font-semibold text-slate-600">{label}</span>
+          {options.map(([value, text]) => {
+            const active = props[key] === value;
+            return (
+              <button
+                key={value || "all"}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setters[key](value)}
+                className={`min-h-[40px] cursor-pointer rounded-md border px-3 py-1.5 text-xs font-semibold ${
+                  active
+                    ? "border-slate-900 bg-slate-900 text-white"
+                    : "border-slate-300 bg-white text-slate-700 hover:border-slate-500"
+                }`}
+              >
+                {text}
+              </button>
+            );
+          })}
+        </div>
+      ))}
     </div>
   );
 }

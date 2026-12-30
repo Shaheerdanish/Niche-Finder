@@ -1,11 +1,54 @@
 @import "tailwindcss";
 
-/* Mobile overflow guard: wide tables/ads scroll inside their own
-   containers instead of pushing the whole page sideways. */
+/* UntappedRPM human theme (CEO palette 2026-12-30): soft black + warm
+   white + rationed yellow. Tailwind slate/blue tokens are remapped so
+   every page inherits it. Yellow is an accent only: bright yellow for
+   highlights/buttons with black text, dark amber-yellow for text links
+   (bright yellow text on white fails contrast). */
+@theme {
+  --color-white: #fffdf8;
+  --color-slate-50: #faf7ef;
+  --color-slate-100: #f3efe4;
+  --color-slate-200: #e3ddcf;
+  --color-slate-300: #c9c2b2;
+  --color-slate-400: #8a8578;
+  --color-slate-500: #5f5a50;
+  --color-slate-600: #4c4840;
+  --color-slate-700: #35322c;
+  --color-slate-800: #24221e;
+  --color-slate-900: #171713;
+  --color-blue-50: #fef9c3;
+  --color-blue-100: #fef08a;
+  --color-blue-200: #fde047;
+  --color-blue-300: #facc15;
+  --color-blue-400: #eab308;
+  --color-blue-500: #a16207;
+  --color-blue-600: #854d0e;
+  --color-blue-700: #713f12;
+  --color-blue-800: #713f12;
+  --color-blue-900: #422006;
+  --color-emerald-50: #eef2e4;
+  --color-emerald-100: #dde5c8;
+  --color-emerald-200: #c2d0a2;
+  --color-emerald-600: #4d6b2f;
+  --color-emerald-700: #3e5726;
+  --color-emerald-800: #32461f;
+  --color-amber-50: #faf0d7;
+  --color-amber-100: #f3e0ae;
+  --color-amber-200: #e8c97e;
+  --color-amber-800: #7a5410;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
 html,
 body {
   max-width: 100%;
   overflow-x: clip;
+  background: #faf7ef;
 }
 
 #root {
@@ -16,4 +59,20 @@ img,
 iframe,
 video {
   max-width: 100%;
+}
+
+/* Editorial display type: system serif, no webfont download. */
+h1,
+h2 {
+  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* Ledger numerals line up in tables. */
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: #fef08a;
 }

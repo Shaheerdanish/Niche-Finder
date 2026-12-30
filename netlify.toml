@@ -14,6 +14,17 @@
   status = 200
   force = true
 
+# Short legal paths people and ad networks guess.
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy-policy"
+  status = 301
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms-of-service"
+  status = 301
+
 # Unknown URLs return a real 404. No `force = true`, so prerendered static
 # files (dist/<route>/index.html from scripts/prerender-routes.mjs) and other
 # published files are served first with 200; only unmatched paths land here.
