@@ -28,8 +28,9 @@ export default function Methodology() {
           How UntappedRPM separates opportunity potential, evidence confidence, and modeled RPM.
         </p>
         <p className="mt-1 text-xs text-slate-500">
-          By UntappedRPM Research · Reviewed by TOM (Founder) ·{" "}
-          <time dateTime="2026-12-30">30 Dec 2026</time>
+          By UntappedRPM Research · Built and reviewed by TOM (Founder) ·{" "}
+          <time dateTime="2026-12-30">30 Dec 2026</time> ·{" "}
+          <a href="mailto:shaheerdanish73@gmail.com" className="font-medium text-blue-700 underline underline-offset-4">shaheerdanish73@gmail.com</a>
         </p>
       </div>
 
@@ -49,13 +50,13 @@ export default function Methodology() {
         <Card className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900">Key Safeguards</h2>
           <p className="text-sm text-slate-600">
-            <strong>Country Isolation:</strong> Keyword and RPM assumptions are never blended across countries.
+            <strong>One country at a time.</strong> Action: score each market alone. Safeguard: check HMRC/IRS/CRA/BZSt rules for that country. Risk if skipped: blended averages that fit no real market.
           </p>
           <p className="text-sm text-slate-600">
-            <strong>Evidence Confidence:</strong> Tracks how much of a score is backed by observed or imported data versus modeled defaults.
+            <strong>Evidence before confidence.</strong> Action: print Evidence Confidence next to every score. Safeguard: label Estimated vs Verified and date every source check. Risk: a modeled guess dressed as proof.
           </p>
           <p className="text-sm text-slate-600">
-            <strong>RPM Scenarios:</strong> Low, Medium, and High estimates are illustrative projections - never guaranteed ad earnings.
+            <strong>Ranges, not promises.</strong> Action: show Low/Medium/High RPM in USD. Safeguard: state assumptions; £/€ are local-rule context, not converted earnings. Risk: planning income that never arrives.
           </p>
         </Card>
       </div>
@@ -91,6 +92,15 @@ export default function Methodology() {
           </Link>{" "}
           for the published research itself.
         </p>
+      </Card>
+      <Card className="space-y-3 text-sm text-slate-700">
+        <h2 className="text-lg font-bold text-slate-900">Update log</h2>
+        <ul className="space-y-2">
+          <li><time dateTime="2026-12-30" className="font-mono text-xs text-slate-500">30 Dec 2026</time> — Evidence sources checked (HMRC, IRS, CRA, BZSt and EU authorities), legal pages made static, cookie consent added, IR35 calculator published.</li>
+          <li><time dateTime="2026-12-29" className="font-mono text-xs text-slate-500">29 Dec 2026</time> — Analytics tag fixed so visits are actually counted (consent-gated).</li>
+          <li><time dateTime="2026-12-19" className="font-mono text-xs text-slate-500">19 Dec 2026</time> — First six country-isolated niche reports published.</li>
+        </ul>
+        <p>Found an outdated rule or fee? Email <a href="mailto:shaheerdanish73@gmail.com" className="font-medium text-blue-700 underline underline-offset-4">shaheerdanish73@gmail.com</a> with the country and source; corrections are dated here.</p>
       </Card>
     </PageContainer>
   );

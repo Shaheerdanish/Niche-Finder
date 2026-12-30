@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="UntappedRPM">
+  <title>UntappedRPM — U with rising arrow</title>
+  <!-- Bold U: the untapped source. Rising arrow: RPM going up. Paper halo separates arrow where it crosses the U. -->
+  <path d="M14 16 V38 a17 17 0 0 0 34 0 V16" fill="none" stroke="#1c2420" stroke-width="9"/>
+  <path d="M22 42 L49 15" fill="none" stroke="#faf7ef" stroke-width="10" stroke-linecap="round"/>
+  <polygon points="57,6 42,8 56,22" fill="#faf7ef" stroke="#faf7ef" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M22 42 L49 15" fill="none" stroke="#166534" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="57,6 42,8 56,22" fill="#166534"/>
+</svg>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, Compass } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import PageContainer from "./PageContainer";
 import Button from "../common/Button";
 
@@ -20,11 +20,11 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-slate-50">
       <PageContainer>
         <div className="flex h-16 items-center justify-between">
-          <Link to="/" className="flex min-h-[44px] shrink-0 items-center gap-2 text-lg font-bold text-slate-900">
-            <Compass className="h-6 w-6 text-blue-600" />
+          <Link to="/" className="flex min-h-[44px] shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-slate-900">
+            <img src="/logo.svg" alt="" aria-hidden="true" width="32" height="32" className="h-8 w-8" />
             <span>UntappedRPM</span>
           </Link>
 

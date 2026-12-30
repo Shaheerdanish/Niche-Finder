@@ -137,7 +137,7 @@ for (const needle of [
   `property="og:image:alt"`,
   `name="twitter:image:alt"`,
   `"logo": "${ORIGIN}/logo.png"`,
-  `name="theme-color" content="#071426"`,
+  `name="theme-color" content="#faf7ef"`,
   `rel="manifest" href="/manifest.webmanifest"`,
   `rel="apple-touch-icon"`,
 ])
